@@ -1,5 +1,7 @@
 # Minimum cup transport on a path
 
+[Read online](PAPER.md) · [Download PDF](path-cup-transport.pdf?raw=true) · [LaTeX source](path-cup-transport.tex)
+
 For `n` vertices and an arbitrary target, the minimum cost is asymptotic to `n log(n)/(2 log(1+sqrt(2)))`, with a uniform additive error of order `n`. The paper gives explicit target-dependent upper and lower bounds and an exact subset dynamic program for small paths.
 
 - `PathTransport.lean` combines the exact recurrence with discrete order-`n log(n)` upper and lower bounds for the optimum.

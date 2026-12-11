@@ -1,5 +1,7 @@
 # Non-affine Steiner systems gaining rank under coordinate tripling
 
+[Read online](PAPER.md) · [Download PDF](steiner-tripling-counterexample.pdf?raw=true) · [LaTeX source](steiner-tripling-counterexample.tex)
+
 For every dimension `d ≥ 6`, the paper constructs a nondegenerate non-affine Steiner triple system on `3^(d+1)` points whose lazy burning number goes from `d+1` to `d+2` under the coordinate product with the three-point affine system.
 
 - `Cubic.lean` checks the construction at `d = 6`, including the operation, translations, the determinant associator, and the obstruction to a closed section on any affine hyperplane.

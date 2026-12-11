@@ -1,5 +1,7 @@
 # Rook-graph counterexamples for distance mutual-visibility coloring
 
+[Read online](PAPER.md) · [Download PDF](rook-product-visibility.pdf?raw=true) · [LaTeX source](rook-product-visibility.tex)
+
 The domination-number strengthening of the Cartesian-product bound
 posed by Babu, Brešar, Lakshmanan and Samadi fails. The concrete
 counterexample is the product of an edge and the 7-by-7 rook graph,
@@ -9,7 +11,6 @@ bound is seven. The prime-indexed family gives an unbounded gap.
 
 ## Reproduce
 
-- [Research note](rook-product-visibility.pdf) and [LaTeX source](rook-product-visibility.tex)
 - [Arithmetic and coloring lemma](PrimeColoring.lean)
 - [Graph model and main theorems](RookProductVisibility.lean)
 - [Independent check of the 98-vertex example](verify.py)

@@ -2,46 +2,48 @@
 
 2026 年 12 月 11 日。每个复现包包含论文源文件、Lean 项目和独立 Python 核验程序。
 
+点「在线阅读」可在 GitHub 网页逐页阅读。需要检索、复制文字或打印时，使用「PDF 下载」。
+
 ## 组合博弈
 
 | 课题 | 结论 | 文件 |
 | --- | --- | --- |
-| Petersen 图上的 Maker–Breaker 度数博弈 | 最优对弈下，Maker 恰在第 6 次落子取胜。若双方首边不相邻，则恰在第 5 次取胜。 | [论文](combinatorial-games/petersen-degree-game/petersen-degree-game.pdf) · [项目源码](combinatorial-games/petersen-degree-game/) · [复现包](downloads/petersen-degree-game-reproducibility.zip) |
-| Lengyel 多转移博弈 | 当竖直移除量为 1、水平移除量为正偶数且不超过奇数转移上限时，给出全部局面的格兰迪值及最小水平周期。 | [论文](combinatorial-games/multitransfer-period/multitransfer-period.pdf) · [项目源码](combinatorial-games/multitransfer-period/) · [复现包](downloads/multitransfer-period-reproducibility.zip) |
+| Petersen 图上的 Maker–Breaker 度数博弈 | 最优对弈下，Maker 恰在第 6 次落子取胜。若双方首边不相邻，则恰在第 5 次取胜。 | [在线阅读](combinatorial-games/petersen-degree-game/PAPER.md) · [PDF 下载](combinatorial-games/petersen-degree-game/petersen-degree-game.pdf?raw=true) · [项目源码](combinatorial-games/petersen-degree-game/) · [复现包](downloads/petersen-degree-game-reproducibility.zip) |
+| Lengyel 多转移博弈 | 当竖直移除量为 1、水平移除量为正偶数且不超过奇数转移上限时，给出全部局面的格兰迪值及最小水平周期。 | [在线阅读](combinatorial-games/multitransfer-period/PAPER.md) · [PDF 下载](combinatorial-games/multitransfer-period/multitransfer-period.pdf?raw=true) · [项目源码](combinatorial-games/multitransfer-period/) · [复现包](downloads/multitransfer-period-reproducibility.zip) |
 
 ## 叠杯问题
 
 | 课题 | 结论 | 文件 |
 | --- | --- | --- |
-| 完全二叉树叠杯 | 7 顶点树的根不可达，反驳 arXiv 版猜想 30。高度 4 至 7 的全部目标均有合法叠杯证书。 | [论文](cup-stacking/binary-tree-cup-stacking/binary-tree-cup-stacking.pdf) · [项目源码](cup-stacking/binary-tree-cup-stacking/) · [复现包](downloads/binary-tree-cup-stacking-reproducibility.zip) |
-| 离心率至多 3 的叠杯目标 | 给出四类带权精确覆盖模式。对树给出线性时间充要条件及叠杯构造。 | [论文](cup-stacking/cup-stacking-obstructions/cup-stacking-obstructions.pdf) · [项目源码](cup-stacking/cup-stacking-obstructions/) · [复现包](downloads/cup-stacking-obstructions-reproducibility.zip) |
-| 路径叠杯的最小运输代价 | 精确递推适用于任意目标。最优代价的统一首项为 `n log(n)/(2 log(1+√2))`，目标相关的上下界相差至多 `2(n−1)`。 | [论文](cup-stacking/path-cup-transport/path-cup-transport.pdf) · [项目源码](cup-stacking/path-cup-transport/) · [复现包](downloads/path-cup-transport-reproducibility.zip) |
+| 完全二叉树叠杯 | 7 顶点树的根不可达，反驳 arXiv 版猜想 30。高度 4 至 7 的全部目标均有合法叠杯证书。 | [在线阅读](cup-stacking/binary-tree-cup-stacking/PAPER.md) · [PDF 下载](cup-stacking/binary-tree-cup-stacking/binary-tree-cup-stacking.pdf?raw=true) · [项目源码](cup-stacking/binary-tree-cup-stacking/) · [复现包](downloads/binary-tree-cup-stacking-reproducibility.zip) |
+| 离心率至多 3 的叠杯目标 | 给出四类带权精确覆盖模式。对树给出线性时间充要条件及叠杯构造。 | [在线阅读](cup-stacking/cup-stacking-obstructions/PAPER.md) · [PDF 下载](cup-stacking/cup-stacking-obstructions/cup-stacking-obstructions.pdf?raw=true) · [项目源码](cup-stacking/cup-stacking-obstructions/) · [复现包](downloads/cup-stacking-obstructions-reproducibility.zip) |
+| 路径叠杯的最小运输代价 | 精确递推适用于任意目标。最优代价的统一首项为 `n log(n)/(2 log(1+√2))`，目标相关的上下界相差至多 `2(n−1)`。 | [在线阅读](cup-stacking/path-cup-transport/PAPER.md) · [PDF 下载](cup-stacking/path-cup-transport/path-cup-transport.pdf?raw=true) · [项目源码](cup-stacking/path-cup-transport/) · [复现包](downloads/path-cup-transport-reproducibility.zip) |
 
 ## 组合设计
 
 | 课题 | 结论 | 文件 |
 | --- | --- | --- |
-| Steiner 三元系三倍化 | Bose 三倍化保持超过 3 点的系统的惰性燃烧数。坐标直积使该数量增加 1，当且仅当三元同态空间的维数等于原燃烧数。 | [论文](combinatorial-designs/steiner-lazy-tripling/steiner-lazy-tripling.pdf) · [项目源码](combinatorial-designs/steiner-lazy-tripling/) · [复现包](downloads/steiner-lazy-tripling-reproducibility.zip) |
-| 非退化 Steiner 三元系的坐标三倍化反例 | 对每个 `d ≥ 6` 构造非仿射、非退化的三元系。坐标三倍化将惰性燃烧数由 `d+1` 提高到 `d+2`。 | [论文](combinatorial-designs/steiner-tripling-counterexample/steiner-tripling-counterexample.pdf) · [项目源码](combinatorial-designs/steiner-tripling-counterexample/) · [复现包](downloads/steiner-tripling-counterexample-reproducibility.zip) |
+| Steiner 三元系三倍化 | Bose 三倍化保持超过 3 点的系统的惰性燃烧数。坐标直积使该数量增加 1，当且仅当三元同态空间的维数等于原燃烧数。 | [在线阅读](combinatorial-designs/steiner-lazy-tripling/PAPER.md) · [PDF 下载](combinatorial-designs/steiner-lazy-tripling/steiner-lazy-tripling.pdf?raw=true) · [项目源码](combinatorial-designs/steiner-lazy-tripling/) · [复现包](downloads/steiner-lazy-tripling-reproducibility.zip) |
+| 非退化 Steiner 三元系的坐标三倍化反例 | 对每个 `d ≥ 6` 构造非仿射、非退化的三元系。坐标三倍化将惰性燃烧数由 `d+1` 提高到 `d+2`。 | [在线阅读](combinatorial-designs/steiner-tripling-counterexample/PAPER.md) · [PDF 下载](combinatorial-designs/steiner-tripling-counterexample/steiner-tripling-counterexample.pdf?raw=true) · [项目源码](combinatorial-designs/steiner-tripling-counterexample/) · [复现包](downloads/steiner-tripling-counterexample-reproducibility.zip) |
 
 ## 图的着色与覆盖
 
 | 课题 | 结论 | 文件 |
 | --- | --- | --- |
-| 笛卡尔积着色的支配数下界 | 构造 98 顶点反例及素数参数族，拟议下界与色数的差无界。 | [论文](graph-visibility/rook-product-visibility/rook-product-visibility.pdf) · [项目源码](graph-visibility/rook-product-visibility/) · [复现包](downloads/rook-product-visibility-reproducibility.zip) |
-| 块图的 2-距离互可见着色 | 给出与团覆盖数相等的充要条件。给定各块后，两种最优值均可线性计算。 | [论文](graph-visibility/block-visibility-coloring/block-visibility-coloring.pdf) · [项目源码](graph-visibility/block-visibility-coloring/) · [复现包](downloads/block-visibility-coloring-reproducibility.zip) |
-| 森林锥图的双互可见着色 | 完整判定色数为 1、2 或无穷。连通森林有四种最小连通障碍。 | [论文](graph-visibility/dual-visibility-forest-cones/dual-visibility-forest-cones.pdf) · [项目源码](graph-visibility/dual-visibility-forest-cones/) · [复现包](downloads/dual-visibility-forest-cones-reproducibility.zip) |
-| 汉明图的独立互可见着色 | 设字母表大小为 q，最小素因子为 p。维数小于 2p 时恰需 q 色。三元情形从第 6 维起超过 3 色。 | [论文](graph-visibility/hamming-independent-visibility/hamming-independent-visibility.pdf) · [项目源码](graph-visibility/hamming-independent-visibility/) · [复现包](downloads/hamming-independent-visibility-reproducibility.zip) |
-| 路径幂图的连通互可见数 | 普通与连通互可见数相同。在完全图情形为 n，其余情形为 min(n−1, 2k)。 | [论文](graph-visibility/path-power-visibility/path-power-visibility.pdf) · [项目源码](graph-visibility/path-power-visibility/) · [复现包](downloads/path-power-visibility-reproducibility.zip) |
-| 强路径积的互可见着色 | 求出任意维数的外、全互可见色数。双互可见色数除最小因子阶 4 多次出现的一般情形外也已判定。 | [论文](graph-visibility/strong-path-grid-visibility/strong-path-grid-visibility.pdf) · [项目源码](graph-visibility/strong-path-grid-visibility/) · [复现包](downloads/strong-path-grid-visibility-reproducibility.zip) |
+| 笛卡尔积着色的支配数下界 | 构造 98 顶点反例及素数参数族，拟议下界与色数的差无界。 | [在线阅读](graph-visibility/rook-product-visibility/PAPER.md) · [PDF 下载](graph-visibility/rook-product-visibility/rook-product-visibility.pdf?raw=true) · [项目源码](graph-visibility/rook-product-visibility/) · [复现包](downloads/rook-product-visibility-reproducibility.zip) |
+| 块图的 2-距离互可见着色 | 给出与团覆盖数相等的充要条件。给定各块后，两种最优值均可线性计算。 | [在线阅读](graph-visibility/block-visibility-coloring/PAPER.md) · [PDF 下载](graph-visibility/block-visibility-coloring/block-visibility-coloring.pdf?raw=true) · [项目源码](graph-visibility/block-visibility-coloring/) · [复现包](downloads/block-visibility-coloring-reproducibility.zip) |
+| 森林锥图的双互可见着色 | 完整判定色数为 1、2 或无穷。连通森林有四种最小连通障碍。 | [在线阅读](graph-visibility/dual-visibility-forest-cones/PAPER.md) · [PDF 下载](graph-visibility/dual-visibility-forest-cones/dual-visibility-forest-cones.pdf?raw=true) · [项目源码](graph-visibility/dual-visibility-forest-cones/) · [复现包](downloads/dual-visibility-forest-cones-reproducibility.zip) |
+| 汉明图的独立互可见着色 | 设字母表大小为 q，最小素因子为 p。维数小于 2p 时恰需 q 色。三元情形从第 6 维起超过 3 色。 | [在线阅读](graph-visibility/hamming-independent-visibility/PAPER.md) · [PDF 下载](graph-visibility/hamming-independent-visibility/hamming-independent-visibility.pdf?raw=true) · [项目源码](graph-visibility/hamming-independent-visibility/) · [复现包](downloads/hamming-independent-visibility-reproducibility.zip) |
+| 路径幂图的连通互可见数 | 普通与连通互可见数相同。在完全图情形为 n，其余情形为 min(n−1, 2k)。 | [在线阅读](graph-visibility/path-power-visibility/PAPER.md) · [PDF 下载](graph-visibility/path-power-visibility/path-power-visibility.pdf?raw=true) · [项目源码](graph-visibility/path-power-visibility/) · [复现包](downloads/path-power-visibility-reproducibility.zip) |
+| 强路径积的互可见着色 | 求出任意维数的外、全互可见色数。双互可见色数除最小因子阶 4 多次出现的一般情形外也已判定。 | [在线阅读](graph-visibility/strong-path-grid-visibility/PAPER.md) · [PDF 下载](graph-visibility/strong-path-grid-visibility/strong-path-grid-visibility.pdf?raw=true) · [项目源码](graph-visibility/strong-path-grid-visibility/) · [复现包](downloads/strong-path-grid-visibility-reproducibility.zip) |
 
 ## 重构与计数
 
 | 课题 | 结论 | 文件 |
 | --- | --- | --- |
-| 树上互可见集合的滑动重构 | 给出各固定大小层的分量计数公式。指定层可用 `O(nk²)` 次算术运算计算。 | [论文](reconfiguration/tree-visibility-components/tree-visibility-components.pdf) · [项目源码](reconfiguration/tree-visibility-components/) · [复现包](downloads/tree-visibility-components-reproducibility.zip) |
-| 完全多部图的互可见重构 | 重构图的顶点连通度等于最小度，两者的值由宿主图各部大小给出。 | [论文](reconfiguration/multipartite-visibility-connectivity/multipartite-visibility-connectivity.pdf) · [项目源码](reconfiguration/multipartite-visibility-connectivity/) · [复现包](downloads/multipartite-visibility-connectivity-reproducibility.zip) |
-| 完全多部图的固定大小互可见滑动层 | 给出每一层的连通分量数及同分量内的精确距离。仅在两个空位分别要在原来的两个大部内换位时，连通层内的距离会比对称差下界多一步。 | [论文](reconfiguration/multipartite-layer-components/multipartite-layer-components.pdf) · [项目源码](reconfiguration/multipartite-layer-components/) · [复现包](downloads/multipartite-layer-components-reproducibility.zip) |
+| 树上互可见集合的滑动重构 | 给出各固定大小层的分量计数公式。指定层可用 `O(nk²)` 次算术运算计算。 | [在线阅读](reconfiguration/tree-visibility-components/PAPER.md) · [PDF 下载](reconfiguration/tree-visibility-components/tree-visibility-components.pdf?raw=true) · [项目源码](reconfiguration/tree-visibility-components/) · [复现包](downloads/tree-visibility-components-reproducibility.zip) |
+| 完全多部图的互可见重构 | 重构图的顶点连通度等于最小度，两者的值由宿主图各部大小给出。 | [在线阅读](reconfiguration/multipartite-visibility-connectivity/PAPER.md) · [PDF 下载](reconfiguration/multipartite-visibility-connectivity/multipartite-visibility-connectivity.pdf?raw=true) · [项目源码](reconfiguration/multipartite-visibility-connectivity/) · [复现包](downloads/multipartite-visibility-connectivity-reproducibility.zip) |
+| 完全多部图的固定大小互可见滑动层 | 给出每一层的连通分量数及同分量内的精确距离。仅在两个空位分别要在原来大小至少为 4 的两个部内换位时，连通层内的距离比一般公式多一步。 | [在线阅读](reconfiguration/multipartite-layer-components/PAPER.md) · [PDF 下载](reconfiguration/multipartite-layer-components/multipartite-layer-components.pdf?raw=true) · [项目源码](reconfiguration/multipartite-layer-components/) · [复现包](downloads/multipartite-layer-components-reproducibility.zip) |
 
 ## 核验范围
 

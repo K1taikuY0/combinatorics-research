@@ -1,5 +1,7 @@
 # Lazy burning under two triplings of Steiner triple systems
 
+[Read online](PAPER.md) · [Download PDF](steiner-lazy-tripling.pdf?raw=true) · [LaTeX source](steiner-lazy-tripling.tex)
+
 A three-layer lift either generates all three points of each fiber or
 stays in a graph section, once the chosen points generate the base.
 Bose tripling preserves the lazy burning number of every finite
@@ -8,7 +10,6 @@ product increases it precisely when the dimension of the space of
 ternary homomorphisms equals the lazy burning number of the base.
 [Original discussion, Section 5](https://arxiv.org/html/2608.25627v1#S5)
 
-- [Research note](steiner-lazy-tripling.pdf) and [LaTeX](steiner-lazy-tripling.tex)
 - [Lean 4 source](SteinerFiber.lean)
 - [Independent verifier](verify.py)
 

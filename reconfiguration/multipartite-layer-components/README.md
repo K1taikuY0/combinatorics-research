@@ -1,13 +1,12 @@
 # Components and exact distances in mutual-visibility sliding layers
 
+[Read online](PAPER.md) · [Download PDF](multipartite-layer-components.pdf?raw=true) · [LaTeX source](multipartite-layer-components.tex)
+
 This note classifies every fixed-cardinality token-sliding layer for
 connected complete multipartite hosts and gives the exact distance
 between configurations in the same component. It extends the
 bipartite results and the fixed-layer questions in
 [Fresán-Figueroa, Goldfeder and Lozano-Piña, arXiv:2610.24324](https://arxiv.org/abs/2610.24324).
-
-The paper is available in [PDF](multipartite-layer-components.pdf) with
-its [LaTeX source](multipartite-layer-components.tex).
 
 ## Reproduce
 

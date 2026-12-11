@@ -1,12 +1,13 @@
 # Distance mutual-visibility coloring of block graphs
 
+[Read online](PAPER.md) · [Download PDF](block-visibility-coloring.pdf?raw=true) · [LaTeX source](block-visibility-coloring.tex)
+
 The 2-distance mutual-visibility chromatic number of a block graph is
 the minimum size of a cover by maximal clique blocks and open
 neighborhoods. The note derives an exact characterization of when
 it equals the clique covering number and gives a linear-time test.
 [Source question, Section 8](https://arxiv.org/html/2510.10284v1#S8)
 
-- [Research note](block-visibility-coloring.pdf) and [LaTeX source](block-visibility-coloring.tex)
 - [Lean proof of the covering reduction](BlockVisibilityCover.lean)
 - [Block-tree algorithm](block_cover.py) and [direct verifier](verify.py)
 

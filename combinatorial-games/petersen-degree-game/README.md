@@ -1,5 +1,7 @@
 # The Maker–Breaker degree game on the Petersen graph
 
+[Read online](PAPER.md) · [Download PDF](petersen-degree-game.pdf?raw=true) · [LaTeX source](petersen-degree-game.tex)
+
 In the Maker-first 1-degree game, Maker can complete a vertex star by
 her sixth move. Breaker can prevent completion on her first five moves.
 After the first pair of moves, exact optimal play takes five further
@@ -12,7 +14,6 @@ Győrffy's *Degree Game for Special Regular Graphs*.
 
 ## Artifacts
 
-- [Research note](petersen-degree-game.pdf) and [LaTeX source](petersen-degree-game.tex)
 - [Lean 4 formalization](PetersenDegreeGame.lean)
 - [Independent Python search and optimal continuations](search.py)
 
