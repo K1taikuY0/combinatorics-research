@@ -1,0 +1,6 @@
+name = "HoffmanSingletonVisibility"
+version = "1.0.0"
+defaultTargets = ["HoffmanSingleton"]
+
+[[lean_lib]]
+name = "HoffmanSingleton"

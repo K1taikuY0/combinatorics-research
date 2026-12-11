@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{The mutual-visibility chromatic number\\of the Hoffman--Singleton graph}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The Hoffman--Singleton graph has mutual-visibility chromatic number
+and $1$-defective chromatic number three. We give an explicit
+three-coloring and exclude two colors by counting the two-step
+branches from a fixed vertex. A companion Lean development verifies
+both exact values for the standard 50-vertex representation.
+\end{abstract}
+
+\section{The coloring problem}
+A set $S$ of vertices in a graph is a \emph{mutual-visibility set} if
+each pair of vertices in $S$ has a shortest path with all its internal
+vertices outside $S$. The mutual-visibility chromatic number
+$\chi_\mu(G)$ is the minimum number of colors needed to partition
+the vertices into such sets. The $1$-defective chromatic number
+$\chi_1(G)$ asks for a partition into sets inducing maximum
+degree at most one.
+
+Bre\v{s}ar, Peterin, Samadi and Yero discuss the exact value of
+$\chi_1$ for the Hoffman--Singleton graph $H$ immediately after
+Proposition~19 of \cite{BPSY}. Their result identifies $\chi_1(H)$
+with $\chi_\mu(H)$, and they note the upper bound of four from
+ordinary proper coloring. The mutual-visibility number $\mu(H)=20$
+from \cite{TS} gives the lower bound of three, since each color
+class has size at most $\mu(H)$. We provide the three-color
+partition and a separate proof of the lower bound.
+
+\begin{theorem}
+For the Hoffman--Singleton graph $H$,
+\[
+   \chi_\mu(H)=\chi_1(H)=3.
+\]
+\end{theorem}
+
+\section{Graph and coloring certificate}
+Use the standard coordinates over $\mathbb F_5$ \cite{Brouwer}.
+The vertices are $P_{i,x}$ and $Q_{j,y}$, for $i,j,x,y\in\mathbb F_5$.
+For each $i$, the vertices $P_{i,x}$ form a pentagon with steps
+$\pm1$ in $x$. For each $j$, the vertices $Q_{j,y}$ form a
+pentagram with steps $\pm2$ in $y$. The cross edges are
+$P_{i,x}Q_{j,y}$ with $y=x+ij$.
+The graph is 7-regular of diameter two, with no triangles or
+4-cycles. Equivalently, distinct vertices have no common neighbor
+when adjacent and exactly one when nonadjacent. The companion
+programs also check these properties directly from the coordinates.
+
+Every color class of a $1$-defective coloring is a mutual-visibility
+set. Adjacent vertices are already visible. Two nonadjacent
+vertices of the same color have their common neighbor outside
+the class, since otherwise that neighbor would have two neighbors
+of its own color. Conversely, if a vertex has two neighbors of
+its color, those neighbors are nonadjacent and their unique
+shortest path uses the same-colored vertex as its middle. This
+proves the equivalence in this graph.
+
+In the following table, the columns give the five positions in
+order $0,1,2,3,4$ in each pentagon and each pentagram. The entries
+are colors in $\{0,1,2\}$. Each of the fifty vertices has at most
+one same-colored neighbor: this is checked by comparing the two
+cyclic neighbors and the five cross neighbors specified above
+with its entry in the table. The three classes have sizes
+$19,15,16$.
+\begin{center}
+\begin{tabular}{c@{\qquad}ccccc@{\qquad}ccccc}
+\toprule
+& \multicolumn{5}{c}{Pentagon $P$} & \multicolumn{5}{c}{Pentagram $Q$}\\
+Row & $0$&$1$&$2$&$3$&$4$ & $0$&$1$&$2$&$3$&$4$\\
+\midrule
+0 & 0&1&2&0&1 & 2&2&1&0&0\\
+1 & 1&0&2&1&2 & 1&0&0&2&2\\
+2 & 1&0&0&2&1 & 2&1&0&2&0\\
+3 & 0&1&0&2&1 & 0&0&1&2&2\\
+4 & 0&1&0&2&1 & 1&0&0&2&2\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Why two colors are insufficient}
+Suppose a 7-regular graph of girth at least five has a two-coloring
+with defect at most one. Fix a vertex $v$. At least six neighbors
+of $v$ have the other color. Each such neighbor has at least six
+neighbors of $v$'s color, including $v$, so it supplies at least
+five additional vertices of that color. Two different neighbors
+of $v$ cannot supply the same additional vertex, since their
+paths through that vertex and $v$ would form a 4-cycle. Thus the
+color class of $v$ has size at least
+\[
+   1+6\cdot5=31.
+\]
+Both colors occur because $v$ has a neighbor of the other color.
+Applying the argument to that neighbor yields a second color class
+of size at least 31. This is impossible on fifty vertices.
+\qed
+
+\paragraph{Verification.}
+The Lean 4 development proves that for every $k$ the coordinate
+graph admits a mutual-visibility $k$-coloring if and only if $k\ge3$,
+and likewise for $1$-defective colorings. The no-two-color proof
+uses the radius-two partition and counting over arbitrary
+Boolean colorings. Finite graph and certificate checks use
+\texttt{native\_decide}. The independent Python verifier also
+checks each same-color pair by shortest-path search with
+same-color internal vertices excluded. This work was developed
+with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{BPSY}
+B.~Bre\v{s}ar, I.~Peterin, B.~Samadi and I.~G.~Yero.
+\emph{Independent mutual-visibility coloring and related concepts}.
+Aequationes Mathematicae (2026).
+\href{https://doi.org/10.1007/s00010-026-01280-y}{doi:10.1007/s00010-026-01280-y}.
+\bibitem{TS}
+Tonny~K.~B and Shikhi~M.
+\emph{Mutual visibility in Moore graphs and $(d,2)$-graphs with defect}.
+Discrete Mathematics 350(1), 115385 (2027).
+\href{https://doi.org/10.1016/j.disc.2026.115385}{doi:10.1016/j.disc.2026.115385}.
+\bibitem{Brouwer}
+A.~E.~Brouwer.
+\emph{Hoffman--Singleton graph}, distance-regular graph database.
+\href{https://www.win.tue.nl/~aeb/drg/graphs/Hoffman-Singleton.html}{Graph entry}.
+\end{thebibliography}
+\end{document}
