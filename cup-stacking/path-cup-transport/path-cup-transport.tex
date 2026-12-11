@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Minimum cup transport on a path}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact algorithm for the minimum weight of a cup-stacking play
+on a path, where a move has weight equal to the number of cups moved.
+The algorithm allows arbitrary target vertices. An integral potential
+and a recursive construction give matching bounds with leading term
+$n\log n/(2\log(1+\sqrt2))$, uniformly in the target. The bounds differ
+by at most $2(n-1)$. Lean checks the exact recurrence and a separate
+pair of discrete bounds of order $n\log n$.
+\end{abstract}
+
+\section{Exact transport weight}
+Put a cup on each vertex of the path with vertices $0,\ldots,n-1$. A move
+sends an entire pile of $m$ cups to an occupied vertex at distance $m$,
+at cost $m$. Let $\mu(n,t)$ be the minimum total cost of stacking at
+$t$. Gregor, Merino, M\"utze and Verciani ask for this minimum weight on
+interesting graph families and tabulate its values for paths through
+order twelve \cite[Section~6 and Table~1]{gmmv}. The underlying game is
+also studied by Fay, Hurlbert and Tennant \cite{fht}.
+
+\begin{theorem}
+For a support $S\subseteq\{0,\ldots,n-1\}$ and $t\in S$, let $F(S,t)$ be
+the minimum cost of merging precisely the cups that start at $S$, using
+distances in the original path. Then $F(\{t\},t)=0$ and, for $|S|>1$,
+\[
+ F(S,t)=\min_{\substack{\varnothing\ne A\subseteq S\setminus\{t\}\\
+                    u\in A,\ |u-t|=|A|}}
+ \bigl(F(A,u)+F(S\setminus A,t)+|A|\bigr),
+\]
+with an empty minimum treated as infinity. Tabulation over subsets
+computes $\mu(n,t)$ for all targets in $O(n3^n)$ time and $O(n2^n)$ space.
+\end{theorem}
+\begin{proof}
+Label each cup by its starting vertex. Every pile is at the original
+location of one of its cups. In the last move, the sender holds cups
+from some set $A$ and the receiver holds the complementary cups.
+Earlier moves in the ancestry of those piles are disjoint. The position
+of each ancestor pile lies in its own support, so separate histories
+can also be replayed in succession without interference. Distances
+remain those of the host, even when a path between two stacks crosses
+other vertices. This proves the recurrence and permits recovery of an
+optimal play from the minimizing splits. Across all states there are
+at most $3^n$ ordered disjoint sender--receiver pairs. For each target,
+only $u=t\pm |A|$ need be examined. Storing one choice per state suffices.
+\end{proof}
+
+\section{Matching asymptotic bounds}
+Here $\log$ denotes the natural logarithm. Put
+\[
+ \rho=1+\sqrt2,\qquad c=\frac{1}{2\log\rho},\qquad
+ g(w)=c w\log(2w).
+\]
+
+\begin{theorem}
+For $n\ge1$, $0\le t<n$, let $L=t+\tfrac12$ and $R=n-t-\tfrac12$.
+Then
+\[
+ g(L)+g(R)\ \le\ \mu(n,t)\ \le\ g(L)+g(R)+2(n-1).
+\]
+Consequently $\mu(n,t)=c n\log n+O(n)$ uniformly in $t$.
+\end{theorem}
+
+\begin{proof}[Lower bound]
+Give each cup a potential $J(x-u)$, where $x$ is its original location,
+$u$ is its current location, and
+\[
+ J(s)=\int_{s-1/2}^{s+1/2}\log|z|\,dz.
+\]
+Consider a move of $m$ cups to the right by $m$. The potential increase is the
+integral of $\log(|z-m|/|z|)$ over the union of $m$ unit cells with
+disjoint interiors. After scaling by $m$, this is $m$ times the integral
+of $h(s)=\log(|s-1|/|s|)$ over a set of measure one. A move to the left
+has the same bound by reflection.
+
+Set $a=1/\sqrt2$ and $b=1-a$. The superlevel set $h\ge\log\rho$ is the
+interval $[-a,b]$ up to measure-zero endpoints and the singularity at
+zero. This interval has measure one. It maximizes the integral among
+sets of that measure, since replacing a region inside it with a region
+of equal measure outside cannot increase the integral. Direct integration
+gives
+\begin{align*}
+ \int_{-a}^b h(s)\,ds
+ &= (1+a)\log(1+a)-a\log a \\
+ &\quad -(1-b)\log(1-b)-b\log b = 2\log\rho,
+\end{align*}
+where $1+a=\rho a$ and $1-b=a=\rho b$. Initially the total is $nJ(0)$.
+The final integral runs from $-L$ to $R$, since the original labels
+cover a consecutive interval. The difference is $L\log(2L)+R\log(2R)$.
+Summing the bound of
+$2m\log\rho$ over all moves proves the lower bound.
+\end{proof}
+
+\begin{proof}[Upper bound]
+Treat the two sides of the target independently. Let $f(N)$ be the
+minimum cost on a single arm of length $N$, with target at distance zero
+and initial cups at distances $1,\ldots,N$. Thus $f(0)=0$. For
+$0\le b\le\lfloor(N-1)/2\rfloor$, gather the suffix $b+1,\ldots,N$ at
+vertex $N-b$, then send its $N-b$ cups to zero. Inside the suffix the
+launch vertex has arms of lengths $N-2b-1$ and $b$. The prefix of length
+$b$ can then be sent to zero. This gives the constructive inequality
+\[
+ f(N)\le N-b+2 f(b)+f(N-2b-1).
+\]
+We show $f(N)\le g(N+1/2)+2N$. For $N\le3$, the costs $0,1,3,4$ follow
+from the construction. For $N\ge4$, put $W=N+1/2$ and choose
+$b=\lfloor W/\rho\rfloor$. This is admissible since for even $N=2k$,
+$k\ge2$ implies $(2k+1/2)/\rho<k$, and for odd $N=2k+1$ we have
+$(2k+3/2)/\rho<k+1$. Write $\beta=(b+1/2)/W$. The shifted child sizes
+are $\beta W,\beta W,(1-2\beta)W$. They sum to $W$, and the toll is
+$(1-\beta)W$. For $p=(\beta,\beta,1-2\beta)$ and
+$q=(1/\rho,1/\rho,1/\rho^2)$ the toll plus the three child values of $g$
+minus $g(W)$ is
+\[
+ cW \sum_{i=1}^3 p_i\log\frac{p_i}{q_i}.
+\]
+Indeed $2/\rho+1/\rho^2=1$, and $-\sum p_i\log q_i=2(1-\beta)\log\rho$.
+The inequality $\log u\le u-1$ bounds the sum by
+$(2\rho+4\rho^2)(\beta-1/\rho)^2\le 30/(4W^2)$, using the rounding
+bound $|\beta-1/\rho|\le 1/(2W)$. Since $W\ge9/2$ and $c<1$, the
+residual is less than two. The unshifted child sizes sum to $N-1$, so
+induction gives the claim. Apply it to arms of lengths $t$ and $n-1-t$.
+Finally, by convexity $n\log n\le L\log(2L)+R\log(2R)\le n\log(2n)$.
+\end{proof}
+
+\clearpage
+\section{Formal and computational verification}
+The Lean project verifies the exact recurrence on distinct finite supports,
+including its equivalence to legal weighted move histories. On paths it
+checks the combined statement that the exact minimum $M$ exists and satisfies
+$n\lfloor\log_2 n\rfloor\le 5M+4n$ and $2M+1\le (b+1)n$ for every integer
+$b$ with $n\le 2^b$. The lower bound uses a discrete floor-logarithm
+potential. The upper bound splits an interval into two blocks of nearly
+equal sizes and recursively stacks each block. The sharper real-valued
+constants follow from the integral and rounding proofs above. The Python
+verifier compares the exact algorithm against the published table and
+literal move search, and replays balanced constructions. This work was
+developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{gmmv} P. Gregor, A. Merino, T. M\"utze and F. Verciani.
+Graphs that admit a Hamilton path are cup-stackable.
+\emph{Discrete Mathematics} 348 (2025), 114375.
+\url{https://arxiv.org/abs/2401.06189}.
+\bibitem{fht} P. Fay, G. Hurlbert and M. Tennant. Cup stacking in graphs.
+\emph{Discrete Mathematics} 347 (2024), 114097.
+\url{https://arxiv.org/abs/2310.06192}.
+\end{thebibliography}
+\end{document}

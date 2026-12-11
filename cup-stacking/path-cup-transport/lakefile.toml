@@ -1,0 +1,15 @@
+name = "PathCupTransport"
+version = "1.0.0"
+defaultTargets = ["PathTransport"]
+
+[[lean_lib]]
+name = "BalancedUpper"
+
+[[lean_lib]]
+name = "ExactDP"
+
+[[lean_lib]]
+name = "LowerBound"
+
+[[lean_lib]]
+name = "PathTransport"

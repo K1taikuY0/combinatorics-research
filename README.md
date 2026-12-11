@@ -15,6 +15,7 @@
 | --- | --- | --- |
 | 完全二叉树叠杯 | 7 顶点树的根不可达，反驳 arXiv 版猜想 30。高度 4 至 7 的全部目标均有合法叠杯证书。 | [论文](cup-stacking/binary-tree-cup-stacking/binary-tree-cup-stacking.pdf) · [项目源码](cup-stacking/binary-tree-cup-stacking/) · [复现包](downloads/binary-tree-cup-stacking-reproducibility.zip) |
 | 离心率至多 3 的叠杯目标 | 给出四类带权精确覆盖模式。对树给出线性时间充要条件及叠杯构造。 | [论文](cup-stacking/cup-stacking-obstructions/cup-stacking-obstructions.pdf) · [项目源码](cup-stacking/cup-stacking-obstructions/) · [复现包](downloads/cup-stacking-obstructions-reproducibility.zip) |
+| 路径叠杯的最小运输代价 | 精确递推适用于任意目标。最优代价的统一首项为 `n log(n)/(2 log(1+√2))`，目标相关的上下界相差至多 `2(n−1)`。 | [论文](cup-stacking/path-cup-transport/path-cup-transport.pdf) · [项目源码](cup-stacking/path-cup-transport/) · [复现包](downloads/path-cup-transport-reproducibility.zip) |
 
 ## 组合设计
 
@@ -49,6 +50,7 @@
 - Steiner 三元系的 Lean 项目检查闭合截面判据、Bose 保持燃烧数、直积生成判据与上下界。直积的维数判据由论文证明。
 - 完全二叉树的 Lean 项目检查 7 顶点反例和 512 个目标的正证书。另两个不可达深度由 Python 穷举检查。
 - 离心率至多 3 的 Lean 项目检查局部合并、带权覆盖与树枝计数判据。图论归约在论文中给出。
+- 路径叠杯的 Lean 项目检查精确递推、合法移动等价和离散的双边渐近界。最优首项常数由论文中的积分和取整估计给出。
 - 汉明图的 Lean 项目检查模零和排序、尖锐障碍、坐标变更次序以及三元二维切片。切片结论向高维传播的证明见论文。
 - 路径幂图的 Lean 项目检查对任意可行集的上界，以及达到上界的连通构造。
 - 完全多部图的 Lean 项目检查公共分量的拼接、邻域计数和最后一个剩余配置的连接。图论引理与参数计算见论文。
