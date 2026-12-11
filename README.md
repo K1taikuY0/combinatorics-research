@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | Petersen 图上的 Maker–Breaker 度数博弈 | 最优对弈下，Maker 恰在第 6 次落子取胜。若双方首边不相邻，则恰在第 5 次取胜。 | [在线阅读](combinatorial-games/petersen-degree-game/PAPER.md) · [PDF 下载](combinatorial-games/petersen-degree-game/petersen-degree-game.pdf?raw=true) · [项目源码](combinatorial-games/petersen-degree-game/) · [复现包](downloads/petersen-degree-game-reproducibility.zip) |
 | Lengyel 多转移博弈 | 当竖直移除量为 1、水平移除量为正偶数且不超过奇数转移上限时，给出全部局面的格兰迪值及最小水平周期。 | [在线阅读](combinatorial-games/multitransfer-period/PAPER.md) · [PDF 下载](combinatorial-games/multitransfer-period/multitransfer-period.pdf?raw=true) · [项目源码](combinatorial-games/multitransfer-period/) · [复现包](downloads/multitransfer-period-reproducibility.zip) |
+| 非加性二维减法博弈 | 对任意正整数 `a`，求出减法向量 `(a,2a)、(3a,4a)、(8a,12a)` 下的全部败势，并证明全局平移周期恰为 `(55a,84a)` 的非负整数倍。 | [在线阅读](combinatorial-games/nonadditive-subtraction-outcomes/PAPER.md) · [PDF 下载](combinatorial-games/nonadditive-subtraction-outcomes/nonadditive-subtraction-outcomes.pdf?raw=true) · [项目源码](combinatorial-games/nonadditive-subtraction-outcomes/) · [复现包](downloads/nonadditive-subtraction-outcomes-reproducibility.zip) |
 
 ## 叠杯问题
 
@@ -55,6 +56,7 @@
 - 块图的 Lean 项目检查从显式分隔假设出发的色类与覆盖等价。论文给出块树解释、精确公式和算法证明。
 - 森林锥图的 Lean 项目检查锥图判据、七个障碍及其传递、允许结构的两色构造。任意森林如何归入这些结构，由论文给出证明。
 - Lengyel 多转移博弈的 Lean 项目检查移动递推、格兰迪值和最小最终水平周期。一般参数仍开放。
+- 非加性二维减法博弈的 Lean 项目证明任意尺度下的全棋盘败势公式。全局周期分类见论文，Python 独立核对了 4,665,150 个局面。
 - Steiner 三元系的 Lean 项目检查闭合截面判据、Bose 保持燃烧数、直积生成判据与上下界。直积的维数判据由论文证明。
 - 坐标三倍化反例的 Lean 项目验证 `d = 6` 的配对规则、仿射超平面上没有闭合截面以及生成提升。任意 `d ≥ 6` 的反例、非退化性与两个秩值见论文。
 - 完全二叉树的 Lean 项目检查 7 顶点反例和 512 个目标的正证书。另两个不可达深度由 Python 穷举检查。

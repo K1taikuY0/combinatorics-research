@@ -1,0 +1,168 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{\large Two outcome regions in a vector subtraction game}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give an exact residue criterion for every normal-play position
+of the vector subtraction game with moves $(1,2),(3,4),(8,12)$ and
+for every positive integer scaling of those moves. A single line
+separates vertical and horizontal periodic bands. We also classify
+all global translations preserving outcomes. Lean verifies the
+outcome formula for every board position and every scale.
+\end{abstract}
+
+\section{The outcome criterion}
+In a two-dimensional normal-play subtraction game, a move subtracts
+one of the specified vectors from the position and leaves both
+coordinates nonnegative. A position is losing if optimal play
+loses for the player to move. Larsson, Saha and Yokoo
+\cite{LSY} study the geometric structure of losing positions for
+small move sets. Jin \cite[Section~5]{Jin} singles out
+$\{(1,2),(3,4),(8,12)\}$ as a test case for the general question
+of semilinear losing sets. This move set comes from the
+arithmetic-additive example by doubling its third move.
+
+\begin{theorem}\label{thm:main}
+For positive integer $a$, take the moves $(a,2a),(3a,4a),(8a,12a)$.
+For an initial position $(x,y)$ write
+\[
+  X=\lfloor x/a\rfloor,\qquad Y=\lfloor y/(2a)\rfloor,
+  \qquad s=42X-55Y.
+\]
+The position is losing if and only if the applicable row holds.
+\[
+\begin{array}{lll}
+\toprule
+\text{Region}&\text{Phase condition}&\text{Equivalent board condition}\\
+\midrule
+s<0& s\bmod 11\in\{0,3,7,10\}&X\bmod 11\in\{0,2,4,6\}\\
+s\ge0&s\bmod 7\in\{0,3\}&Y\bmod 7\in\{0,3\}\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+The remainders modulo $a$ and $2a$ are invariant under each move.
+Legality and subtraction in the quotient coordinates give the
+moves $(1,1),(3,2),(8,6)$. For an integer $s$ let $f(s)$ denote
+the phase condition in the table. The equivalent board conditions
+follow from $s\equiv9X\pmod{11}$ and $s\equiv Y\pmod7$.
+
+The three quotient moves send $s$ to $s+13,s-16,s-6$.
+The basic phase identity is
+\begin{equation}\label{eq:phase}
+  f(s)\quad\Longleftrightarrow\quad
+  \neg\bigl(f(s+13)\vee f(s-16)\vee f(s-6)\bigr).
+\end{equation}
+For $s\le-14$ all four arguments are negative. Modulo 11,
+the union of the three translated sets of favorable residues
+is $\{1,2,4,5,6,8,9\}$, the complement of the favorable set.
+For $s\ge16$ the analogous union modulo 7 is $\{1,2,4,5,6\}$.
+In the remaining interval $[-13,15]$, substituting into each
+of the four tests gives the following common truth set for
+the two sides of \eqref{eq:phase}.
+\[
+   \{-12,-11,-8,-4,-1,0,3,7,10,14\}.
+\]
+
+We check that the phase identity continues to hold when only legal
+options are used. An illegal move $(1,1)$ has $Y=0$ or $X=0$.
+If $Y=0$, its candidate phase is positive and is $6\bmod7$.
+If $X=0$ and $Y\ge1$, it is negative and is $2\bmod{11}$.
+Neither is favorable.
+
+For an illegal move $(3,2)$, consider $Y=0$, $Y=1$, and $Y\ge2$.
+On either of the first two rows a nonnegative candidate phase has
+residue $5$ or $6$ modulo 7, respectively. Negative candidates
+on those rows have phases $-16,-71,-29$, none favorable.
+If $Y\ge2$, illegality forces $0\le X\le2$. The phase after
+the move is negative with residue $6,4$, or $2$ modulo 11.
+It is again unfavorable.
+
+For an illegal move $(8,6)$, the only favorable candidates arise
+at $X=1$, $Y\ge1$, at $X=3$, $Y\ge2$, or at $X\ge3$, $Y=2$.
+To verify the claim, if $X\le7$ and $Y\ge6$ the shifted phase is
+negative, and modulo 11 only $X=1,3$ pass. If $Y\le5$ and $X\ge8$,
+the shifted phase is positive and modulo 7 only $Y=2$ passes.
+In the remaining rectangle $0\le X\le7$, $0\le Y\le5$,
+substitution gives $X=1$ with $1\le Y\le5$, $X=3$ with
+$2\le Y\le5$, and $4\le X\le7$ with $Y=2$.
+These candidates already have a legal favorable option.
+At $X=1$ use $(1,1)$, which reaches $X'=0$. At $X=3$ and
+$Y\ge2$ use $(3,2)$, also reaching $X'=0$. At $Y=2$ and
+$X\ge3$ use $(3,2)$, which reaches $Y'=0$.
+
+Thus the existence of any favorable candidate in \eqref{eq:phase}
+is equivalent to the existence of a legal favorable option.
+The proposed criterion satisfies the normal-play recursion and
+every move decreases $X$. Induction on $X$ proves the result.
+\end{proof}
+
+\section{Global translation periods}
+Call $(p,q)\in\mathbb{N}_0^2$ a translation period if adding it
+preserves the outcome at every position.
+
+\begin{theorem}
+At scale $a\ge1$, all translation periods are precisely the
+nonnegative integer multiples of $(55a,84a)$.
+\end{theorem}
+\begin{proof}
+First work in quotient coordinates. Suppose $(p,q)$ is a period
+there. Fix an arbitrary $X$ and choose $Y$ so large that the
+original and translated phases are both negative. The period
+must preserve the upper residue word as a function of $X$.
+That word is nonconstant and its modulus 11 is prime. Hence
+$p\equiv0\pmod{11}$. Fixing $Y$ and taking $X$ large in the
+same way gives $q\equiv0\pmod7$. Translation changes $s$ by
+$d=42p-55q$, a multiple of 77.
+
+Every integer phase is realized in the nonnegative board:
+$\gcd(42,55)=1$, and adding $(55,42)$ to any integer solution
+preserves the phase and makes both coordinates nonnegative.
+If $d>0$, take phase $-1$, which is favorable but translates to
+a positive phase of residue 6 modulo 7. If $d<0$, take phase 11,
+which is unfavorable but translates to a negative multiple of 11.
+It follows that $d=0$ and $(p,q)$ is a nonnegative multiple
+of $(55,42)$. Every such multiple is indeed a period.
+
+Now let $(p,q)$ be a period in the original board.
+For sufficiently large $y$, the consecutive positions
+$(a-1,y)$ and $(a,y)$ have different outcomes in the negative
+phase region, as do their translates. A change between consecutive
+horizontal positions requires a quotient boundary. Thus $a$ divides
+$a+p$, so $a$ divides $p$. Take $x$ large enough that
+$(x,2a-1)$ and $(x,2a)$ and both of their translates are in the
+nonnegative phase region. The outcomes of these consecutive
+vertical positions differ, forcing $2a$ to divide $2a+q$,
+hence $q$. The period consequently descends to a quotient
+period, which proves the result.
+\end{proof}
+
+\paragraph{Verification.}
+Lean proves Theorem~\ref{thm:main} directly from the well-founded
+recurrence, with symbolic checks for the modular phases, the legal
+boundary, and the passage to any positive scale. The translation
+classification is proved in the text. The independent Python
+program computes outcomes by dynamic programming on finite
+rectangles and compares them with the residue formula. This work
+was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{LSY}
+U. Larsson, I. Saha and M. Yokoo.
+\emph{Subtraction games in more than one dimension}.
+Theoretical Computer Science 1016 (2024), 114775.
+\href{https://doi.org/10.1016/j.tcs.2024.114775}{doi:10.1016/j.tcs.2024.114775}.
+\bibitem{Jin}
+J. Jin. \emph{Presburger Definability of Losing Positions in a Family
+of Two-Dimensional Subtraction Games}.
+arXiv:2612.10523v1, 2026. \url{https://arxiv.org/abs/2612.10523v1}.
+\end{thebibliography}
+\end{document}
