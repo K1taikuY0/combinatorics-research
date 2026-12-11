@@ -1,0 +1,181 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Visibility colourings of strong products of paths}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the outer and total mutual-visibility chromatic numbers of
+strong products of paths in every dimension. We also determine the dual
+number when the minimum factor order is at most three or at least five,
+and when the minimum order is four and occurs once. For repeated factors
+of order four we obtain an upper bound of four.
+\end{abstract}
+
+\section{Distances and the two exact formulas}
+Let $G=P_{w_1}\boxtimes\cdots\boxtimes P_{w_k}$, with coordinates numbered
+from zero. For a vertex set $S$, an avoiding geodesic has no internal vertex
+in $S$. A total class requires such a geodesic for all pairs. An outer class
+requires one when at least one endpoint is in $S$. A dual class requires one
+when both endpoints are in $S$ or both are outside $S$. The corresponding
+chromatic number is the minimum number of such classes in a partition, with
+value $\infty$ if no partition exists. Babu, Jakovac, Kuziak and Yero studied
+the two-factor case and asked about products of more paths
+\cite[Sections~6--7]{bjky}. Cicerone, Di Stefano and Klav\v{z}ar study maximum
+sizes of individual sets in these products \cite{cdk}.
+
+Discard factors of order one. If no factors remain the graph is a single
+vertex. In other cases put $m=\min_i w_i$. The distance from $x$ to $y$ is
+$D=\max_i|x_i-y_i|$. Each coordinate may be scheduled independently for
+$D$ steps, changing by at most one per step. A coordinate attaining $D$
+changes at every step in the forced direction, so these schedules combine
+into a geodesic.
+
+\begin{theorem}
+The outer number is $1$ for a complete product, $2$ for a noncomplete
+product with $m=2$, and $m-1$ for $m\ge3$. The total number is $1$ for
+a complete product, $2$ for a noncomplete product with $m=2$, and $\infty$
+for $m\ge3$.
+\end{theorem}
+\begin{proof}
+A path coordinate can be clamped at the internal times to an interval
+$[\ell,h]$ whenever both endpoints are within distance one of that interval.
+Clamping preserves step sizes at most one, and the endpoint transitions
+also have size at most one. Keep a monotone, waiting-allowed schedule in
+every other coordinate. This produces a shortest path entirely within
+the permitted interval in that coordinate except possibly at the endpoints.
+
+If $m=2$, use the two layers of a minimum axis as total classes, clamping
+to the opposite layer for each class. If $m\ge3$, use each interior layer
+of that axis as one outer class and merge its two boundary layers. To avoid
+the boundary class clamp to $[1,m-2]$. For an interior layer $j$, one endpoint
+is on layer $j$. Clamp to the side of $j$ occupied by the other endpoint,
+or to either side when both endpoints are in layer $j$.
+
+The vertices $(i,\ldots,i)$ for $0\le i<m$ form a geodesically rigid
+diagonal. Between two of them every coordinate is forced at every step.
+If positions $a<b$ have one outer colour, then $a=0$ and $b=m-1$. If $a>0$,
+the geodesic from position zero to $b$ passes through $a$. If $b<m-1$,
+the geodesic from $a$ to position $m-1$ passes through $b$. Thus at least
+$m-1$ outer colours are needed. The colour containing position one of a
+three-vertex diagonal cannot be total, since all shortest paths between
+positions zero and two pass through one. A noncomplete graph needs at
+least two colours in every variant, and a complete graph needs one.
+\end{proof}
+
+\section{The dual number}
+For at least two remaining factors let $m_2$ be the second-smallest order.
+\begin{theorem}
+For at least two remaining factors, the dual number obeys the following table.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Orders & Dual number \\
+\midrule
+All remaining orders are $2$ & $1$ \\
+$m=2$ and the graph is noncomplete & $2$ \\
+$m=3$, $m_2\le4$ & $2$ \\
+$m=3$, $m_2\ge5$ & $3$ \\
+$m=4$, $m_2\ge5$ & $4$ \\
+$m=4$, $m_2=4$ & \text{at most } $4$ \\
+$m\ge5$ & $\infty$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+A single remaining path has dual number $1$ for order at most two,
+$2$ for orders three and four, and $\infty$ for order at least five.
+\end{theorem}
+
+\begin{proof}
+The claims for $m=2$ follow from the total colouring. For $m\ge5$,
+restrict attention to the first five vertices of the full diagonal.
+In the colour containing position two, positions one and three must
+have opposite membership. Suppose position one belongs to the colour.
+Position zero must be outside because its geodesic to position two passes
+through one. Now positions zero and three are both outside and their
+geodesic passes through two, a contradiction. The other membership
+assignment is obtained by reversing the diagonal. For a single path
+of order three or four, partition into two consecutive intervals of
+size at most two. Each pair on the same side of this partition can use
+the path connecting it within that side.
+
+For the upper bounds with $m=3$ or $4$, pair layers $(0,1)$ and, if present,
+$(2,3)$ of a minimum axis. In each band use two colours given by the
+parity of the sum of that axis and a second axis. Give the remaining layer
+for $m=3$ a separate colour. On the two displayed axes, fix a band and
+one of its colours. If both endpoints lie in the band, choose any valid
+schedule in the second axis and use the avoiding layer at each internal
+time. The two band layers are adjacent. If both endpoints lie outside
+the band, keep that axis in the exterior interval. For a mixed pair
+requiring a dual geodesic, both endpoints are outside the chosen colour.
+From the near edge of the band a path can leave at the first step. If it
+starts at the far edge, cross to the near edge while also changing the
+second coordinate by one. Flipping both coordinates preserves the
+opposite parity. Take the second-axis step toward its final value when
+possible. If its values agree, take one step away and return at step two,
+which is available since the minimum-axis distance is at least two.
+Then leave the band and finish by monotone schedules. The singleton layer
+in order three is a total class by clamping to the other two layers.
+
+These two-axis paths also work with extra factors. When a projected
+geodesic has an avoiding internal vertex, hold that vertex as long as
+needed to reach the full distance. For projected distance at most one,
+two endpoints outside the colour can wait at either endpoint. For two
+endpoints in the colour, a one-intermediate detour is available. In a
+band, same-colour adjacent points on different layers differ in both axes,
+so use the corner with one coordinate from each. In a single band layer,
+same-colour points of projected distance at most one have the same second
+coordinate and can visit the other layer. For the singleton layer use its
+adjacent layer. Extra coordinates can be scheduled independently.
+
+When $m=3$ and $m_2=3$ or $4$, take the two-axis grids $3\times3$ and
+$3\times4$, respectively. Colour the following sets zero and their
+complements one:
+\begin{align*}
+ C_{33}&=\{(0,0),(0,2),(1,1)\},\\
+ C_{34}&=\{(0,0),(0,1),(1,0),(1,2),(2,0),(2,1)\}.
+\end{align*}
+A finite check verifies that every required pair has an avoiding route
+of length $\max(2,D_0)$ allowing waiting, where $D_0$ is the projected
+distance. For global distance at least two pad an internal vertex as
+above. For distance zero or one no interior is required. This gives
+the two-colour upper bounds in every dimension.
+
+When $m\in\{3,4\}$ and $m_2\ge5$, use the strip in which every coordinate
+except the minimum axis has the same value $i\in\{0,1,2,3,4\}$. A pair
+of strip vertices in rows $i$ and $i+d$ and lanes $a,b$ with $|a-b|\le d$
+has distance $d$. All non-minimum axes are forced, so the only freedom on
+a geodesic is a lane sequence with adjacent values differing by at most
+one. For each colour, if both endpoints have equal membership, some such
+sequence must avoid that colour internally. An exhaustive row search
+enforces these conditions for $d=2,3,4$. On a $5\times3$ strip it rules
+out two colours. On a $5\times4$ strip it rules out three. The search
+extends each valid partial strip by every new row and checks the windows
+as soon as both endpoint rows are assigned. A palette of fewer colours can
+always be extended with empty classes, so these are the required lower
+bounds.
+\end{proof}
+
+\section{Verification and scope}
+Lean verifies the layer constructions and diagonal obstructions, the
+finite searches and their completeness, and the horizontal restriction
+from a strong grid to a five-row strip. The general parity construction
+and the route padding argument are proved above. An independent Python
+program checks the constructions by breadth-first search and reproduces
+the strip exclusions. In the case of repeated minimum orders four, this
+work leaves the general lower bound open. This work was developed with
+OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{bjky} S. Babu, M. Jakovac, D. Kuziak and I. G. Yero.
+A variety of the mutual-visibility coloring problem for graphs.
+arXiv:2609.31427 (2026). \url{https://arxiv.org/abs/2609.31427}.
+\bibitem{cdk} S. Cicerone, G. Di Stefano and S. Klav\v{z}ar.
+Mutual-visibility in strong products of graphs via total mutual-visibility.
+\url{https://arxiv.org/abs/2210.07835}.
+\end{thebibliography}
+\end{document}

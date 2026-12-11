@@ -1,0 +1,12 @@
+name = "StrongGridVisibility"
+version = "1.0.0"
+defaultTargets = ["DualTransfer"]
+
+[[lean_lib]]
+name = "StrongGrid"
+
+[[lean_lib]]
+name = "DualFinite"
+
+[[lean_lib]]
+name = "DualTransfer"

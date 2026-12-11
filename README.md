@@ -32,6 +32,7 @@
 | 森林锥图的双互可见着色 | 完整判定色数为 1、2 或无穷。连通森林有四种最小连通障碍。 | [论文](graph-visibility/dual-visibility-forest-cones/dual-visibility-forest-cones.pdf) · [项目源码](graph-visibility/dual-visibility-forest-cones/) · [复现包](downloads/dual-visibility-forest-cones-reproducibility.zip) |
 | 汉明图的独立互可见着色 | 设字母表大小为 q，最小素因子为 p。维数小于 2p 时恰需 q 色。三元情形从第 6 维起超过 3 色。 | [论文](graph-visibility/hamming-independent-visibility/hamming-independent-visibility.pdf) · [项目源码](graph-visibility/hamming-independent-visibility/) · [复现包](downloads/hamming-independent-visibility-reproducibility.zip) |
 | 路径幂图的连通互可见数 | 普通与连通互可见数相同。在完全图情形为 n，其余情形为 min(n−1, 2k)。 | [论文](graph-visibility/path-power-visibility/path-power-visibility.pdf) · [项目源码](graph-visibility/path-power-visibility/) · [复现包](downloads/path-power-visibility-reproducibility.zip) |
+| 强路径积的互可见着色 | 求出任意维数的外、全互可见色数。双互可见色数除最小因子阶 4 多次出现的一般情形外也已判定。 | [论文](graph-visibility/strong-path-grid-visibility/strong-path-grid-visibility.pdf) · [项目源码](graph-visibility/strong-path-grid-visibility/) · [复现包](downloads/strong-path-grid-visibility-reproducibility.zip) |
 
 ## 重构与计数
 
@@ -54,5 +55,6 @@
 - 汉明图的 Lean 项目检查模零和排序、尖锐障碍、坐标变更次序以及三元二维切片。切片结论向高维传播的证明见论文。
 - 路径幂图的 Lean 项目检查对任意可行集的上界，以及达到上界的连通构造。
 - 完全多部图的 Lean 项目检查公共分量的拼接、邻域计数和最后一个剩余配置的连接。图论引理与参数计算见论文。
+- 强路径积的 Lean 项目检查外色数、全着色的构造与障碍、两类有限条带排除及高维限制。双着色的通用上界构造见论文。
 
 原论文的另一项双转移博弈猜想（猜想 8.3）仍处于探索阶段。已对 27,160 组检测到最终周期的参数进行对照，未发现反例。
