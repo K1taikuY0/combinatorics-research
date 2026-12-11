@@ -39,6 +39,7 @@
 | 强路径积的互可见着色 | 求出任意维数的外、全互可见色数。双互可见色数除最小因子阶 4 多次出现的一般情形外也已判定。 | [在线阅读](graph-visibility/strong-path-grid-visibility/PAPER.md) · [PDF 下载](graph-visibility/strong-path-grid-visibility/strong-path-grid-visibility.pdf?raw=true) · [项目源码](graph-visibility/strong-path-grid-visibility/) · [复现包](downloads/strong-path-grid-visibility-reproducibility.zip) |
 | Hoffman–Singleton 图的互可见色数 | 互可见色数和 1-缺陷色数均为 3。给出显式三色方案，并用两步邻域计数排除两色。 | [在线阅读](graph-visibility/hoffman-singleton-visibility/PAPER.md) · [PDF 下载](graph-visibility/hoffman-singleton-visibility/hoffman-singleton-visibility.pdf?raw=true) · [项目源码](graph-visibility/hoffman-singleton-visibility/) · [复现包](downloads/hoffman-singleton-visibility-reproducibility.zip) |
 | 直径二图的普通色数与互可见色数相等 | 对每个 `k ≥ 3`，构造任意大的直径二图，使这两种色数均为 `k`。其中一个实例的点数为 `O(k^12 (log k)^6)`。 | [在线阅读](graph-visibility/diameter-two-visibility-equality/PAPER.md) · [PDF 下载](graph-visibility/diameter-two-visibility-equality/diameter-two-visibility-equality.pdf?raw=true) · [项目源码](graph-visibility/diameter-two-visibility-equality/) · [复现包](downloads/diameter-two-visibility-equality-reproducibility.zip) |
+| 一次细分完全图的互可见着色 | 当 `4 ≤ n ≤ 17` 时，普通与独立互可见色数均为 3。三倍构造给出一般下界 `ρ(3n)`，并解决 `ρ(n) ≤ 3` 时的独立色数猜想。 | [在线阅读](graph-visibility/subdivided-clique-visibility/PAPER.md) · [PDF 下载](graph-visibility/subdivided-clique-visibility/subdivided-clique-visibility.pdf?raw=true) · [项目源码](graph-visibility/subdivided-clique-visibility/) · [复现包](downloads/subdivided-clique-visibility-reproducibility.zip) |
 
 ## 重构与计数
 
@@ -69,6 +70,7 @@
 - 强路径积的 Lean 项目检查外色数、全着色的构造与障碍、两类有限条带排除及高维限制。双着色的通用上界构造见论文。
 - Hoffman–Singleton 图的两项精确色数均通过 Lean 核验。Python 用最短路径独立检查三色方案中的 396 对同色顶点。
 - 直径二图的 Lean 项目检查保持正常着色的补全、补全后的距离上界，以及互可见着色到超图弱着色的归约。高围长超图的概率存在证明与点数上界见论文。
+- 一次细分完全图的 Lean 项目检查着色障碍、三倍构造保持无单色四点团的性质及三个显式三色方案。最短路判据和 Ramsey 数的应用见论文。
 - 三角环面图的 Lean 项目检查小环面的穷举上界、带标签的平移序列及推广时保持严格三角不等式的引理。Python 独立核对 2,690 个候选滑动和 848 步构造。
 
 原论文的另一项双转移博弈猜想（猜想 8.3）仍处于探索阶段。已对 27,160 组检测到最终周期的参数进行对照，未发现反例。

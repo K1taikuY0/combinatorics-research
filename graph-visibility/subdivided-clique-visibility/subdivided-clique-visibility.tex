@@ -1,0 +1,273 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Mutual-visibility colorings of subdivided cliques}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give local criteria for both mutual-visibility and independent
+mutual-visibility classes in a once-subdivided complete graph. For
+$4\le n\le17$ we prove that both chromatic numbers of $S(K_n)$ are
+three. We verify the independent conjecture of Bre\v{s}ar, Peterin,
+Samadi and Yero whenever its Ramsey parameter is at most three.
+For independent three-colorings we obtain sharp bounds of eleven
+original vertices when at least two colors appear on them, and
+eight when all three appear. A tripling construction also gives a
+Ramsey lower bound for the independent number at every order.
+\end{abstract}
+
+\section{The local criteria}
+For $n\ge2$, write $S(K_n)$ for the graph obtained by replacing
+each edge $uv$ of $K_n$ with a path of length two whose internal
+vertex is $s_{uv}$. Call the vertices of $K_n$ original vertices.
+A set of vertices is a mutual-visibility set if every pair in it
+has a shortest path with no internal vertex in the set. It is an
+independent mutual-visibility set if, in addition, it contains no
+edge of the graph. A coloring partitions the vertices into such
+sets. Write $\chi_\mu$ and $\chi_{\mu_i}$ for the two chromatic
+numbers.
+
+Represent a proposed color class by a set $A\subseteq V(K_n)$
+and a set $F\subseteq E(K_n)$, marking the original vertices in
+$A$ and the subdivision vertices $s_e$ for $e\in F$.
+
+\begin{lemma}\label{lem:local}
+A class $(A,F)$ is a mutual-visibility set precisely when all of
+the following conditions hold.
+\begin{enumerate}
+\item No edge of $F$ joins two vertices of $A$.
+\item Each vertex of $A$ is incident with at most one edge of $F$.
+\item If $a\in A$ and $uv\in F$ with $a\notin\{u,v\}$, then
+      $u\notin A$ and $au\notin F$, or $v\notin A$ and $av\notin F$.
+\item If $ab,uv\in F$ are disjoint edges, some $p\in\{a,b\}$
+      and $q\in\{u,v\}$ satisfy $p,q\notin A$ and $pq\notin F$.
+\end{enumerate}
+For an independent class, the criterion reduces to $F$ avoiding
+every edge incident with $A$ and containing no copy of $K_4$.
+\end{lemma}
+\begin{proof}
+Two original vertices are joined by a unique geodesic, through
+the subdivision vertex on their edge. Two subdivision vertices
+on incident edges also have a unique geodesic, through the shared
+original vertex. These give the first two conditions.
+If $a$ and $s_{uv}$ are nonadjacent, the only geodesics go from
+$a$ through $s_{au},u$ or through $s_{av},v$. Finally a geodesic
+between subdivision vertices on disjoint edges uses a cross edge
+subdivision vertex and the two original vertices directly before
+and after it. These give conditions three and four.
+
+Independence excludes all subdivision vertices on edges incident
+with $A$. Then the first three conditions hold automatically.
+In the fourth condition all four original vertices are outside
+$A$, so failure means all four cross edges are in $F$. Together
+with the two chosen disjoint edges, these are the edges of a
+$K_4$.
+\end{proof}
+
+Let $\rho(n)$ be the least number of colors in an edge coloring
+of $K_n$ with no monochromatic $K_4$. Equivalently,
+$\rho(n)$ is the least $k$ with $R_k(4)>n$, where $R_k(4)$
+is the diagonal $k$-color Ramsey number. Bre\v{s}ar et al. proved
+$\rho(n)\le\chi_\mu(S(K_n))\le\chi_{\mu_i}(S(K_n))\le\rho(n)+1$
+and conjectured the independent number always equals $\rho(n)+1$
+\cite[Theorem~2 and concluding remarks]{BPSY}.
+The lower bound follows from condition four. The upper bound
+uses $\rho(n)$ subdivision colors and one fresh color on all
+original vertices.
+
+Lemma~\ref{lem:local} yields an exact structural criterion for
+independent $k$-colorability for every $k$. There must exist a
+$k$-edge-coloring of $K_n$ with no monochromatic $K_4$ in which each
+vertex is missing at least one incident color. To extend such a
+coloring to $S(K_n)$,
+give each original vertex any color missing from its incident edges.
+
+\begin{theorem}\label{thm:tripling}
+For every $n\ge2$,
+\[
+  \rho(3n)\le \chi_{\mu_i}(S(K_n))\le \rho(n)+1.
+\]
+In particular, if $\rho(n)=k$ and $3n\ge R_k(4)$, then
+$\chi_{\mu_i}(S(K_n))=\rho(n)+1$.
+\end{theorem}
+\begin{proof}
+Start with an independent mutual-visibility coloring of $S(K_n)$
+with $t$ colors and read it as a coloring of the edges of $K_n$
+with no monochromatic $K_4$. Each original vertex $u$ has a
+missing incident color $c(u)$. Replace every $u$ by three copies.
+The edges between copies of the same original vertex have color
+$c(u)$. The edges between copies of different original vertices
+inherit the edge color in $K_n$.
+
+A monochromatic $K_4$ meeting four different original vertices
+would project to one in $K_n$. If two of its vertices are copies
+of an original vertex $u$, its color must be $c(u)$. At least one
+of its four vertices is a copy of a different original vertex,
+since there are only three copies of $u$. The inherited color
+of the edge to this outside vertex cannot be $c(u)$.
+Thus the construction gives an edge coloring of $K_{3n}$ in $t$
+colors with no monochromatic $K_4$. Consequently $t\ge\rho(3n)$.
+The known upper bound and the definition of $R_k(4)$ give the
+asserted equality when $3n\ge R_k(4)$.
+\end{proof}
+
+More generally, if a $t$-edge-coloring without monochromatic $K_4$
+misses $m_u\ge1$ incident colors at each vertex $u$, use
+$R_{m_u}(4)-1$ copies of $u$
+and color their internal edges with just those missing colors, avoiding
+a monochromatic $K_4$. The same argument gives
+$\rho\bigl(\sum_u(R_{m_u}(4)-1)\bigr)\le t$.
+
+\section{Ordinary colorings with two colors}
+\begin{theorem}
+For $n=2,3$ both chromatic numbers of $S(K_n)$ equal two.
+For $4\le n\le17$ they both equal three.
+\end{theorem}
+\begin{proof}
+The upper bounds follow from $\rho(n)=1$ for $n=2,3$ and
+$\rho(n)=2$ for $4\le n\le17$, using $R(4,4)=18$
+\cite{radziszowski}. For $n=2,3$ one color fails condition one
+in Lemma~\ref{lem:local}.
+
+Suppose there is a two-color mutual-visibility coloring for
+$n\ge4$. Each original vertex can have at most one incident
+edge whose subdivision vertex shares its color, by condition
+two. If every original vertex has the same color, condition one
+forces all subdivisions to have the other color, and condition
+four fails on any $K_4$.
+
+If one original color group is a singleton $d$, call its color
+blue and the other red. At least $n-2$ of the cross edges have
+red subdivision vertices, since at most one can have the color
+of $d$. Choose distinct red original vertices $a,b$ for which
+$ad,bd$ have red subdivisions. The red pair $a,s_{bd}$ fails
+condition three. The option through $b$ uses a red original
+vertex, and the option through $d$ uses the red $s_{ad}$.
+
+If the original groups have sizes $u,v\ge2$, each cross edge
+uses one endpoint's quota from condition two. Thus $uv\le u+v$,
+equivalently $(u-1)(v-1)\le1$, which forces $u=v=2$.
+Write $a,b$ for the red original vertices and $c,d$ for the blue
+ones. At most two cross edges are red since each uses a red quota.
+At most two are blue by the same argument. Both quotas in each
+group must therefore be used. Each color in the cross block forms
+a matching because each row and each column then contain one
+edge of each color. After relabeling assume $s_{ac}$ and $s_{bd}$
+are red. The sole option in condition four avoiding $a,b$ uses
+the red subdivision $s_{cd}$, which must be red by condition one
+for the blue class. This contradiction excludes two colors.
+\end{proof}
+
+\section{Independent colorings with three colors}
+\begin{theorem}\label{thm:three}
+An independent mutual-visibility coloring of $S(K_n)$ with
+three colors using at least two colors on original vertices has
+$n\le11$. If all three colors occur on original vertices then
+$n\le8$. Both bounds are attained. For every $n\ge2$ with
+$\rho(n)\le3$, the independent chromatic number is
+$\rho(n)+1$.
+\end{theorem}
+\begin{proof}
+Partition the original vertices by their colors. Every edge
+between two different groups has its subdivision vertex in
+the third color. Call this the cross color for this pair of
+groups. A triangle in this color inside one group combines
+with a vertex of the other group to give a forbidden
+monochromatic $K_4$. Also, if each of the two groups has
+one internal edge in their cross color then these edges
+combine with all four cross edges to give such a $K_4$.
+
+If just two groups are present, say colors 1 and 2, the cross
+color is 3. At least one group has no internal use of color 3.
+The edges in that group are then all in a single color, so the
+group has size at most three. In the other group the two
+allowed colors contain no color-3 triangle and no $K_4$ in the
+other color. Its size is at most eight by $R(3,4)=9$
+\cite{radziszowski}. Thus $n\le11$.
+
+If all three groups are present, each allowed internal color
+for each group is its cross color to one of the other groups.
+Thus neither internal color can contain a triangle. A group
+whose internal edges all have one color has size at most two.
+If some group, say color 1, uses both its internal colors 2
+and 3, each of the other groups must avoid its cross color
+with group 1. They are therefore each restricted to using
+only color 1 internally. Each has size at most two, and at
+most one can have size two, because their cross color is 1.
+Group 1 has size at most five by $R(3,3)=6$
+\cite{radziszowski}. This gives $n\le5+2+1=8$. If no group
+uses both colors then $n\le6$.
+
+For sharpness of eleven, use a group of three original
+vertices of color 1 and eight of color 2. The three edges
+in the first group receive color 2. Give each of the eight
+vertices in the other group a distinct residue modulo eight.
+The edges whose difference is $\pm1$ or $4$ receive color 3.
+Give the remaining edges of that group color 1 and all cross
+edges color 3. The color-3 graph within the larger group is
+the eight-cycle together with all opposite pairs. It is
+triangle-free: a triangle with an opposite edge would need
+its endpoints to have a common cycle neighbor, and opposite
+edges form a matching. It has no independent set of size
+four because the only size-four independent sets of the
+eight-cycle are its two alternating sets, each containing
+opposite pairs. Thus its complement, the color-1 graph,
+is $K_4$-free. A color-3 $K_4$ using both groups would either
+require a triangle in the larger group or an edge inside the
+smaller one. The color-2 edges lie in the smaller group.
+To attain eight with three original colors, take groups of sizes
+five, two, and one in colors 1, 2, and 3, respectively. Color
+the edges of a 5-cycle in group 1 with color 2, and its complementary
+5-cycle with color 3. The edge in group 2 has color 1. As before,
+use the third color on every cross edge. No monochromatic $K_4$
+can meet all three groups since it would contain edges of three
+different cross colors. A monochromatic $K_4$ meeting two groups
+would need either an internal triangle in the cross color, or
+one internal edge in that color in each group. Neither occurs.
+All internal color classes are also $K_4$-free. Both constructions
+thus satisfy the structural criterion.
+
+Finally, if all original vertices have one color in an
+independent three-coloring, only two colors remain for the
+edges. This forces $n\le17$ by $R(4,4)=18$. The preceding
+cases show that every independent three-coloring therefore
+requires $n\le17$. When $\rho(n)=3$ we have $n\ge18$, so
+$\chi_{\mu_i}\ge4$, and the general upper bound gives equality.
+The cases $\rho(n)=1,2$ follow from the preceding theorem.
+\end{proof}
+
+\paragraph{Verification.}
+Lean~4 verifies the numerical split with two ordinary colors,
+the singleton obstruction, and the incompatible matching
+in the balanced four-vertex case. It also checks the cross-color
+obstructions and size inequalities in the independent-color split.
+It proves that tripling preserves the absence of monochromatic $K_4$,
+and checks the three concrete sharpness certificates with
+\texttt{native\_decide}. The geodesic criterion and the reduction
+to the classical Ramsey bounds are proved in the text.
+The Python verifier checks the criterion against shortest-path
+searches on 45,864 marked sets, exhausts the two-color problem up
+to $n=5$, and verifies independent three-color certificates at
+$n=8,11,17$. The last uses the Paley graph of order 17 as a
+two-color Ramsey witness, with a fresh color on the original
+vertices. The verifier also checks all four-vertex subsets after
+tripling these examples. This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{BPSY}
+B. Bre\v{s}ar, I. Peterin, B. Samadi and I. G. Yero.
+\emph{Independent mutual-visibility coloring and related concepts}.
+Aequationes Mathematicae (2026).
+\href{https://doi.org/10.1007/s00010-026-01280-y}{doi:10.1007/s00010-026-01280-y}.
+\bibitem{radziszowski}
+S. P. Radziszowski.
+\emph{Small Ramsey numbers}.
+Electronic Journal of Combinatorics, Dynamic Survey DS1.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1}{Online survey}.
+\end{thebibliography}
+\end{document}
