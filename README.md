@@ -37,6 +37,7 @@
 | 森林锥图的双互可见着色 | 完整判定色数为 1、2 或无穷。连通森林有四种最小连通障碍。 | [在线阅读](graph-visibility/dual-visibility-forest-cones/PAPER.md) · [PDF 下载](graph-visibility/dual-visibility-forest-cones/dual-visibility-forest-cones.pdf?raw=true) · [项目源码](graph-visibility/dual-visibility-forest-cones/) · [复现包](downloads/dual-visibility-forest-cones-reproducibility.zip) |
 | 汉明图的独立互可见着色 | 设字母表大小为 q，最小素因子为 p。维数小于 2p 时恰需 q 色。三元情形从第 6 维起超过 3 色。 | [在线阅读](graph-visibility/hamming-independent-visibility/PAPER.md) · [PDF 下载](graph-visibility/hamming-independent-visibility/hamming-independent-visibility.pdf?raw=true) · [项目源码](graph-visibility/hamming-independent-visibility/) · [复现包](downloads/hamming-independent-visibility-reproducibility.zip) |
 | 路径幂图的连通互可见数 | 普通与连通互可见数相同。在完全图情形为 n，其余情形为 min(n−1, 2k)。 | [在线阅读](graph-visibility/path-power-visibility/PAPER.md) · [PDF 下载](graph-visibility/path-power-visibility/path-power-visibility.pdf?raw=true) · [项目源码](graph-visibility/path-power-visibility/) · [复现包](downloads/path-power-visibility-reproducibility.zip) |
+| 环的平方图的互可见数 | 给出任意环长的普通与连通互可见数。环长 `n ≥ 12` 时连通值为 4，极值集都是 `{0,1,3,4}` 的平移。普通值在奇数 `n ≥ 21` 时为 7，其余 `n ≥ 9` 为 6。 | [在线阅读](graph-visibility/cycle-square-visibility/PAPER.md) · [PDF 下载](graph-visibility/cycle-square-visibility/cycle-square-visibility.pdf?raw=true) · [项目源码](graph-visibility/cycle-square-visibility/) · [复现包](downloads/cycle-square-visibility-reproducibility.zip) |
 | 强路径积的互可见着色 | 求出任意维数的外、全互可见色数。双互可见色数除最小因子阶 4 多次出现的一般情形外也已判定。 | [在线阅读](graph-visibility/strong-path-grid-visibility/PAPER.md) · [PDF 下载](graph-visibility/strong-path-grid-visibility/strong-path-grid-visibility.pdf?raw=true) · [项目源码](graph-visibility/strong-path-grid-visibility/) · [复现包](downloads/strong-path-grid-visibility-reproducibility.zip) |
 | Hoffman–Singleton 图的互可见色数 | 互可见色数和 1-缺陷色数均为 3。给出显式三色方案，并用两步邻域计数排除两色。 | [在线阅读](graph-visibility/hoffman-singleton-visibility/PAPER.md) · [PDF 下载](graph-visibility/hoffman-singleton-visibility/hoffman-singleton-visibility.pdf?raw=true) · [项目源码](graph-visibility/hoffman-singleton-visibility/) · [复现包](downloads/hoffman-singleton-visibility-reproducibility.zip) |
 | 直径二图的普通色数与互可见色数相等 | 对每个 `k ≥ 3`，构造任意大的直径二图，使这两种色数均为 `k`。其中一个实例的点数为 `O(k^12 (log k)^6)`。 | [在线阅读](graph-visibility/diameter-two-visibility-equality/PAPER.md) · [PDF 下载](graph-visibility/diameter-two-visibility-equality/diameter-two-visibility-equality.pdf?raw=true) · [项目源码](graph-visibility/diameter-two-visibility-equality/) · [复现包](downloads/diameter-two-visibility-equality-reproducibility.zip) |
@@ -67,6 +68,7 @@
 - 路径叠杯的 Lean 项目检查精确递推、合法移动等价和离散的双边渐近界。最优首项常数由论文中的积分和取整估计给出。
 - 汉明图的 Lean 项目检查模零和排序、尖锐障碍、坐标变更次序以及三元二维切片。切片结论向高维传播的证明见论文。
 - 路径幂图的 Lean 项目检查对任意可行集的上界，以及达到上界的连通构造。
+- 环的平方图的 Lean 项目检查小阶穷举及其路径搜索、短弧最短路、间距计数和构造所用的奇偶性引理。全阶图论证明见论文。
 - 完全多部图的 Lean 项目检查公共分量的拼接、邻域计数和最后一个剩余配置的连接。图论引理与参数计算见论文。
 - 固定大小滑动层的 Lean 项目检查距离下界及保持空位跨部的交换引理。匹配构造、分量分类和唯一距离例外见论文。Python 独立核对 1,839 个层和 1,599,122 个有序配置对的距离。
 - 强路径积的 Lean 项目检查外色数、全着色的构造与障碍、两类有限条带排除及高维限制。双着色的通用上界构造见论文。

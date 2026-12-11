@@ -1,0 +1,9 @@
+name = "CycleSquareVisibility"
+version = "1.0.0"
+defaultTargets = ["CycleSquare", "Metric"]
+
+[[lean_lib]]
+name = "CycleSquare"
+
+[[lean_lib]]
+name = "Metric"

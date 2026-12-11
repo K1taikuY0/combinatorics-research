@@ -1,0 +1,220 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Mutual visibility and connected mutual visibility in squares of cycles}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the mutual-visibility number and the connected
+mutual-visibility number of the square of every cycle. At orders
+at least twelve, the connected number is four. At these orders
+the ordinary number is six, except on odd cycles of order at least
+twenty-one, where it is seven. We characterize the connected
+extremal sets at all orders at least twelve.
+\end{abstract}
+
+\section{Exact values}
+In a graph, a set $S$ is a mutual-visibility set if every pair of
+vertices in $S$ has a shortest path whose internal vertices avoid
+$S$. Its maximum size is the mutual-visibility number $\mu$.
+Requiring the graph induced by $S$ to be connected gives the
+connected mutual-visibility number $\mu_c$. Di Stefano introduced
+the ordinary parameter and determined it for cycles
+\cite{distefano}. Tonny and Shikhi introduced the connected
+parameter, obtained its values on cycles and asked for further
+families with known values \cite{tonny}.
+We consider $C_n^2$, the graph on the integers modulo $n$
+in which distinct vertices are adjacent when their circular distance
+in $C_n$ is at most two.
+
+\begin{theorem}\label{thm:main}
+For every $n\ge3$ the following table gives the two numbers.
+\[
+\begin{array}{c|cc}
+n & \mu(C_n^2) & \mu_c(C_n^2) \\
+\hline
+3\le n\le5 & n & n \\
+6\le n\le8 & 5 & 5 \\
+9\le n\le11 & 6 & 6 \\
+n\ge21\text{ odd} & 7 & 4 \\
+\text{all other } n\ge12 & 6 & 4
+\end{array}
+\]
+For $n\ge12$ the maximum connected mutual-visibility sets are
+exactly the translates of $\{0,1,3,4\}$.
+\end{theorem}
+
+If two vertices of the cycle have circular distance $d$, then
+their distance in the square is $\lceil d/2\rceil$. Each step in
+the square can cover at most two cycle edges, giving the lower
+bound. Taking steps of length two and, if needed, one step of
+length one along a shortest arc gives equality.
+For an even length $D<n/2$, the arc of length $D$ gives a
+unique square geodesic, using steps of length two in the arc's
+direction. To see this, assign signed increments from
+$\{-2,-1,1,2\}$ to its steps. In $D/2$ steps their sum has
+absolute value at most $D$. The sum is congruent to $D$ modulo
+$n$, so it equals $D$ and all steps have increment two.
+The same reasoning allows both directions when $D=n/2$ is even.
+
+\section{Ordinary upper bounds}
+For even $n\ge6$, vertices of either parity form a cycle with
+step length two. Every geodesic between vertices of that parity
+in the square is a geodesic in this parity cycle, by the signed
+increment argument with even circular distance. Thus for a
+mutual-visibility set the vertices of either parity must themselves
+form a mutual-visibility set in the parity cycle. At most three
+vertices of any cycle are mutually visible. Indeed, for four in
+circular order, consider the two arcs between the first and third
+vertices. Each has a selected internal vertex. This proves the
+upper bound six for even $n\ge6$.
+
+For odd $n$, addition of two generates a cyclic order of the
+$n$ vertices. If eight vertices are selected, their eight gaps
+in this order sum to $n$. The eight sums of two consecutive
+gaps total $2n$, so some sum is at most $k=\lfloor n/4\rfloor$.
+In the original cycle the corresponding three selected vertices
+lie on an arc of even length at most $2k<n/2$. Its unique
+geodesic in the square uses only steps of length two and passes
+through the middle selected vertex. A larger set would contain
+such an eight-element subset. This proves the upper bound seven.
+
+\section{Ordinary constructions}
+For $n\ge9$, let three starts partition the cycle into three
+arcs with lengths differing by at most one. Select each start
+and the vertex immediately after it. The distance between
+consecutive starts is at least three, and is at most
+$\lceil n/3\rceil$. Each two-element pair is adjacent. For
+vertices from different pairs, orient the arc across the gap
+between their pair starts, with no third pair on the arc.
+Its length $L$ is at most $\lceil n/3\rceil+1\le\lfloor n/2\rfloor$.
+The last inequality holds for $9\le n\le14$ by substitution
+and then follows by increasing $n$ by six.
+The only possible internal selected vertices on the arc have
+offsets $1$ and $L-1$. If $L$ is even, use steps of length two
+to avoid them. If $L$ is odd and at least five, take the one
+length-one step from offset two to three. The path takes even
+offsets before that step and odd offsets afterwards, again
+avoiding both blockers. If $L=3$, at most one of those blockers
+is present because both would require consecutive pair starts
+at distance two. Put the length-one step at the end far from
+the blocker. Lengths one and two give adjacent vertices.
+These paths establish six mutually visible vertices.
+
+Now let $n$ be odd and at least 21. Choose $q$ to be the largest
+odd integer at most $n/7$ and write $n=7q+2r$. Then $q\ge3$
+and $0\le r\le6$. Select seven vertices with cyclic gaps
+\[
+d_i=q+2\bigl(\lfloor (i+1)r/7\rfloor-\lfloor ir/7\rfloor\bigr)
+\qquad (0\le i<7).
+\]
+The gaps are odd, at least three and sum to $n$. The floor
+differences repeat with period seven. Any three consecutive
+gaps have sum at most $3q+2\lceil3r/7\rceil\le\lfloor n/2\rfloor$.
+For the first inequality the difference of the two rounding terms
+is at most $\lceil3r/7\rceil$. The second reduces to
+$4\lceil3r/7\rceil-2r+1\le q$. The left side, for $r=0$
+through six, is $1,3,1,3,1,3,1$.
+
+For any pair of the seven vertices, orient the arc with at most
+three gaps. Its length is at most $\lfloor n/2\rfloor$ by the
+three-gap bound. If it has one gap, it has no selected internal
+vertices. If it has two gaps, its length is even and the one
+internal selected vertex is at odd offset. A path using
+length-two steps avoids it. If it has three gaps $a,b,c$, its
+two internal selected offsets are odd $a$ and even $a+b$.
+Use length-two steps up to $a+1$, take a length-one step to
+$a+2$, and finish with length-two steps. The middle gap
+satisfies $b\ge3$, so this path avoids both selected offsets.
+All these paths use $\lceil L/2\rceil$ edges for arc length
+$L$ and are shortest.
+
+\section{Connected sets and the finite remainder}
+Suppose $n\ge12$. Any connected set has at most one circular
+gap greater than two. If two such gaps occur, the sets of
+vertices between them have no edge between them. Any arc
+connecting the two sets crosses one of the gaps and has length
+at least three. Thus we can list a connected set in circular
+order so that consecutive gaps on the list are all one or two.
+
+Consider a connected mutual-visibility set of size four,
+with consecutive gaps $a,b,c\in\{1,2\}$. Two successive
+gaps of length two give a forced two-step geodesic through
+their common selected vertex, since circular distance four
+has a unique shortest path in the square for $n\ge12$.
+The remaining words are $111,112,121,211,212$.
+In $111$, the endpoint pair at offsets zero and three has
+only two shortest paths, through offset one or two, both
+selected. In $112$ and $211$ the endpoints are separated
+by four with offset two selected. In $212$ the endpoints
+are at offsets zero and five. The opposite arc has length
+at least seven, so the shortest three-step paths all have
+forward increments of lengths $1,2,2$ in some order. Each
+passes through offset two or offset three, both selected.
+Consequently only $121$ remains.
+
+The corresponding set $\{0,1,3,4\}$ is connected. Every
+nonadjacent pair in it has a geodesic with internal vertex two.
+This set therefore attains four. Any connected set of at
+least five contains a connected set of exactly five, by pruning
+leaves in a spanning tree of its induced graph. Visibility is
+hereditary under taking subsets. Its first four and last four
+vertices in the circular list would both have gap word $121$.
+Their shared gaps would have to be both $21$ and $12$, a
+contradiction. This proves the connected result and the
+characterization for $n\ge12$.
+
+The cases $n\le5$ are complete graphs. The remaining ordinary
+upper bounds use a finite exhaustion for $6\le n\le19$.
+For $6\le n\le8$ there is no visible six-set. For
+$9\le n\le19$ there is no visible seven-set. For each check
+one vertex is fixed at zero by rotation, then every subset of
+the other vertices of the required size is tested. For a pair
+$u,v$, the test uses the distance formula and searches paths
+up to that length, allowing unselected vertices and the target
+$v$ after leaving $u$. Hence a passing pair has an avoiding
+geodesic. Heredity makes the next larger size sufficient for
+an upper bound. The following connected witnesses complete
+the small orders.
+\[
+\begin{array}{c|l}
+n & S\\\hline
+6,7 & \{0,1,2,3,4\}\\
+8 & \{0,1,2,4,5\}\\
+9,10,11 & \{0,1,3,4,6,7\}
+\end{array}
+\]
+The finite certificates in the accompanying Lean project
+check visibility and connectivity of this table. They prove that
+the search accepts exactly the allowed walks of the stated length
+bound and that the sublist enumeration is exhaustive.
+
+\paragraph{Verification.}
+Lean also checks the signed-displacement bound, the forced steps
+in short geodesics, the odd upper-bound gap sum, the balanced-gap
+estimates, the parity switch in the seven-vertex witness, and the
+connected gap-word argument.
+The graph-level assembly of these ingredients is given above.
+Python independently builds the square from its adjacency
+rule, computes distances by breadth-first search, exhausts
+small normalized subsets, and checks the large-order constructions.
+This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{distefano}
+G. Di Stefano.
+\emph{Mutual visibility in graphs}.
+Applied Mathematics and Computation 419 (2022), 126850.
+\href{https://doi.org/10.1016/j.amc.2021.126850}{doi:10.1016/j.amc.2021.126850}.
+\bibitem{tonny}
+Tonny K. B. and Shikhi M.
+\emph{Connected mutual-visibility in graphs}.
+arXiv:2609.18877 (2026).
+\url{https://arxiv.org/abs/2609.18877}.
+\end{thebibliography}
+\end{document}
