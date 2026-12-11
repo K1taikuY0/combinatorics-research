@@ -1,0 +1,200 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Completely mobile general position on triangle tori}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We determine the completely mobile general position number of
+$C_3\mathbin{\square}C_n$ for every $n\ge3$. It is three for $n=3,4$,
+four for $n=5,6$, and five for $n\ge7$. Two short labelled move
+sequences suffice for the lower bound at each order. A two-band
+metric argument reduces the verification of the infinite families
+to one torus per parity. Lean checks the finite certificates,
+the exhaustive small upper-bound computations, and the metric
+inequality used for the lift.
+\end{abstract}
+
+\section{The classification}
+A set of vertices is in general position if no vertex of the set
+lies on a shortest path between two other vertices of the set.
+Robots occupy distinct vertices and move one at a time along an
+edge to a vacant vertex, preserving general position. In a
+\emph{completely mobile} set, one legal sequence allows every
+labelled robot to visit every vertex. The largest size of such a
+set in $G$ is denoted $\operatorname{Mob}_{\rm gp}^{*}(G)$.
+This parameter was introduced in \cite[Section~6.1]{intro}.
+Shallcross, Tuite and Vesel classify ordinary mobility on tori and
+completely mobile general position on cylinders \cite{tori}. In
+ordinary mobility, the union of the robots' visits suffices. Their
+triangle-torus analysis \cite[Section~3.4]{tori} motivates asking
+how many robots can each traverse the entire triangle torus.
+
+\begin{theorem}
+For every $n\ge3$,
+\[
+\operatorname{Mob}_{\rm gp}^{*}(C_3\mathbin{\square}C_n)=
+\begin{cases}
+3& n\in\{3,4\},\\
+4& n\in\{5,6\},\\
+5& n\ge7.
+\end{cases}
+\]
+\end{theorem}
+
+Vertices are written $(x,y)$ with $x\in\mathbb Z_3$,
+$y\in\mathbb Z_n$. The graph distance is
+\[
+d((x,y),(x',y'))=d_3(x,x')+d_n(y,y'),
+\qquad
+d_n(y,y')=\min(r,n-r),\quad r=(y-y')\bmod n.
+\]
+Here $d_3(x,x')$ is zero for equal first coordinates and one otherwise.
+A triple of distinct vertices is in general position precisely when
+all three triangle inequalities for its distances are strict.
+
+\section{Upper bounds}
+Deleting any set of robots preserves complete mobility for the
+remaining robots. Omit the moves of the deleted robots from the
+original sequence, and use that every subset of a general-position
+set is again in general position.
+
+Suppose at least four robots are in general position and three of
+them have the same first coordinate $x$. Consider any fourth robot
+with second coordinate $y$. If $y$ is one of the three rows, the
+robot of that row at first coordinate $x$ lies on a product
+geodesic from the fourth robot to either of the other two. If $y$
+is distinct from the three rows, it lies in an open circular gap
+between two consecutive selected rows of $C_n$. Choose the robot at
+the third row as target. Every cycle path from $y$ to that row
+passes through an endpoint of the gap, so a shortest one passes
+through a row occupied by one of the three robots. The corresponding
+vertex at first coordinate $x$ lies on a product geodesic from the
+fourth robot to the target, by the displayed distance formula.
+This proves that each first coordinate supports at most two robots.
+
+Consequently, with six robots there are two at each first
+coordinate in every configuration. Any move changing first
+coordinate would create three there, so no robot can change first
+coordinate. The deletion observation therefore gives the upper
+bound five for all $n$.
+
+For $(n,k)=(3,4),(4,4),(5,5),(6,5)$ a stronger finite obstruction
+holds: no move of $k$ robots can change the second coordinate.
+By translations and reflection of the cycle, it suffices to test
+the directed move $(0,0)\to(0,1)$. Enumerate all $(k-1)$-subsets of
+the other $3n-2$ vertices and test whether adjoining the source
+and adjoining the destination both give general position. The
+numbers of candidate subsets are respectively $35,120,715,1820$.
+In each case no subset passes both tests. The companion Lean
+certificate checks these tests and proves the sublist enumeration
+is exhaustive. Since every robot would have to change its second
+coordinate, this proves the stated small upper bounds.
+
+\section{Labelled translation schedules}
+Write $Ax$ for a move of robot $A$ one step in the positive first
+coordinate, and $Ay$ for a move one step in the positive second
+coordinate. Write $AX$ and $AY$ for the respective negative moves.
+In the table all moves are listed in execution order. Robots are
+named $A,B,C,D,E$ in the order of their respective initial
+positions. Rows are interpreted modulo $n$. For $n\ge7$ set
+$L=\lfloor n/2\rfloor$ and use the base configuration
+\[
+ (0,0),\quad(1,1),\quad(2,2),\quad(0,L),\quad(1,L+1).
+\]
+For $n=3,4$ use $(0,0),(2,1),(2,n-1)$.
+For $n=5$ use $(0,0),(1,4),(2,1),(2,3)$.
+For $n=6$ use $(1,3),(1,5),(2,1),(2,4)$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$n$ & First-coordinate translation & Second-coordinate translation\\
+\midrule
+$3,4$ & \texttt{Ax Bx Cx} & \texttt{BX Ay By Cy Bx}\\
+$5$ & \texttt{Dx Bx Ax Cx} & \texttt{By Cy Dy Ay}\\
+$6$ & \texttt{Cx Dx Ax Bx} & \texttt{By Cy Dy Ay}\\
+$7$ & \texttt{AY BY Ex Dx Cx Bx Ax By Ay} & \texttt{Ey Dy Cy By Ay}\\
+$8$ & \texttt{Cy Ey Ex CY AY Dx BY EY Cx} & \texttt{Cy By Ey Ay Dy}\\
+    & \texttt{AY DY Bx By Dy Ay Ax Ay} & \\
+odd $\ge9$ & \texttt{AY BY Ex Dx Cx Bx Ax By Ay} & \texttt{Cy By Ey Ay Dy}\\
+even $\ge10$ & \texttt{AY Cy Ey Ex Dx Cx Bx Ax Ay EY CY}
+             & \texttt{Cy By Ey Ay Dy}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The endpoint of each sequence is the corresponding unit translate
+of the initial labelled configuration. The certificate checks
+that at the orders $3,4,5,6,7,8,9,10$ every configuration, including
+those during the sequences, has distinct positions and that all
+triples satisfy the strict distance tests.
+Once the sequences are known to be legal, they can be replayed
+from any translate, because translations are graph automorphisms.
+Execute first-coordinate blocks across all three columns and then
+one second-coordinate block, repeating this process through all
+$n$ rows. The labelled displacement at block boundaries visits
+every vertex of $\mathbb Z_3\times\mathbb Z_n$. Thus each robot
+visits the whole torus.
+
+\section{Lifting the schedules}
+The schedules for odd $n\ge9$ and even $n\ge10$ have the same
+word for all orders of the respective parity. Fix the parity
+$\epsilon\in\{0,1\}$ and compare $n=2L+\epsilon$ to the base
+$n_0=2L_0+\epsilon$, with $L_0=4$ in the odd case and $L_0=5$
+in the even case. At every intermediate state, each robot has
+fixed first coordinate and second coordinate of the form
+$bL+a$ modulo $n$, with $b\in\{0,1\}$ and $-1\le a\le3$.
+The integers $b,a$ at that step are independent of $L$. The two
+values of $b$ correspond to labels $A,B,C$ and $D,E$,
+respectively.
+
+Consider a pair with offset difference $\delta=a'-a$.
+If the labels have equal $b$, their cycle distance is $|\delta|$,
+since $|\delta|\le 4\le L$. If the labels have different $b$,
+order them with $b=0$ first. The two circular arc lengths are then
+$L+\delta$ and $L+\epsilon-\delta$, each nonnegative. Increasing
+$L$ adds $L-L_0$ to both lengths. Thus their distance increases
+by $L-L_0$ exactly when the $b$ values differ. In particular,
+distinct positions stay distinct. The same statement holds for
+the full product distance, since the first coordinate contributes
+a fixed term.
+
+For each triple, the slack in any one of its triangle inequalities
+is therefore its original slack plus $L-L_0$ times the corresponding
+triangle slack of the distance $|b-b'|$ on the two band labels.
+That added slack is nonnegative. Every strict inequality at the
+base size stays strict for all larger sizes of the fixed parity.
+Moves remain unit steps, and the net displacement of each labelled
+robot is unchanged. This proves legality and completes the
+classification.
+
+\paragraph{Verification.}
+Lean 4 verifies the two finite check results, the completeness
+of the normalized obstruction's subset enumeration, the strict
+triangle lift, and the minimum-of-two-arcs arithmetic used above.
+The finite checks use \texttt{native\_decide}. The column
+obstruction and the labelled translation argument are proved in
+the text. Python independently builds the graphs, uses breadth-first
+search for the metric, and checks all $2690$ normalized moves
+and $848$ moves in the explicit schedules for $3\le n\le60$.
+This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{intro}
+E. Shallcross, J. Tuite, A. Evans, A. Krishnakumar and S. Boshar.
+\emph{Solution to some conjectures on mobile position problems}.
+arXiv:2507.16622. \url{https://arxiv.org/abs/2507.16622}.
+\bibitem{tori}
+E. Shallcross, J. Tuite and A. Vesel.
+\emph{Mobile general position for torus and cylinder graphs}.
+arXiv:2611.41282, 2026. \url{https://arxiv.org/abs/2611.41282}.
+\end{thebibliography}
+\end{document}

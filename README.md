@@ -46,6 +46,7 @@
 | 树上互可见集合的滑动重构 | 给出各固定大小层的分量计数公式。指定层可用 `O(nk²)` 次算术运算计算。 | [在线阅读](reconfiguration/tree-visibility-components/PAPER.md) · [PDF 下载](reconfiguration/tree-visibility-components/tree-visibility-components.pdf?raw=true) · [项目源码](reconfiguration/tree-visibility-components/) · [复现包](downloads/tree-visibility-components-reproducibility.zip) |
 | 完全多部图的互可见重构 | 重构图的顶点连通度等于最小度，两者的值由宿主图各部大小给出。 | [在线阅读](reconfiguration/multipartite-visibility-connectivity/PAPER.md) · [PDF 下载](reconfiguration/multipartite-visibility-connectivity/multipartite-visibility-connectivity.pdf?raw=true) · [项目源码](reconfiguration/multipartite-visibility-connectivity/) · [复现包](downloads/multipartite-visibility-connectivity-reproducibility.zip) |
 | 完全多部图的固定大小互可见滑动层 | 给出每一层的连通分量数及同分量内的精确距离。仅在两个空位分别要在原来大小至少为 4 的两个部内换位时，连通层内的距离比一般公式多一步。 | [在线阅读](reconfiguration/multipartite-layer-components/PAPER.md) · [PDF 下载](reconfiguration/multipartite-layer-components/multipartite-layer-components.pdf?raw=true) · [项目源码](reconfiguration/multipartite-layer-components/) · [复现包](downloads/multipartite-layer-components-reproducibility.zip) |
+| 三角环面图的完全移动一般位置数 | 在 `C₃ □ C_n` 中，若 `n = 3, 4` 则为 3，若 `n = 5, 6` 则为 4，若 `n ≥ 7` 则为 5。每个机器人均须遍历整个图。 | [在线阅读](reconfiguration/complete-mobile-triangle-tori/PAPER.md) · [PDF 下载](reconfiguration/complete-mobile-triangle-tori/complete-mobile-triangle-tori.pdf?raw=true) · [项目源码](reconfiguration/complete-mobile-triangle-tori/) · [复现包](downloads/complete-mobile-triangle-tori-reproducibility.zip) |
 
 ## 核验范围
 
@@ -66,5 +67,6 @@
 - 强路径积的 Lean 项目检查外色数、全着色的构造与障碍、两类有限条带排除及高维限制。双着色的通用上界构造见论文。
 - Hoffman–Singleton 图的两项精确色数均通过 Lean 核验。Python 用最短路径独立检查三色方案中的 396 对同色顶点。
 - 直径二图的 Lean 项目检查保持正常着色的补全、补全后的距离上界，以及互可见着色到超图弱着色的归约。高围长超图的概率存在证明与点数上界见论文。
+- 三角环面图的 Lean 项目检查小环面的穷举上界、带标签的平移序列及推广时保持严格三角不等式的引理。Python 独立核对 2,690 个候选滑动和 848 步构造。
 
 原论文的另一项双转移博弈猜想（猜想 8.3）仍处于探索阶段。已对 27,160 组检测到最终周期的参数进行对照，未发现反例。

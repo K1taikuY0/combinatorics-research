@@ -1,0 +1,6 @@
+name = "CompleteMobileTriangleTori"
+version = "1.0.0"
+defaultTargets = ["TriangleTori"]
+
+[[lean_lib]]
+name = "TriangleTori"
