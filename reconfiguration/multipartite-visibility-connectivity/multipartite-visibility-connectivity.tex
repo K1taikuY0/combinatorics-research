@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Connectivity of mutual-visibility reconfiguration on complete multipartite graphs}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the maximum-connectivity question for all connected complete
+multipartite hosts. The reconfiguration graph has vertex connectivity
+equal to its minimum degree. The common value differs from the order of
+the host by at most two, with explicit criteria for both deficits.
+\end{abstract}
+
+\section{Statement and feasible configurations}
+Write $\mathcal R_\mathcal M(G)$ for the reconfiguration graph of
+mutual-visibility sets. A move adds one vertex, removes one vertex, or
+slides one token along an edge into an unoccupied vertex, with a feasible
+set at each end. A set is feasible if each pair of its vertices has a
+geodesic with no internal vertex in the set. The question of whether
+$\kappa(\mathcal R_\mathcal M(G))=\delta(\mathcal R_\mathcal M(G))$ for every
+connected $G$ was asked in \cite[Sections~3.3 and~7]{reconf}.
+
+\begin{theorem}
+Let $G$ be a complete multipartite graph on $N\ge2$ vertices with at
+least two nonempty parts. For $R=\mathcal R_\mathcal M(G)$,
+\[
+ \kappa(R)=\delta(R)=
+ \begin{cases}
+ N-2, & \text{two parts, both of size at least four},\\
+ N-1, & \text{exactly one part has size at most two},\\
+ N,   & \text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+Only pairs in the same part have distance two. Such a pair has every
+vertex outside its part as a possible middle vertex. Call a feasible
+set \emph{regular} if it omits vertices in at least two distinct parts.
+Every such set is feasible. In a noncomplete host any other feasible
+set omits vertices in just one part, and at most one vertex is selected
+in that part. These claims follow directly from the distance-two test.
+
+\section{Degrees}
+The empty configuration has degree $N$. A complete host gives a spanning
+$N$-cube via addition and removal. In a star with $N\ge4$, the leaf
+subsets also form a cube, of dimension $N-1$. The singleton centre and
+each centre--leaf configuration have at least $N-1$ neighbours in that
+cube by deleting or sliding the centre. A configuration with at least
+three leaves has degree $N-1$. This proves the formula for stars of order
+at least four, including their connectivity.
+
+For the remaining noncomplete hosts, consider a regular set. If it has
+exactly two gaps, there are $N-2$ token removals. When there are at least
+three parts, a token in a third part can slide to either gap while leaving
+a regular set. With two parts, one of size $m\in\{2,3\}$, each of the
+$m-1$ tokens of that part can slide to the other part's gap. The resulting
+set is feasible because it leaves only $m-2\le1$ selected in the part with
+gaps. When both parts have size at least four, two gaps in different parts
+give a set with no valid addition or slide and exactly $N-2$ removals.
+If the set has at least three gaps and gaps in at least two parts, its
+regular additions and removals give at least $N-1$ moves. The only way to
+lose such a move is to fill the sole gap in one of exactly two parts with
+gaps. In that case a slide into a gap of the other part keeps the result
+regular. Take the moving token in a full third part if there is one, or
+from the singly gapped part in a bipartite host. Its size is at least two
+because the star case was handled separately.
+
+For a feasible set outside the regular region with $h\ge2$ gaps all in a
+part of size $b$, there are at least $(N-b)(1+h)$ regular neighbours.
+Delete any token from outside the gapped part or slide such a token into
+any gap. Here $h\ge b-1$. In a nonstar host of order $N\ge6$ we have
+$b\ge2$ and $N-b\ge2$, so $(N-b)b>N$. A one-gap set has $N-1$ deletions
+and no addition. The slides that fill its gap come precisely from the
+other parts of size at most two. Such a one-gap set is itself feasible
+exactly when the part containing its gap has size at most two.
+These degree counts give the displayed minimum when $N\ge6$.
+
+\section{Connectivity}
+\begin{lemma}
+In the $d$-cube, $d\ge4$, deleting at most $2d-3$ vertices leaves a
+component containing every survivor with at most one exception.
+\end{lemma}
+\begin{proof}
+Split the cube into two $(d-1)$-cubes and use the standard fact that the
+$k$-cube is $k$-connected. This fact also follows by induction on $k$ using
+the matching between the halves. If both halves lose at most $d-2$ vertices,
+they remain connected and a matched pair survives, since $2^{d-1}>2d-3$.
+Otherwise one half still loses at most $d-2$ vertices and remains
+connected. Let $C$ be the survivors of the other half outside its
+component. All matched neighbours of $C$ in the connected half are
+deleted. If $C$ contains adjacent $u,v$, their two internal neighbourhoods
+are disjoint and have $2d-2$ vertices in total. At most $|C|$ of them
+can be in $C$, with the rest deleted. Along with the $|C|$ lost matches
+this is at least $2d-2$ deletions. If $C$ has at least two vertices and no
+adjacent pair, two vertices of $C$ have at most two common neighbours.
+Their union of at least $2d-4$ neighbours in the half is deleted, plus
+at least two matched neighbours. Both cases exceed the deletion budget.
+\end{proof}
+
+Suppose $N\ge6$ and delete a set $F$ of fewer than $\delta(R)$ vertices.
+For every pair $e=\{u,v\}$ in different parts, all subsets of $V(G)\setminus e$
+form an $(N-2)$-cube of regular sets. Since $|F|\le N-1\le 2(N-2)-3$,
+the lemma gives a local component covering all but at most one survivor
+in each cube. For two such pairs sharing a vertex, their cubes intersect
+in a cube with $2^{N-3}>N+1$ vertices. A vertex in the intersection
+survives and lies in both local components. The graph on pairs joined
+by sharing a vertex is the connected line graph of $G$. Thus all the
+local components belong to one component $C$ of $R-F$.
+
+Every regular addition or removal edge belongs to a common cube, by
+choosing two gaps in the larger set. Therefore a surviving regular set
+outside $C$ has all its regular addition and removal neighbours in $F$.
+These neighbourhoods each have at least $N-2$ vertices, and two distinct
+sets share at most two such neighbours by the cube distance rule. Two
+regular survivors outside $C$ would require $|F|\ge 2N-6>N-1$. Thus
+at most one regular survivor lies outside $C$.
+
+A feasible set with at least two gaps confined to a single part has
+more than $N$ regular neighbours, so it joins $C$ if it survives.
+Consider a surviving one-gap set with gap $x$ in a part of size
+$b\in\{1,2\}$. It has $N-b$ regular deletion neighbours, each of size
+$N-2$. If one of those survives, the one-gap set joins $C$. Indeed, if
+the only surviving one were outside $C$, its $N-2$ token removals would
+all be in $F$ at size $N-3$. Together with the $N-b-1$ deletions of size
+$N-2$ this would exceed $N-1$. If none survives and $b=2$, deleting the
+remaining token of the gapped part gives a two-gap neighbour already
+in $C$ unless that vertex too is in $F$. Thus the only remaining case
+has $|F|=N-1$, with $F$ consisting exactly of the regular deletion
+neighbours and, for $b=2$, this one additional vertex.
+
+This last case requires $\delta(R)=N$. There is another part of size at
+most two, so slide a token at a vertex $y$ in that part into the gap.
+The resulting one-gap set survives, since it has size $N-1$ and all of
+$F$ has size $N-2$ as configurations. Its regular deletion neighbours
+intersect $F$ in at most the set omitting $x,y$. At least $N-3$ survive,
+so it joins $C$ and brings the original one-gap set with it.
+
+All surviving sets outside $C$ are now regular, with at most one left.
+That set has degree at least $\delta(R)>|F|$ and hence a surviving
+neighbour in $C$. This proves the lower bound. For the remaining small
+hosts of order at most five, the accompanying program independently
+builds the feasible sets by shortest-path search and checks every
+deletion of size $\delta(R)-1$. This size suffices because any smaller
+disconnecting deletion could be extended while keeping survivors on
+both sides. The singleton host gives a single reconfiguration edge.
+
+\paragraph{Verification.} The Lean project checks the overlap argument,
+the regular-neighbourhood counting step, and the last-vertex argument.
+The cube lemma and multipartite graph calculations are given above.
+Python independently checks degrees through order nine and all relevant
+small cuts. This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{reconf} J. A. Fres\'an-Figueroa, I. A. Goldfeder, and A. Lozano-Pi\~na.
+Reconfiguration graphs of mutual-visibility sets.
+arXiv:2610.24324 (2026).
+\url{https://arxiv.org/abs/2610.24324}.
+\end{thebibliography}
+\end{document}

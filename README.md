@@ -1,0 +1,56 @@
+# 组合数学研究成果索引
+
+2026 年 12 月 11 日。每个复现包包含论文源文件、Lean 项目和独立 Python 核验程序。
+
+## 组合博弈
+
+| 课题 | 结论 | 文件 |
+| --- | --- | --- |
+| Petersen 图上的 Maker–Breaker 度数博弈 | 最优对弈下，Maker 恰在第 6 次落子取胜。若双方首边不相邻，则恰在第 5 次取胜。 | [论文](combinatorial-games/petersen-degree-game/petersen-degree-game.pdf) · [项目源码](combinatorial-games/petersen-degree-game/) · [复现包](downloads/petersen-degree-game-reproducibility.zip) |
+| Lengyel 多转移博弈 | 当竖直移除量为 1、水平移除量为正偶数且不超过奇数转移上限时，给出全部局面的格兰迪值及最小水平周期。 | [论文](combinatorial-games/multitransfer-period/multitransfer-period.pdf) · [项目源码](combinatorial-games/multitransfer-period/) · [复现包](downloads/multitransfer-period-reproducibility.zip) |
+
+## 叠杯问题
+
+| 课题 | 结论 | 文件 |
+| --- | --- | --- |
+| 完全二叉树叠杯 | 7 顶点树的根不可达，反驳 arXiv 版猜想 30。高度 4 至 7 的全部目标均有合法叠杯证书。 | [论文](cup-stacking/binary-tree-cup-stacking/binary-tree-cup-stacking.pdf) · [项目源码](cup-stacking/binary-tree-cup-stacking/) · [复现包](downloads/binary-tree-cup-stacking-reproducibility.zip) |
+| 离心率至多 3 的叠杯目标 | 给出四类带权精确覆盖模式。对树给出线性时间充要条件及叠杯构造。 | [论文](cup-stacking/cup-stacking-obstructions/cup-stacking-obstructions.pdf) · [项目源码](cup-stacking/cup-stacking-obstructions/) · [复现包](downloads/cup-stacking-obstructions-reproducibility.zip) |
+
+## 组合设计
+
+| 课题 | 结论 | 文件 |
+| --- | --- | --- |
+| Steiner 三元系三倍化 | Bose 三倍化保持超过 3 点的系统的惰性燃烧数。坐标直积使该数量增加 1，当且仅当三元同态空间的维数等于原燃烧数。 | [论文](combinatorial-designs/steiner-lazy-tripling/steiner-lazy-tripling.pdf) · [项目源码](combinatorial-designs/steiner-lazy-tripling/) · [复现包](downloads/steiner-lazy-tripling-reproducibility.zip) |
+
+## 图的着色与覆盖
+
+| 课题 | 结论 | 文件 |
+| --- | --- | --- |
+| 笛卡尔积着色的支配数下界 | 构造 98 顶点反例及素数参数族，拟议下界与色数的差无界。 | [论文](graph-visibility/rook-product-visibility/rook-product-visibility.pdf) · [项目源码](graph-visibility/rook-product-visibility/) · [复现包](downloads/rook-product-visibility-reproducibility.zip) |
+| 块图的 2-距离互可见着色 | 给出与团覆盖数相等的充要条件。给定各块后，两种最优值均可线性计算。 | [论文](graph-visibility/block-visibility-coloring/block-visibility-coloring.pdf) · [项目源码](graph-visibility/block-visibility-coloring/) · [复现包](downloads/block-visibility-coloring-reproducibility.zip) |
+| 森林锥图的双互可见着色 | 完整判定色数为 1、2 或无穷。连通森林有四种最小连通障碍。 | [论文](graph-visibility/dual-visibility-forest-cones/dual-visibility-forest-cones.pdf) · [项目源码](graph-visibility/dual-visibility-forest-cones/) · [复现包](downloads/dual-visibility-forest-cones-reproducibility.zip) |
+| 汉明图的独立互可见着色 | 设字母表大小为 q，最小素因子为 p。维数小于 2p 时恰需 q 色。三元情形从第 6 维起超过 3 色。 | [论文](graph-visibility/hamming-independent-visibility/hamming-independent-visibility.pdf) · [项目源码](graph-visibility/hamming-independent-visibility/) · [复现包](downloads/hamming-independent-visibility-reproducibility.zip) |
+| 路径幂图的连通互可见数 | 普通与连通互可见数相同。在完全图情形为 n，其余情形为 min(n−1, 2k)。 | [论文](graph-visibility/path-power-visibility/path-power-visibility.pdf) · [项目源码](graph-visibility/path-power-visibility/) · [复现包](downloads/path-power-visibility-reproducibility.zip) |
+
+## 重构与计数
+
+| 课题 | 结论 | 文件 |
+| --- | --- | --- |
+| 树上互可见集合的滑动重构 | 给出各固定大小层的分量计数公式。指定层可用 `O(nk²)` 次算术运算计算。 | [论文](reconfiguration/tree-visibility-components/tree-visibility-components.pdf) · [项目源码](reconfiguration/tree-visibility-components/) · [复现包](downloads/tree-visibility-components-reproducibility.zip) |
+| 完全多部图的互可见重构 | 重构图的顶点连通度等于最小度，两者的值由宿主图各部大小给出。 | [论文](reconfiguration/multipartite-visibility-connectivity/multipartite-visibility-connectivity.pdf) · [项目源码](reconfiguration/multipartite-visibility-connectivity/) · [复现包](downloads/multipartite-visibility-connectivity-reproducibility.zip) |
+
+## 核验范围
+
+- Petersen 图与棋盘车反例族的主要结论已通过 Lean 检查。
+- 树的 Lean 项目检查计数规则和唯一代表，图论部分在论文中引用原预印本的分量结构定理。
+- 块图的 Lean 项目检查从显式分隔假设出发的色类与覆盖等价。论文给出块树解释、精确公式和算法证明。
+- 森林锥图的 Lean 项目检查锥图判据、七个障碍及其传递、允许结构的两色构造。任意森林如何归入这些结构，由论文给出证明。
+- Lengyel 多转移博弈的 Lean 项目检查移动递推、格兰迪值和最小最终水平周期。一般参数仍开放。
+- Steiner 三元系的 Lean 项目检查闭合截面判据、Bose 保持燃烧数、直积生成判据与上下界。直积的维数判据由论文证明。
+- 完全二叉树的 Lean 项目检查 7 顶点反例和 512 个目标的正证书。另两个不可达深度由 Python 穷举检查。
+- 离心率至多 3 的 Lean 项目检查局部合并、带权覆盖与树枝计数判据。图论归约在论文中给出。
+- 汉明图的 Lean 项目检查模零和排序、尖锐障碍、坐标变更次序以及三元二维切片。切片结论向高维传播的证明见论文。
+- 路径幂图的 Lean 项目检查对任意可行集的上界，以及达到上界的连通构造。
+- 完全多部图的 Lean 项目检查公共分量的拼接、邻域计数和最后一个剩余配置的连接。图论引理与参数计算见论文。
+
+原论文的另一项双转移博弈猜想（猜想 8.3）仍处于探索阶段。已对 27,160 组检测到最终周期的参数进行对照，未发现反例。

@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{The clique bound for independent mutual visibility in Hamming graphs}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $p$ be the smallest prime divisor of the alphabet size $q$. The
+independent mutual-visibility chromatic number of the $d$-dimensional
+Hamming graph is $q$ for $1\le d<2p$. The sum colouring attains this bound
+and fails precisely at dimensions $d\ge 2p$. For the ternary alphabet,
+we prove that the chromatic number exceeds three precisely at dimensions
+$d\ge 6$.
+\end{abstract}
+
+\section{A short zero-sum ordering}
+An independent mutual-visibility colour class is an independent set $S$
+such that any two of its vertices admit a shortest path whose internal
+vertices lie outside $S$. Bre\v{s}ar, Peterin, Samadi and Yero ask for the
+independent mutual-visibility chromatic number of $K_q^{\square d}$ in
+\cite[Section~6]{bre}. We write this number as $\chi_{\mu}^{\mathrm{i}}$.
+
+\begin{lemma}
+Let $q\ge2$ and let $p$ be its smallest prime divisor. A zero-sum multiset
+of fewer than $2p$ nonzero elements of $\mathbb Z/q\mathbb Z$ can be ordered
+so that every proper nonempty prefix has nonzero sum. At length $2p$ this
+is false in general.
+\end{lemma}
+\begin{proof}
+From the current sum $s$, choose an available term other than $-s$ until the
+last term. If this succeeds there is nothing more to prove. If it stops with
+$k>1$ terms, every remaining term is the same $a=-s$. Moreover $ka=-s=a$.
+The order $e$ of $a$ consequently divides $k-1$. The integer $e$ is a
+nontrivial divisor of $q$, so $e\ge p$. There are $m\ge e+1$ copies of $a$
+in the original multiset. Put the other terms, in any order, into a list
+$B$ of length $\ell$. We have $m+\ell<2p\le 2e$. Also $\ell>0$, since an
+all-$a$ zero sum of length strictly between $e$ and $2e$ is impossible.
+
+Consider the order $a^j B a^{m-j}$ for $m-e+1\le j\le e-1$. Both runs
+of $a$ have length below $e$. No proper nonempty prefix confined to the
+first run has zero sum. A prefix ending at or after the end of $B$ leaves a
+nonempty suffix of fewer than $e$ copies of $a$, and that suffix has nonzero
+sum. For a proper nonempty prefix of $B$ with sum $b$, the only obstruction
+is $ja+b=0$. The values $ja$ are distinct over the candidate interval, so
+that prefix forbids at most one $j$. There are $2e-m-1\ge\ell$ candidates
+and only $\ell-1$ proper nonempty prefixes of $B$. Some $j$ works.
+
+For sharpness take $2p$ copies of the element $q/p$, whose order is $p$.
+Every ordering has a zero-sum prefix at length $p$.
+\end{proof}
+
+\section{Hamming graphs}
+\begin{theorem}
+For $1\le d<2p$ we have $\chi_{\mu}^{\mathrm{i}}(K_q^{\square d})=q$.
+The colouring $x\mapsto\sum_i x_i\pmod q$ works exactly in those dimensions.
+\end{theorem}
+\begin{proof}
+Holding all coordinates except one fixed gives a $q$-clique, which forces
+at least $q$ colours. Number the alphabet by residues mod $q$. Changing any
+single coordinate changes the sum colour. For two equal-colour vertices
+$x,y$, a shortest path changes each differing coordinate once, from its
+symbol in $x$ directly to its symbol in $y$. The modular increments are
+nonzero and have sum zero. Their number is at most $d$. Use Lemma~1 to order
+the coordinate changes. The proper nonempty prefixes avoid zero, so the
+internal vertices avoid the original colour. When $d\ge 2p$, start at the
+zero word and change $2p$ coordinates to $q/p$. Every geodesic encounters
+the endpoint colour after exactly $p$ changes.
+\end{proof}
+
+\begin{theorem}
+For $q=3$, a three-colour independent mutual-visibility colouring exists
+if and only if $1\le d\le5$.
+\end{theorem}
+\begin{proof}
+Every proper three-colouring of the graph is affine over $\mathbb F_3$.
+In fact on each coordinate line the colouring is a permutation of the
+three symbols, so it has slope $1$ or $2$. In a two-coordinate slice,
+two parallel lines with different slopes would agree at some symbol,
+since the difference of their line functions is affine with nonzero
+slope. That would give equal colours to adjacent vertices. Thus all
+parallel lines in a slice have the same slope. Varying the other
+coordinates one at a time shows that the slope $a_i$ in direction $i$ is
+constant throughout the graph. The colouring is consequently
+$c(x)=b+\sum_i a_i x_i$, with each $a_i\ne0$. If $d\ge6$, change six
+coordinates by $a_i^{-1}$ each. The endpoints have the same colour,
+and at the third step every geodesic returns to that colour. The positive
+cases follow from Theorem~1.
+\end{proof}
+
+\paragraph{Verification.} Lean 4 checks the modular ordering lemma, its
+obstruction, and the existence of an avoiding schedule of coordinate
+changes. It also checks the finite affine-slice claim using
+\texttt{native\_decide}. The graph translation and propagation from slices
+to the whole graph are above. A separate Python program checks the
+construction against exhaustive search over small zero-sum multisets and
+replays paths within sample Hamming intervals. This work was developed
+with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{bre} B. Bre\v{s}ar, I. Peterin, B. Samadi, and I. G. Yero.
+Independent mutual-visibility coloring and related concepts.
+\emph{Aequationes Mathematicae} (2026).
+\url{https://arxiv.org/abs/2505.04144}.
+\end{thebibliography}
+\end{document}

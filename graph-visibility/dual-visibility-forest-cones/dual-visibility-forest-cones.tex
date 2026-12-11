@@ -1,0 +1,167 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\dual}{\chi_{\mu_{\mathrm d}}}
+\newcommand{\cone}{K_1\vee F}
+\hypersetup{pdftitle={Dual mutual-visibility coloring of cones over forests}}
+
+\begin{document}
+\begin{center}
+{\LARGE Dual mutual-visibility coloring\\[2pt] of cones over forests\par}
+\medskip
+11 December 2026
+\end{center}
+
+\begin{abstract}
+We determine the dual mutual-visibility chromatic number of the
+cone over every finite forest. A colorable cone has chromatic
+number for this parameter one or two. A connected rim is colorable
+exactly when it has diameter at most three or has diameter four
+with a particular two-branch structure. We also classify disconnected
+rims and give a minimal list of induced obstructions for connected
+rims.
+\end{abstract}
+
+\section{Reduction at the universal vertex}
+
+The cone over a graph $F$ is $K_1\vee F$, obtained by adding a vertex
+$a$ adjacent to every vertex of $F$. A set $S$ is dual
+mutual-visible if any two distinct vertices both in $S$ or both
+outside $S$ have a shortest path with all internal vertices
+outside $S$. A dual mutual-visibility coloring partitions the
+vertex set into such sets. Its least number of colors is
+$\dual$, with value $\infty$ when no partition exists. Babu et
+al.~\cite[Section~7]{babu} ask for a characterization of the
+graphs with value $\infty$.
+
+Consider the class containing $a$ and mark its rim vertices with
+$1$, marking the others with $0$. Every nonadjacent rim pair has
+distance two in the cone. For a pair of equal marks, the class
+containing $a$ thus requires a common rim neighbor marked $0$.
+Conversely, such a marking makes the class containing $a$ dual
+mutual-visible. Its complement is also dual mutual-visible, since
+$a$ gives a two-edge path through a vertex outside the complement
+for every nonadjacent pair. Thus a cone is colorable exactly when
+the rim has such a marking, and it can then use at most two colors.
+
+For a forest, a pair at distance at least three, including
+vertices in different components, must have opposite marks.
+A pair at distance two may have equal marks only when its unique
+intermediate vertex has mark $0$.
+
+\section{Classification}
+
+\begin{theorem}\label{thm:classification}
+Let $F$ be a finite forest. If $\cone$ is complete, then
+$\dual(\cone)=1$. In every other case, $\dual(\cone)=2$
+precisely when one of the following holds.
+\begin{enumerate}
+\item $F$ is a tree of diameter at most three.
+\item $F$ is a tree of diameter four. Its center has exactly two
+neighbors, and one of these neighbors has exactly one leaf child
+when the tree is rooted at its center.
+\item $F$ has exactly two components. Both are stars (a single
+vertex and a single edge are allowed) and one has at most two
+vertices.
+\end{enumerate}
+In the remaining cases $\dual(\cone)=\infty$.
+\end{theorem}
+
+\begin{proof}
+The empty forest and the connected rims $K_1,K_2$ are precisely the
+complete cases. No noncomplete graph can use one color: every
+shortest path between a nonadjacent pair has an internal vertex
+of that color.
+
+For disconnected rims, all marks in each component are constant,
+and different components must have opposite marks. Thus there
+are at most two components. The component marked $1$ must be a
+clique, hence has at most two vertices. The component marked $0$
+must have diameter at most two, so it is a star. These conditions
+also suffice with the indicated marks.
+
+A nontrivial tree of diameter at most three is a star or a double
+star. Split a double star at its central edge, mark both central
+vertices $0$, and mark the leaves on one side $0$ and those on
+the other side $1$. Equal-mark nonadjacent pairs within one side
+use its central vertex. Across the central edge, the only
+equal-mark nonadjacent pairs consist of a leaf marked $0$ and the
+other center. Their path passes through the leaf's own center. A
+star can be marked entirely $0$.
+
+For diameter four, each branch from the center has depth one or two.
+There are at least two branches of depth two. Three such branches
+are impossible because three leaves, one on each, would be pairwise
+at distance four. With exactly two depth-two branches, any additional
+center neighbor at depth one forms a triple of pairwise distance at
+least three with one leaf from each deep branch. Hence the center
+has degree two.
+
+If both neighbors have two or more outer leaves, the distance-four
+pairs force the marks of each leaf group to be constant and the two
+groups to have opposite marks. Each center neighbor is at distance
+three from the other leaf group, so it has the same mark as its own
+leaves. The two leaves of the group marked $1$ can then have no
+intermediate vertex marked $0$. Hence at least one group is a
+singleton. For sufficiency, mark that singleton and its neighbor
+$1$, and mark all other vertices $0$. Every equal-mark nonadjacent
+pair has a common neighbor marked $0$ on the other branch.
+
+A marking restricts to an induced connected subtree, since the
+unique path between two of its vertices stays inside it. A tree
+of diameter at least five contains an induced six-vertex path.
+On this path the distance-at-least-three pairs force the marks
+to have form $000111$ or $111000$. In each form the three
+consecutive $1$'s violate the distance-two condition. This rules
+out every larger diameter.
+\end{proof}
+
+\section{Connected obstructions and verification}
+
+For connected rims, the proof gives four inclusion-minimal
+induced forbidden subtrees.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Order & Shape\\
+\midrule
+6 & A path on six vertices\\
+6 & A center with two arms of length two and one of length one\\
+7 & A center of degree two with two outer leaves on each side\\
+7 & A center with three arms of length two\\
+\bottomrule
+\end{tabular}
+\end{center}
+A larger diameter contains the first. When diameter is four,
+the three excluded cases contain one of the other three. Each
+one becomes permitted upon removing any one leaf, proving
+minimality among connected subtrees.
+
+For disconnected rims the obstructions are three separate
+components, a $P_3$ in each of two components, or a $P_4$ in one
+component and a vertex in another. The component condition
+matters because removing an intermediate vertex from a general
+induced subforest can destroy a permitted marking.
+
+The Lean development checks the universal-vertex reduction,
+the seven obstructions and their transfer along
+witness-preserving embeddings, and markings for the allowed
+families. The structural argument for arbitrary
+forests is given above. An independent Python verifier compares
+the classification with exhaustive markings of every unlabeled
+forest of order at most thirteen. This note and its formalization
+were developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{babu}
+S.\ Babu, M.\ Jakovac, D.\ Kuziak, A.\ Lakshmanan S., and I. G.\ Yero.
+\newblock A variety of the mutual-visibility coloring problem for graphs.
+\newblock arXiv:2609.31427v1, 2026.
+\newblock \url{https://arxiv.org/abs/2609.31427v1}.
+\end{thebibliography}
+\end{document}

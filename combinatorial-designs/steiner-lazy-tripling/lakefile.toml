@@ -1,0 +1,6 @@
+name = "SteinerFiber"
+version = "1.0.0"
+defaultTargets = ["SteinerFiber"]
+
+[[lean_lib]]
+name = "SteinerFiber"

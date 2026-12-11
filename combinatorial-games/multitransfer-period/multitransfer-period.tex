@@ -1,0 +1,132 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\mex}{\operatorname{mex}}
+\hypersetup{pdftitle={Exact periods in a family of Lengyel multitransfer games}}
+
+\begin{document}
+\begin{center}
+{\LARGE Exact periods in a family of\\[2pt] Lengyel multitransfer games\par}
+\medskip
+11 December 2026
+\end{center}
+
+\begin{abstract}
+Danai, Ellis and Thanatipanonda asked for the horizontal period of
+the Lengyel multitransfer game $L^*(a,b,c)$. We give a closed
+Sprague--Grundy formula when $b=1$, $a$ is positive and even,
+$c$ is odd, and $a\le c$. The least eventual horizontal period
+is $c+1$ and holds from the initial column. Lean 4 checks the
+formula and the least-period claim.
+\end{abstract}
+
+\section{The formula}
+
+The game $L^*(a,b,c)$ of \cite[Definition~9.1]{det}
+has positions $(x,y)\in\mathbb N^2$ and moves
+\[
+ (-a,0),\quad (0,-b),\quad (-j,j)\quad(1\le j\le c),
+\]
+provided the resulting position has no negative coordinate.
+Every move decreases the pair $(x,y)$ in lexicographic order.
+The Grundy value is the minimum excluded nonnegative integer
+($\mex$) among the values of the legal options.
+
+Write $r_x=x\bmod(c+1)$ and let $T(z)=z\mathbin{\oplus}1$
+toggle the least significant bit. Thus $T$ swaps consecutive
+pairs $2j,2j+1$. The question in \cite[Section~10, Question~3]{det}
+asks for the horizontal period of $L^*(a,b,c)$ in general.
+
+\begin{theorem}\label{thm:formula}
+Fix a positive even $a$ and a positive odd $c$ with $a\le c$.
+In $L^*(a,1,c)$, the Grundy value is
+\[
+ G(x,y)=r_x\mathbin{\oplus}\bigl((x+y)\bmod 2\bigr).
+\]
+The least eventual horizontal period is $c+1$, with preperiod zero.
+\end{theorem}
+
+\begin{proof}
+First omit the horizontal move. A transfer preserves $x+y$, so
+its proposed value is obtained from $r_{x-j}$ by the same
+bit toggle as at $(x,y)$. The unmodified residues of the transfer
+options never equal $r_x$. Each $s<r_x$ occurs by taking
+$j=r_x-s$, which lies between $1$ and $\min(c,x)$.
+
+At $y=0$, when $x$ is even this gives the mex $r_x$ immediately.
+When $x$ is odd, $r_x$ is odd because $c+1$ is even. Its proposed
+value is then $r_x-1$. Every integer $k<r_x-1$ has
+$T(k)<r_x$, so appears among the toggled options. The value
+$r_x-1$ cannot occur, since its preimage is $r_x$.
+
+For the induction upward in $y$, use the identity
+\[
+ \mex\bigl(T(S)\cup\{m\}\bigr)=T(m)
+ \quad\text{if}\quad m=\mex(S).
+\]
+Indeed $T(m)$ is absent, while any $k<T(m)$ either equals $m$
+or has $T(k)<m$. Incrementing $y$ toggles every transfer option.
+If a vertical option was present at the preceding position,
+its toggled value is the preceding position's own value,
+which is already supplied by the new vertical option. Thus
+the identity shows that the next mex is the toggled preceding
+mex. This proves the formula without the horizontal move.
+
+Now the horizontal move, when present, preserves the parity
+of $x+y$ because $a$ is even. Its residue $r_{x-a}$ differs
+from $r_x$ because $1\le a\le c$. Hence it adds a value distinct
+from the existing mex, preserving that mex. The formula solves
+the full recurrence, whose uniqueness follows by lexicographic
+induction.
+
+Since $c+1$ is even, the displayed expression is horizontally
+periodic with period $c+1$ from column zero. If a positive
+integer $p$ is an eventual period, shifting the two compared
+positions by sufficiently many multiples of $c+1$ shows it
+holds from column zero as well. If $p$ is even, equality at
+$(0,0)$ forces $p\equiv0\pmod{c+1}$. If $p$ is odd, equality
+there forces $p\equiv1\pmod{c+1}$. In the latter case the value
+at $(p+1,0)$ equals $2$, whereas at $(1,0)$ it is $0$. Here
+$c\ge 3$ because $a$ is positive and even. Thus the latter
+case is impossible, and every period is a multiple of $c+1$.
+\end{proof}
+
+\section{Examples and verification}
+
+When $(a,c)=(2,5)$, row $y=0$ starts $0,0,2,2,4,4$ and repeats.
+Row $y=1$ toggles the last bit of every entry. The formula
+does not depend on the allowed even choice of $a$.
+
+\begin{center}
+\begin{tabular}{@{}cclc@{}}
+\toprule
+$c$ & least horizontal period & one period in row $y=0$
+   & allowed $a$\\
+\midrule
+3 & 4 & $0,0,2,2$ & $2$\\
+5 & 6 & $0,0,2,2,4,4$ & $2,4$\\
+7 & 8 & $0,0,2,2,4,4,6,6$ & $2,4,6$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Lean file proves that the candidate satisfies the literal
+move recurrence and that a solution is unique. It also checks
+the least eventual period, allowing any candidate preperiod.
+An independent Python program evaluates legal options without
+assuming periodicity. It compares 41,400 positions in 120 games
+with the formula and checks all smaller candidate periods.
+This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{det}
+A.\ Danai, P.\ Ellis, and T. A.\ Thanatipanonda.
+\newblock Two dimensional subtraction -- transfer games.
+\newblock arXiv:2602.14325, 2026.
+\newblock \url{https://arxiv.org/abs/2602.14325}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,170 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F_3}
+\newcommand{\rankL}{b_{\mathrm L}}
+\hypersetup{pdftitle={Lazy burning under two triplings of Steiner triple systems}}
+
+\begin{document}
+\begin{center}
+{\LARGE Lazy burning under two triplings\\[2pt] of Steiner triple systems\par}
+\medskip
+11 December 2026
+\end{center}
+
+\begin{abstract}
+The lazy burning number of a Steiner triple system is its
+minimum generating size under pair completion. We determine
+how it changes under two three-layer constructions. Bose
+tripling preserves the number for every finite system of order
+greater than three. The coordinatewise product with the
+three-point system raises it by one precisely when the space of
+ternary homomorphisms has dimension equal to the generating size.
+These conclusions follow from a criterion for generation in
+three-layer extensions.
+\end{abstract}
+
+\section{Pair completion and three-layer extensions}
+
+In a Steiner triple system $X$, each pair of distinct points
+lies in a unique triple. Write $x*y$ for the remaining point,
+and set $x*x=x$. The operation is commutative and satisfies
+$x*(x*y)=y$. Closure under this operation is exactly the set
+eventually burned from a set of initial seeds in the lazy burning
+process. Write $\rankL(X)$ for the minimum number of seeds that
+generate $X$.
+
+Burgess et al.~\cite[Section~5]{burgess} ask when tripling a
+Steiner triple system increases this number. Ma and Zhang
+\cite{ma} distinguish two rules in their work on ordinary burning.
+The coordinatewise rule takes the direct product with the
+three-point affine line, whose pair completion is $i\circ j=-i-j$
+in $\F$. The Bose rule has the same vertical triples above each
+$x$ and uses
+\[
+ \{(x,i),(y,i),(x*y,i+1)\}
+   \qquad (x\ne y,\ i\in\F)
+\]
+as its other triples. We treat both rules.
+
+\begin{lemma}\label{lem:fibers}
+Let $Y$ have point set $X\times\F$ and a Steiner pair-completion
+operation that projects to $*$ and restricts to $\circ$ on
+each fiber. If a seed set generates $X$ after projection, then it
+generates $Y$ precisely when its prescribed labels fail to extend
+to a function $f:X\to\F$ whose graph is closed in $Y$.
+\end{lemma}
+
+\begin{proof}
+The generated set meets each fiber, since generation commutes with
+projection. If it contains two points over $x$, their vertical
+completion gives the third. For any target fiber $z$, choose the
+generated point over $y=x*z$. Completing this point against all
+three points over $x$ gives three distinct points over $z$,
+because completing against a fixed point is an involution. Thus
+the entire lift is generated. If no fiber has a second point,
+the generated set is a graph of the stated kind. Conversely any
+such closed graph contains the seed closure and is proper.
+\end{proof}
+
+The lemma gives $\rankL(X)\le\rankL(Y)\le\rankL(X)+1$.
+For the upper bound lift a minimum generating set and add a second
+label above one of its points.
+
+\section{The Bose rule}
+
+\begin{theorem}\label{thm:bose}
+If $|X|>3$, the Bose tripling has lazy burning number $\rankL(X)$.
+\end{theorem}
+
+\begin{proof}
+Assume there is a closed graph of labels $f:X\to\F$. Write $n_i$
+for the number of points labelled $i$. If $f(x)=i$, consider
+the involution $y\mapsto x*y$ on $X\setminus\{x\}$. The Bose rule
+sends a second point labelled $i$ to label $i+1$. It sends label
+$i+1$ to $i$ and fixes label $i-1$. Consequently the involution
+pairs all $n_i-1$ remaining points of color $i$ with the $n_{i+1}$
+points of color $i+1$. For each $i$, therefore,
+\[
+ n_i=0\quad\text{or}\quad n_i=n_{i+1}+1.
+\]
+All three counts cannot be positive, since the three equalities
+would form a strict cycle. Starting immediately before a zero
+count, the remaining counts are at most one and two. Hence
+$|X|\le3$, contradicting the assumption. By Lemma~\ref{lem:fibers},
+any lift of a minimum base generating set now generates the Bose
+tripling. Projection gives the lower bound.
+\end{proof}
+
+\section{The coordinatewise rule}
+
+Let
+\[
+ V_X=\{f:X\to\F: f(x*y)=-f(x)-f(y)\text{ for all }x,y\},
+ \qquad d_X=\dim_{\F} V_X.
+\]
+The displayed equations are homogeneous linear equations. They
+can be written as one equation per triple, with the constant
+functions always among the solutions.
+
+\begin{theorem}\label{thm:product}
+Let $r=\rankL(X)$. Then
+\[
+ \rankL(X\times\F)=
+ \begin{cases}
+ r+1,& d_X=r,\\
+ r,& d_X<r.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+For any minimum generating set $A$, evaluation $V_X\to\F^A$
+is injective: each further label is uniquely determined by pair
+completion. Thus $d_X\le r$. In the product a closed graph
+is precisely a ternary homomorphism. If $d_X<r$, evaluation
+misses some labeling of $A$, and the corresponding lifted set
+generates by Lemma~\ref{lem:fibers}. If $d_X=r$, evaluation is
+surjective for every minimum $A$. Any $r$ seeds upstairs that
+project to generators project bijectively onto such an $A$.
+Their labels extend, so their closure is proper. The general
+upper bound gives $r+1$.
+\end{proof}
+
+In particular, this gives a linear algebra test for the coordinatewise
+version of the question in \cite{burgess}. The further implication
+from $d_X=\rankL(X)$ to affineness under the hypothesis of
+nondegeneracy remains a separate question. An affine system
+$\mathrm{AG}(m,3)$ satisfies the equality, since its minimum
+generators are an affine basis and arbitrary labels on that basis
+extend. For comparison, the affine plane has ranks $3,3,4$
+for the base, Bose tripling, and product respectively. The
+Fano and cyclic order-$13$ systems each have ranks $3,3,3$.
+
+\paragraph{Verification.}
+The Lean 4 development checks Lemma~\ref{lem:fibers}, the
+Bose theorem, and the generation criterion and rank bounds for
+the coordinatewise product. The dimension reformulation above
+uses elementary linear algebra. A separate Python program checks
+pair completion and exhausts minimum generating sets for the examples.
+This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{burgess}
+A. C.\ Burgess, P. H.\ Danziger, C. W.\ Jones, T. G.\ Marbach,
+and D. A.\ Pike.
+\newblock Burning Steiner triple systems.
+\newblock arXiv:2608.25627, 2026.
+\newblock \url{https://arxiv.org/abs/2608.25627}.
+\bibitem{ma}
+H.\ Ma and W.\ Zhang.
+\newblock A negative answer to Burgess et al.\ on burning under doubling and tripling.
+\newblock Zenodo, 2026.
+\newblock \url{https://doi.org/10.5281/zenodo.24660013}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,109 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Cup stacking on small complete binary trees}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Conjecture 30 of Fay, Hurlbert and Tennant asserts that every complete binary
+tree is cup-stackable at every target. Under their move rule, the root of the
+seven-vertex complete binary tree is unreachable. We also give replayable
+certificates for every target of heights 4 through 7. For small heights the
+set of stackable trees is therefore nonmonotone.
+\end{abstract}
+
+\section{A seven-vertex obstruction}
+The complete binary tree of height $h$ has vertices $1,\ldots,2^{h+1}-1$
+and edges from $v$ to $\lfloor v/2\rfloor$ for $v>1$. Height counts edges
+from the root to a leaf. A move sends all $k$ cups at a vertex to an occupied
+vertex at graph distance $k$. Initially each vertex has one cup. A vertex
+that is emptied stays empty for the rest of the game.
+
+\begin{theorem}
+The root of the seven-vertex complete binary tree is unreachable. In
+particular, the complete binary tree assertion in \cite[Conjecture~30]{fht}
+is false as it is stated in the arXiv version.
+\end{theorem}
+\begin{proof}
+The root must keep its cup, since an emptied vertex cannot be a later target.
+Every leaf cup arrives at the root as part of a pile of size two: a singleton
+leaf cup can only move onto its parent, and the root has eccentricity two.
+A two-cup pile cannot be formed from two leaf cups, since the first move
+joining them would have length one and the leaves are independent. Thus each
+of the two original non-root internal cups can bring at most one leaf cup to
+the root. There are four leaf cups.
+\end{proof}
+
+The argument is a stricter counting bound than the criterion in
+\cite[Lemma~13]{gmvv} when the target is outside the independent set.
+For an independent set $I$ avoiding the target $t$, write $I'$ for its
+vertices at distance at least two from $t$. If $t$ has eccentricity $D$,
+successful stacking requires
+\[
+ |I'|\le (D-1)(|V\setminus I|-1).
+\]
+Indeed, each arrival containing an original $I'$ cup must include a cup
+from outside $I$, and the original target cup is already at $t$.
+The Lean proof checks this counting bound and its specialization to the
+seven-vertex tree.
+
+\section{Certificates by height and target depth}
+Fix a target $t$ in a graph with distance $d$. We use one Boolean variable
+for each possible arc $x\to y$, where $x\ne t$ and $x\ne y$. Require one
+outgoing arc for each $x\ne t$, and the balance equations
+\[
+ \sum_{x\to y} d(x,y) = 1 + \sum_{z\to x} d(z,x)\qquad (x\ne t),
+\]
+where the sums range over selected arcs. In a successful play these equations
+count the pile sent from each vertex. Conversely, each arc along a directed
+path to $t$ has strictly greater weight than any arc entering its source,
+by the balance equation. There can be no directed cycle. Therefore each
+directed path ends at $t$, and performing the arcs in increasing weight is
+a legal stacking sequence. Each source has received all its incoming cups,
+and the destination has yet to move. This proves that the system is exact
+when every arc is included. We sometimes used only short internal arcs to
+find a positive solution. The search solver is unnecessary for replay.
+
+A vertex's binary heap label starts with a leading one, followed by the
+bits on the path from the root. To carry the all-left vertex at depth $d$
+to any other vertex at depth $d$, flip the corresponding bit positions in
+every label that reaches them. This preserves paths and distances. The
+table records the depth representatives, with the small negative cases
+checked by independent exhaustive play search.
+
+\begin{center}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+Height & Certified reachable depths & Unreachable depths & Other depths \\
+\midrule
+0 & 0 & & \\
+1 & 0--1 & & \\
+2 & 1 & 0, 2 & \\
+3 & 0, 2, 3 & 1 & \\
+4--7 & all & & \\
+8 & 0--3 & & 4--8 \\
+9 & 1 & & 0, 2--9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Lean checks the legal replay and final pile at every target recorded as
+reachable. Its concrete replays use \texttt{native\_decide}. The Python
+checker constructs the tree edges and recomputes distances by breadth-first
+search. Whether all complete binary trees of height $h\ge 8$ are stackable
+remains open here. This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{fht} P. Fay, G. Hurlbert, and M. Tennant. Cup stacking in graphs.
+\emph{Discrete Mathematics} 347 (2024), 114097.
+\url{https://arxiv.org/abs/2310.06192}.
+\bibitem{gmvv} P. Gregor, A. Merino, T. M\"utze, and F. Verciani.
+Graphs that admit a Hamilton path are cup-stackable.
+\emph{Discrete Mathematics} 348 (2025), 114375.
+\url{https://arxiv.org/abs/2401.06189}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,6 @@
+name = "ForestConeVisibility"
+version = "1.0.0"
+defaultTargets = ["ForestConeVisibility"]
+
+[[lean_lib]]
+name = "ForestConeVisibility"

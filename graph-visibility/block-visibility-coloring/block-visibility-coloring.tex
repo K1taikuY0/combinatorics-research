@@ -1,0 +1,171 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage{xcolor}
+\usepackage[colorlinks,linkcolor=blue!45!black,urlcolor=blue!45!black,citecolor=blue!45!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newcommand{\dmv}{\chi_{\mu_2}}
+\hypersetup{pdftitle={A block-tree criterion for equality in distance mutual-visibility coloring}}
+
+\begin{document}
+\begin{center}
+{\LARGE A block-tree criterion for equality\\[2pt]
+in distance mutual-visibility coloring\par}
+\medskip
+11 December 2026
+\end{center}
+
+\begin{abstract}
+Babu, Bre\v{s}ar, Lakshmanan and Samadi asked for a characterization of
+the block graphs whose $2$-distance mutual-visibility chromatic number
+equals their clique covering number. We reduce the coloring problem
+to a cover by blocks and open neighborhoods. This gives an exact
+criterion in terms of independence numbers of induced subgraphs.
+A constant-state recurrence on the vertex-block incidence tree tests
+the criterion in linear time when the blocks are supplied.
+\end{abstract}
+
+\section{The covering characterization}
+
+In a $2$-distance mutual-visibility color class, any two distinct
+vertices are adjacent or have a two-edge shortest path with its
+internal vertex outside the class. Write $\dmv(G)$ for the least
+number of classes in such a coloring and $\theta(G)$ for the least
+number of cliques covering the vertices. Let $N(D)=\bigcup_{v\in D}N(v)$
+be the union of the open neighborhoods of $D$, and let $\alpha(G)$
+denote the independence number. Section~8 of \cite{babu} asks when
+$\dmv(G)=\theta(G)$ for block graphs.
+
+\begin{theorem}\label{thm:cover}
+For every block graph $G$,
+\begin{equation}\label{eq:value}
+ \dmv(G)=\min_{D\subseteq V(G)}
+     \bigl(|D|+\alpha(G-N(D))\bigr).
+\end{equation}
+Consequently $\dmv(G)=\theta(G)$ holds exactly when
+\begin{equation}\label{eq:criterion}
+ \alpha(G-N(D))\ge \alpha(G)-|D|\qquad
+    \text{for every }D\subseteq V(G).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+First let $S$ be a color class. If $S$ is not a clique, choose
+nonadjacent $x,y\in S$ with a two-edge path $xvy$ through $v\notin S$.
+The edges $xv$ and $vy$ belong to distinct blocks, since a block is a
+clique. The vertex $v$ separates $x$ and $y$ in a block graph. For
+any $w\in S$, at least one of $x,y$ lies in a different component of
+$G-v$ from $w$. Its distance from $w$ is $d(w,v)+1$, so $d(w,v)\le1$.
+Therefore $S\subseteq N(v)$. Conversely, any clique is a color class,
+and $N(v)$ is a color class because $v$ lies outside it and supplies
+a two-edge path for every nonadjacent pair. The property of being a
+color class is preserved under taking subsets.
+
+Thus minimum color partitions and minimum covers by blocks and open
+neighborhoods have the same size. To obtain a cover from a partition,
+enlarge each class to a block or open neighborhood. To obtain a
+partition from a cover, assign each vertex to one member containing
+it. Each resulting class is a subset of that member.
+
+For a fixed set $D$ of centers of the chosen neighborhoods, the
+remaining vertices require $\theta(G-N(D))$ cliques. Each clique of
+the induced graph is a clique of $G$ and can be extended to a block.
+It follows that the minimum size is
+$\min_D(|D|+\theta(G-N(D)))$.
+
+Every induced subgraph of a block graph is a block graph and has a
+simplicial vertex in each nonempty component. For a simplicial vertex
+$v$, a maximum independent set can be chosen to contain $v$:
+replace its at most one member in $N(v)$ by $v$ if necessary.
+Thus $\alpha(H)=1+\alpha(H-N[v])$. The clique $N[v]$, together with
+an optimal cover of $H-N[v]$, proves $\theta(H)\le\alpha(H)$ by
+induction. The reverse inequality holds in all graphs. Substitute
+$\theta=\alpha$ into the cover formula. Then $D=\varnothing$ attains
+$\theta(G)$ exactly when \eqref{eq:criterion} holds.
+\end{proof}
+
+\section{A linear-time test}
+
+The incidence graph has one node for each vertex and one for each
+maximal clique block. Edges record membership. It is a tree for a
+connected block graph, with a singleton block for an isolated vertex.
+Root each component at a vertex node. A vertex node has a selection
+bit $a\in\{0,1\}$ for whether to choose its open neighborhood. A block
+node has a selection bit $b\in\{0,1\}$ for whether to choose the block
+itself. Selection costs one.
+
+For each incidence edge between $v$ and $B$, the block gives coverage
+to $v$ exactly when $B$ is selected or some selected vertex of $B$
+differs from $v$. With
+$s=\min(2,\sum_{w\in B}a_w)$ this coverage bit is
+\begin{equation}\label{eq:signal}
+ h_{B,v}=b\ \lor\ (s>a_v).
+\end{equation}
+Every vertex needs at least one incoming coverage bit equal to one.
+
+A vertex message records four costs $V_v(a,h)$, indexed by its
+selection and by coverage from the parent block. A block message
+$M_B(a,h)$ records costs indexed by the parent vertex's selection and
+the coverage sent to it. Unavailable choices have cost $+\infty$.
+Compute these tables from the leaves upward.
+
+\begin{itemize}
+\item At vertex $v$, fix $a$ and choose a coverage bit from each
+child block. Minimize the sum of the child costs, requiring at least
+one child to give coverage if $h=0$. Add $a$.
+\item At block $B$, fix the parent selection $a$, try both values
+of $b$, and try the three values of $s$. For each child vertex try its
+two selections $a'$, giving it coverage $b\lor(s>a')$ in its table.
+Accumulate the selections including $a$, saturating the count at
+two. Keep choices whose saturated count is $s$, add $b$, and record
+the cheapest cost of giving the parent coverage $b\lor(s>a)$.
+\end{itemize}
+
+At the root minimize $V_r(a,0)$ over $a$. By induction on the rooted
+incidence tree each table entry gives the minimum cost of its portion
+subject to its interface bits: child portions share only these bits,
+and the two updates impose exactly the remaining local constraints.
+The minimum root cost is therefore the minimum cover in
+Theorem~\ref{thm:cover}. Forbid $a=1$ at every vertex to obtain
+$\theta(G)$ in the same recurrence. Equality of the two computed
+root costs is a local test for \eqref{eq:criterion}.
+Each update uses a Boolean OR or a saturated count over the
+children, so the arithmetic work is linear in the size of the
+incidence tree. For a disconnected graph, sum the costs of the roots.
+
+\section{Examples and verification}
+
+Testing only singleton $D$ is insufficient. Take the tree with edges
+$01,12,03,04$. Its independence number is three, and deleting the
+open neighborhood of any one vertex leaves independence number at
+least two. However, $N(\{0,1\})=V(G)$, so two neighborhoods cover
+the graph and $\dmv(G)=2<3=\theta(G)$.
+
+An equality family is obtained by subdividing every edge of a star
+once. With $r\ge2$ arms there are $r$ outer leaves at pairwise distance
+four, which require $r$ different colors. If exactly $r$ colors were
+used, the center would share a color with an outer leaf. The inner
+vertex on that arm cannot share their color, because it lies on
+their unique geodesic, and is too far from every other outer leaf
+to share its color. Thus at least $r+1$ colors are needed. A clique
+cover with $r+1$ parts consists of the $r$ outer edges and the center.
+
+The Lean file proves the color-class and cover equivalences from the
+separator properties of the block tree, and checks
+\eqref{eq:signal}. The accompanying Python verifier compares the
+two table minima with direct enumeration of legal color partitions.
+This note and its formalization were developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{babu}
+S.\ Babu, B.\ Bre\v{s}ar, A.\ Lakshmanan S., and B.\ Samadi.
+\newblock Distance mutual-visibility coloring: relations with
+(total) domination, exact distance graphs and graph products.
+\newblock arXiv:2510.10284v1, 2025.
+\newblock \url{https://arxiv.org/abs/2510.10284v1}.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,69 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Connected mutual visibility in powers of paths}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every power of a path, the connected and ordinary mutual-visibility
+numbers coincide. We determine their common value using a residue-class
+upper bound and an explicit connected set consisting of two intervals.
+\end{abstract}
+
+The graph $P_n^k$ has vertices $0,\ldots,n-1$, with an edge between distinct
+positions at difference at most $k$. A mutual-visibility set is a set $S$
+whose pairs admit shortest paths with no internal vertex in $S$. Its
+connected version requires that the graph induced by $S$ be connected.
+Tonny and Shikhi ask for further chordal families and for equality cases
+between these two parameters in \cite[Section~7]{ts}. Powers of paths are
+proper interval graphs, represented by the intervals $[i,i+k]$.
+
+\begin{theorem}
+For positive integers $n,k$,
+\[
+ \mu_c(P_n^k)=\mu(P_n^k)=
+ \begin{cases}
+  n, & n\le k+1,\\
+  \min\{n-1,2k\}, & n\ge k+2.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+When $n\le k+1$ the whole graph is a clique. For larger $n$ the whole
+vertex set cannot be feasible, since every path between a nonadjacent
+pair has an internal vertex. A second bound is $2k$. If three selected
+vertices have the same residue modulo $k$, denote them by $a<b<c$.
+With $c-a=rk$, any walk from $a$ to $c$ needs at least $r$ edges since each
+edge changes position by at most $k$. Taking $r$ forward steps of size
+$k$ attains this bound, and every shortest walk must take exactly those
+steps. In particular it passes through $b$. At most two selected vertices
+can belong to each residue class.
+
+If $k=1$, an edge gives the lower bound for the noncomplete path. For
+$k\ge2$ put $m=\min\{n-1,2k\}$ and $r=m-k$. Then $1\le r\le k$. Use
+\[
+ S=\{0,\ldots,k-1\}\ \cup\ \{k+1,\ldots,k+r\}.
+\]
+The two blocks are cliques and the consecutive boundary vertices differ
+by two. Hence $S$ is connected. A cross-block pair $x<y$ is either
+adjacent or has $k<y-x\le 2k$. In the second case both vertices are adjacent
+to the omitted vertex $k$, so $x,k,y$ is an avoiding geodesic. This proves
+the lower bound of $m$ with a connected set.
+\end{proof}
+
+Lean checks the walk-length bound, the forced visits in tight walks,
+the residue count, the upper bound for noncomplete graphs, and the
+connected witness attaining the formula. Python independently constructs
+the graph and exhausts the sets for small orders. This work was developed
+with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{ts} Tonny K. B. and Shikhi M. Connected mutual-visibility in graphs.
+arXiv:2609.18877 (2026). \url{https://arxiv.org/abs/2609.18877}.
+\end{thebibliography}
+\end{document}

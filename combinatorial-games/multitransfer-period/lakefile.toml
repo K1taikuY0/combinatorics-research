@@ -1,0 +1,6 @@
+name = "TransferOne"
+version = "1.0.0"
+defaultTargets = ["TransferOne"]
+
+[[lean_lib]]
+name = "TransferOne"

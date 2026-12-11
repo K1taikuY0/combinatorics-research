@@ -1,0 +1,110 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{Cup stacking at a target of eccentricity three}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a target of eccentricity at most three, we characterize cup stackability
+by an exact cover using four local patterns, and obtain a weighted version
+for the minimum total number of cups moved. For trees the cover criterion
+reduces to a linear-time test using the leaf counts in each rooted branch.
+\end{abstract}
+
+\section{Four local patterns}
+In the game of Fay, Hurlbert and Tennant \cite{fht}, each vertex starts with
+one cup. A pile of size $k$ can be sent in its entirety to an occupied vertex
+at graph distance $k$. We use their stacking partition theorem and address
+the target of eccentricity three in \cite[Section~3.1, Problem~1]{fht}.
+Distances below are measured in the original graph. Let $r$ be the target.
+
+\begin{theorem}
+Suppose that every vertex has distance at most $3$ from $r$. Stacking at $r$
+is possible if and only if $V\setminus\{r\}$ admits an exact cover by the
+following types. The entries $x,y,z$ within a row are distinct and outside
+$r$. The right column gives the minimum total weight contributed by that
+pattern, where moving $k$ cups costs $k$.
+\[
+\begin{array}{c|l|c}
+\text{vertices} & \text{requirements with launch vertex }z & \text{weight}\\ \hline
+z & d(z,r)=1 & 1\\
+y,z & d(y,z)=1,\ d(z,r)=2 & 3\\
+x,y,z & d(x,z)=d(y,z)=1,\ d(z,r)=3 & 5\\
+x,y,z & d(x,y)=1,\ d(y,z)=2,\ d(z,r)=3 & 6
+\end{array}
+\]
+The minimum weight of a successful play equals the minimum total weight
+of an exact cover by these typed patterns.
+\end{theorem}
+\begin{proof}
+Partition the cups other than the original target cup by their final arrival
+piles. The initial vertices of a pile support all its mergers because each
+merged pile remains at one of its constituent starting locations. The pile
+has at most three cups. For two cups there is a unit move into $z$. For
+three cups the last merger into $z$ either sends a singleton onto a two-cup
+pile or sends a two-cup pile onto a singleton. Those possibilities give
+exactly the last two rows, with their displayed weights. Conversely execute
+the row's moves on each disjoint part and then send its pile to $r$. The
+weights add, regardless of the order of the parts. If a given three-vertex
+set admits both patterns, each pattern is an alternative with its own weight.
+\end{proof}
+
+All candidate parts can be listed in $O(n^3)$ time after distances are known.
+This formulation gives an explicit rank-three exact cover instance.
+
+\section{The linear test for trees}
+Root a tree of height at most three at $r$. In each branch, write $q$ for
+the neighbor of $r$ and $p_1,\ldots,p_s$ for the children of $q$. Let $a_i$
+count the leaf children of $p_i$.
+
+\begin{theorem}
+The tree stacks at $r$ exactly when each branch satisfies one of the following.
+\begin{enumerate}
+\item Every $a_i$ is $1$ or $2$.
+\item Exactly one $a_i$ is $0$ and every other $a_i$ is $1$ or $2$.
+\item Exactly one $a_i$ is $0$, exactly one is $3$, and every other $a_i$
+is $1$ or $2$.
+\end{enumerate}
+The test and construction of a legal play take linear time in the number
+of vertices.
+\end{theorem}
+\begin{proof}
+Every pattern lies inside one branch. Within a branch, $q$ can depart alone
+or be used in a larger part. A two-vertex part uses one $p_i$ with $q$ or
+one of its own leaves. The three-vertex pattern with two unit moves into the
+launch vertex is impossible because a depth-three launch vertex is a leaf.
+In a three-vertex chain the middle vertex is at distance two from the
+launch leaf. In a tree it must be its grandparent $q$ or one of its sibling
+leaves. The first possibility uses a child $p_i$ and a leaf of some $p_j$,
+with $i=j$ allowed. The second uses one $p_i$ and two of its own leaves.
+
+Consequently every $p_i$ is in a separate part, and away from the unique
+part using $q$ a child uses one or two of its leaves. If $q$ departs alone,
+this is condition 1. If $q$ forms a pair with $p_i$, that child has zero
+leaves, yielding condition 2. If $q$ is in a chain with $p_i$ and a leaf
+of $p_i$, that child has exactly one leaf, yielding condition 1. If that
+leaf belongs to $p_j$ with $j\ne i$, then $a_i=0$ and $a_j$ is $2$ or $3$,
+yielding condition 2 or 3. Conversely, in conditions 1 and 2 use $q$ alone
+or paired with the zero child. In condition 3 use the chain from the zero
+child through $q$ to one leaf of the child with three leaves. The remaining
+parts are determined by the remaining counts. Inspecting each branch and
+listing its moves visits each vertex only a bounded number of times.
+\end{proof}
+
+Lean checks the local merger classification, exact-cover equivalence for
+ordered pile supports and internal weights, and the leaf-count equivalence
+for the branch plans. The conversion from game plays and the identification
+of the branch plans are given above. Python compares the tree criterion
+with a separate pile-partition search and also checks a smaller sample by
+direct play search. This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{fht} P. Fay, G. Hurlbert, and M. Tennant. Cup stacking in graphs.
+\emph{Discrete Mathematics} 347 (2024), 114097.
+\url{https://arxiv.org/abs/2310.06192}.
+\end{thebibliography}
+\end{document}

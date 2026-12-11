@@ -1,0 +1,6 @@
+name = "PathPowers"
+version = "1.0.0"
+defaultTargets = ["PathPowers"]
+
+[[lean_lib]]
+name = "PathPowers"

@@ -1,0 +1,9 @@
+name = "HammingVisibility"
+version = "1.0.0"
+defaultTargets = ["ZeroSumOrdering", "TernarySlice"]
+
+[[lean_lib]]
+name = "ZeroSumOrdering"
+
+[[lean_lib]]
+name = "TernarySlice"

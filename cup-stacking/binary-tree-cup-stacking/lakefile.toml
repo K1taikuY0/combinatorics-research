@@ -1,0 +1,15 @@
+name = "BinaryCup"
+version = "1.0.0"
+defaultTargets = ["CupReplay", "CupObstruction", "BinaryCases", "BinaryCertificates"]
+
+[[lean_lib]]
+name = "CupReplay"
+
+[[lean_lib]]
+name = "CupObstruction"
+
+[[lean_lib]]
+name = "BinaryCases"
+
+[[lean_lib]]
+name = "BinaryCertificates"

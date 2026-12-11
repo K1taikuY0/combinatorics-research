@@ -1,0 +1,6 @@
+name = "BlockVisibilityCover"
+version = "1.0.0"
+defaultTargets = ["BlockVisibilityCover"]
+
+[[lean_lib]]
+name = "BlockVisibilityCover"

@@ -1,0 +1,6 @@
+name = "ConnectivityCore"
+version = "1.0.0"
+defaultTargets = ["ConnectivityCore"]
+
+[[lean_lib]]
+name = "ConnectivityCore"
