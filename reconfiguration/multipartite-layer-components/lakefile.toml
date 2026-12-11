@@ -1,0 +1,9 @@
+name = "MultipartiteLayerComponents"
+version = "1.0.0"
+defaultTargets = ["Johnson", "LayerMetric"]
+
+[[lean_lib]]
+name = "Johnson"
+
+[[lean_lib]]
+name = "LayerMetric"

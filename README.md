@@ -41,6 +41,7 @@
 | --- | --- | --- |
 | 树上互可见集合的滑动重构 | 给出各固定大小层的分量计数公式。指定层可用 `O(nk²)` 次算术运算计算。 | [论文](reconfiguration/tree-visibility-components/tree-visibility-components.pdf) · [项目源码](reconfiguration/tree-visibility-components/) · [复现包](downloads/tree-visibility-components-reproducibility.zip) |
 | 完全多部图的互可见重构 | 重构图的顶点连通度等于最小度，两者的值由宿主图各部大小给出。 | [论文](reconfiguration/multipartite-visibility-connectivity/multipartite-visibility-connectivity.pdf) · [项目源码](reconfiguration/multipartite-visibility-connectivity/) · [复现包](downloads/multipartite-visibility-connectivity-reproducibility.zip) |
+| 完全多部图的固定大小互可见滑动层 | 给出每一层的连通分量数及同分量内的精确距离。仅在两个空位分别要在原来的两个大部内换位时，连通层内的距离会比对称差下界多一步。 | [论文](reconfiguration/multipartite-layer-components/multipartite-layer-components.pdf) · [项目源码](reconfiguration/multipartite-layer-components/) · [复现包](downloads/multipartite-layer-components-reproducibility.zip) |
 
 ## 核验范围
 
@@ -57,6 +58,7 @@
 - 汉明图的 Lean 项目检查模零和排序、尖锐障碍、坐标变更次序以及三元二维切片。切片结论向高维传播的证明见论文。
 - 路径幂图的 Lean 项目检查对任意可行集的上界，以及达到上界的连通构造。
 - 完全多部图的 Lean 项目检查公共分量的拼接、邻域计数和最后一个剩余配置的连接。图论引理与参数计算见论文。
+- 固定大小滑动层的 Lean 项目检查距离下界及保持空位跨部的交换引理。匹配构造、分量分类和唯一距离例外见论文。Python 独立核对 1,839 个层和 1,599,122 个有序配置对的距离。
 - 强路径积的 Lean 项目检查外色数、全着色的构造与障碍、两类有限条带排除及高维限制。双着色的通用上界构造见论文。
 
 原论文的另一项双转移博弈猜想（猜想 8.3）仍处于探索阶段。已对 27,160 组检测到最终周期的参数进行对照，未发现反例。

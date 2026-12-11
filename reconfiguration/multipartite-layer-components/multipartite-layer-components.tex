@@ -1,0 +1,282 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Components and exact distances in mutual-visibility sliding layers of complete multipartite graphs}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the connected components of every fixed-cardinality
+mutual-visibility token-sliding layer of a connected complete
+multipartite graph. Each nonempty layer is either connected or consists
+entirely of isolated configurations. For configurations in the same
+component we give an exact distance formula in terms of the symmetric
+difference and its intersection with the partite classes. A single
+exception requires one additional slide. This extends the bipartite
+connectivity classification and metric bounds of Fres\'an-Figueroa,
+Goldfeder and Lozano-Pi\~na.
+\end{abstract}
+
+\section{Configurations and main result}
+A mutual-visibility set of a graph is a vertex subset for which each
+pair of selected vertices has a shortest path with no internal selected
+vertex. In the layer of cardinality $k$, two such sets are adjacent if
+one can be obtained from the other by sliding a selected vertex to an
+unselected neighbouring vertex. The study of fixed-layer reachability
+and hosts with all nonempty layers connected was proposed in
+\cite[Section~7]{reconf}. For complete bipartite hosts with both parts
+of size at least three, \cite[Section~4]{reconf} classifies connected
+layers and bounds their distances. We treat arbitrary complete
+multipartite hosts and calculate the distances exactly.
+
+Let $G=K_{n_1,\ldots,n_r}$ with $r\ge2$, all $n_i\ge1$, parts $P_i$,
+and order $N=\sum_i n_i$. Fix $0\le k\le N$ and put $h=N-k$.
+Represent a configuration by its set $H$ of $h$ unselected vertices,
+called holes. A slide replaces one hole with a vertex in a different
+part currently occupied by a token. For two feasible hole sets $H,T$
+of the same size, write
+\[
+  A=H\setminus T,\qquad B=T\setminus H,\qquad
+  m=|A|=|B|,\qquad
+  a_i=|A\cap P_i|,\quad b_i=|B\cap P_i|.
+\]
+Set
+\[
+   D(H,T)=\max\{m,\max_i(a_i+b_i)\}.
+\]
+Let $q$ count parts of size at most two, and in the case $q=1$
+let $s$ be the size of the unique such part.
+
+\begin{theorem}\label{thm:classification}
+The number $c_h$ of connected components is given by the following
+table. Read the rows in order, using the first applicable row. A zero
+denotes an empty layer.
+\[
+\begin{array}{ll}
+\toprule
+\text{Condition} & c_h\\
+\midrule
+h=0 & 1\text{ if }G\text{ is complete, else }0\\
+h=1,\ q=0 & 0\\
+h=1,\ q=1 & s\\
+h=1,\ q\ge2 & 1\\
+G=K_{1,t},\ k\ge3 & \binom{t}{k}\\
+h=2,\ r=2,\ \min(n_1,n_2)\ge4 & n_1n_2\\
+\text{Otherwise} & 1\\
+\bottomrule
+\end{array}
+\]
+Whenever there is more than one component, every component is a
+singleton. If $H$ and $T$ are in the same component, their distance
+is $D(H,T)$ with the following exception. Suppose $h=2$, $H\cap T$
+is empty, and both sets meet the same two parts, each of size at
+least four. Then their distance is three, whereas $D(H,T)=2$.
+This exception in a connected component requires $r\ge3$.
+\end{theorem}
+
+The theorem also gives a characterization of the hosts under
+consideration with every nonempty layer connected. The excluded
+hosts are stars with at least four leaves, bipartite hosts with both
+parts of size at least four, and hosts having exactly one part of
+size at most two when that part has size two. The one-vertex
+connected host has one configuration in each of its two layers.
+
+\section{Feasibility and exceptional layers}
+Pairs in different parts are adjacent. Pairs in the same part are at
+distance two and can use any vertex outside that part as the middle
+vertex. Consequently $H$ is feasible if it meets at least two parts,
+or if it is nonempty, is contained in a part $P_i$, and
+$n_i-h\le1$. We call the first type regular and the second singular.
+The sole zero-hole configuration is feasible precisely when all parts
+have size one.
+
+With one hole, the admissible vertices are exactly the union of the
+parts of size at most two. The layer is the complete multipartite
+graph induced by those parts. This gives its component count and its
+distances: two distinct holes in different parts are adjacent, and
+two distinct holes in the same part are at distance two if their
+component contains another part. These values agree with $D$.
+
+In a star $K_{1,t}$, a feasible set with at least three tokens consists
+only of leaves. It has no legal slide, because sliding a leaf to the
+centre leaves at least two leaves with their unique intermediary
+occupied. With one token the layer is the star itself. With two
+tokens every pair is feasible. Two distinct centre--leaf pairs have
+distance two. A centre--leaf pair and a leaf pair have distance one
+if their leaf sets meet, and three otherwise. For leaf pairs the
+distance is twice the number of leaves that need replacement: each
+replacement uses the centre as an intermediary. These paths attain
+$D$, which follows by applying the two lower bounds below to their
+complementary holes. The zero-token layer is trivial.
+
+When $h=2$ and there are precisely two parts, each of size at least
+four, only regular configurations are feasible. A slide from any
+of them would leave both holes in one part, so all $n_1n_2$ configurations
+are isolated. We henceforth set aside these cases.
+
+\section{Lower bounds and cross-part matching}
+Fix any target $T$. One slide can decrease the number of missing
+target holes by at most one. Also, for any given part it can change
+the status of at most one vertex. Hence a sequence from $H$ to $T$
+has length at least $m$ and at least $a_i+b_i$ for each $i$. This
+proves the lower bound $D(H,T)$ without any hypothesis on the
+intermediate configurations beyond legality of slides.
+
+\begin{lemma}\label{lem:matching}
+The bipartite graph with sides $A$ and $B$ and edges joining vertices
+in different parts has a matching of size $m-e$, where
+\[
+e=\max\{0,\max_i(a_i+b_i-m)\}.
+\]
+If a maximum matching leaves unmatched vertices, every unmatched
+vertex on both sides lies in the same part.
+\end{lemma}
+\begin{proof}
+Take a maximum matching. If it is not perfect, there are unmatched
+vertices on both sides and no edge between any such two vertices.
+They therefore all lie in one part $P_i$. A matched edge whose
+endpoints both lie outside $P_i$ could be replaced by two edges, one
+to an unmatched vertex of each side. This would enlarge the matching.
+Thus each matched edge has exactly one endpoint outside $P_i$.
+All outside vertices are matched, so the matching size is
+$2m-a_i-b_i$. Its deficiency is $a_i+b_i-m$.
+For every part $P_j$ the matching must leave at least
+$a_j-(m-b_j)$ vertices of $A$ unmatched, giving the claimed maximum
+formula, also in the perfect case.
+\end{proof}
+
+The plan is to perform each of the $m-e$ matched exchanges in one
+slide and each of the remaining $e$ same-part exchanges in two.
+The number of slides is
+\[
+   (m-e)+2e=m+e=D(H,T).
+\]
+We show that it is possible to order and realize the exchanges
+through feasible configurations, except in the exceptional case
+of the theorem.
+
+\section{Regular configurations}
+Assume both endpoints are regular, $h\ge2$, and the host is not a
+star or one of the isolated two-hole bipartite cases. The matched
+exchanges use distinct sources in $A$ and distinct destinations in
+$B$. Thus each source is still a hole and each destination a token
+until its exchange is performed.
+
+Consider first $h\ge3$. A matched exchange from a regular configuration
+would destroy regularity only if the source is the sole hole in its
+part and every other hole belongs to the destination part. There can
+be at most one such unperformed exchange, since there are at least
+three holes, so at most one of the two occupied hole parts can
+contain a single hole in this situation. Whenever at least two
+matched exchanges remain we can choose one preserving regularity.
+If just one remains, performing it yields the part counts of $T$,
+since the unmatched exchanges preserve part counts. The result is
+therefore regular. This schedules all matched exchanges.
+
+Any remaining same-part exchange takes a hole $x$ to a token
+$y$ in its part $P_i$. If at least two holes lie outside $P_i$,
+take one of them, $z$, and slide $z$ to $y$, then $x$ to $z$.
+Another hole outside $P_i$ keeps the intermediate regular.
+If exactly one hole lies outside $P_i$, there are at least two holes
+inside. There is also a token $z$ outside $P_i$. There are at least
+two vertices outside any part of a nonstar host. Slide $x$
+to $z$, then $z$ to $y$, retaining a hole in $P_i$ during the
+intermediate step. Both routes implement the required exchange,
+preserving the regularity of their endpoints.
+
+For $h=2$, at most two matched exchanges remain at any time.
+If there are two, both are forbidden by the requirement of feasibility
+only when each sends a hole to the part of the other hole and each
+destination part has size at least four. In this case the two endpoints
+meet the same two parts and are disjoint. Otherwise one exchange can
+be performed, possibly creating a feasible singular configuration,
+and then the final exchange yields the regular target part counts.
+When there is just one matched exchange, its result already has the
+regular target part counts. In the case of two matched exchanges there
+are no unmatched exchanges, so the temporary singular configuration
+causes no difficulty.
+
+For a remaining same-part exchange with $h=2$ and at least three
+parts, a vertex $z$ in a third part containing neither hole
+provides a two-slide route $x\to z\to y$ with regular intermediate.
+For a two-part host with a part of size at most three, denote the
+exchange part by $P_i$ and the other by $P_j$. If $n_i\le3$, move
+the other hole $z\in P_j$ to $y$, then $x$ to $z$. The intermediate
+with both holes in $P_i$ is feasible. Otherwise $n_j\le3$ and
+$n_j\ge2$. Take a token $z$ in $P_j$ and move $x$ to $z$, then
+$z$ to $y$. The intermediate with both holes in $P_j$ is feasible.
+This handles every same-part exchange.
+
+In the remaining exceptional case $h=2$, denote the two parts by
+$P_i,P_j$, with $H=\{x_i,x_j\}$ and $T=\{y_i,y_j\}$. Any
+two-slide path must fix one missing target hole with each slide, and
+the only possible first move crosses between these two parts.
+It leaves two holes in a part of size at least four, which is
+infeasible. A vertex $z$ of a third part gives the three-slide
+sequence
+\[
+   x_i\to z,\qquad x_j\to y_i,\qquad z\to y_j.
+\]
+All intermediate configurations meet distinct parts. In a host with
+only two parts the configurations were already treated as isolated.
+This proves the precise exceptional distance.
+
+\section{Singular endpoints and completion}
+Suppose first $H$ is singular in $P_i$ and $T$ is regular.
+Every vertex of $A$ is in $P_i$, and the matching of
+Lemma~\ref{lem:matching} pairs all deficits outside $P_i$ to surplus
+holes in $P_i$. Carry out these matched exchanges in any order.
+Each increases the number of holes outside $P_i$ by one.
+If a hole of $T$ lies in $P_i$, at least one hole
+stays there throughout the matched exchanges. If none lies there,
+all $h$ holes are eventually moved out. Until the final move a hole
+remains in $P_i$, and the final result is the regular target itself.
+Thus all results after the first move are regular. Any unmatched
+exchanges lie in $P_i$ and can then be performed by the two-slide
+routes of the preceding section. Reversing such a path treats a
+regular source and singular target.
+
+If both endpoints are singular in different parts, they are disjoint
+and all $h$ exchanges can be matched across those parts. Every
+strictly intermediate configuration meets both parts. If both
+endpoints are singular in the same part, that part has size at most
+$h+1$, so $m$ is zero or one. In the nontrivial case take any
+outside vertex as an intermediary for the two slides. The
+intermediate is regular because $h\ge2$.
+
+For every remaining host and $h\ge2$ the layer contains a regular
+configuration, since one can distribute $h$ holes including at least
+one in each of two parts. The preceding constructions connect
+every pair of feasible configurations and attain the asserted
+distance. Together with the exceptional layers this completes the
+proof of Theorem~\ref{thm:classification}.
+
+\section{Verification}
+The Lean 4 files formalize the two general distance lower bounds
+for finite legal slide sequences, the regular exchange progress
+and scheduling lemmas, and both regular two-slide
+routes for a same-part exchange with suitable intermediary
+vertices. They also verify that a two-slide path between the
+exceptional endpoints would require a singular intermediate.
+The matching count, scheduling argument, visibility
+characterization and full classification are proved in the text.
+An independent Python verifier uses shortest-path search to decide
+visibility and checks the component count for all 183 multipartite
+part-size profiles of orders two through eleven with at least two
+parts (1,839 layers and 169,523 feasible configurations).
+A second program independently constructs slide graphs and checks
+1,599,122 ordered distances across 87 such profiles through order
+nine, including disconnected pairs and the exceptional distance.
+This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{reconf} J. A. Fres\'an-Figueroa, I. A. Goldfeder, and A. Lozano-Pi\~na.
+Reconfiguration graphs of mutual-visibility sets.
+arXiv:2610.24324 (2026).
+\url{https://arxiv.org/abs/2610.24324}.
+\end{thebibliography}
+\end{document}
