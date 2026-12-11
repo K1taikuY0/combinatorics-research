@@ -1,0 +1,6 @@
+name = "NonadditiveSubtractionGrundy"
+version = "1.0.0"
+defaultTargets = ["Grundy"]
+
+[[lean_lib]]
+name = "Grundy"

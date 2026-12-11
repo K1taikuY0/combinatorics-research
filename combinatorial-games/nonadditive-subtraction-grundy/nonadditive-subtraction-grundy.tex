@@ -1,0 +1,153 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title{\large Sprague--Grundy values for a nonadditive vector subtraction game}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For the normal-play vector subtraction rules
+$(a,2a),(3a,4a),(8a,12a)$, with $a$ a positive integer,
+we determine the Sprague--Grundy value of every position.
+The value depends on a single linear phase of the quotient
+coordinates. Two periodic words and four exceptional phases
+account for the entire board. The formula determines the
+outcome of any finite disjunctive sum of these games.
+\end{abstract}
+
+\section{The value formula}
+On the nonnegative integer quadrant, a move subtracts one
+rule vector and is legal when both resulting coordinates are
+nonnegative. The Sprague--Grundy value of a position is the
+least nonnegative integer absent from its legal option values,
+written $\operatorname{mex}$. For the vector game considered here
+the maximum possible value is three.
+Larsson, Saha and Yokoo address periodic structures in the
+losing sets of vector subtraction games \cite{lsy}.
+Jin discusses the unit-scale rules here as an example for
+which the earlier diagonal recursion fails \cite[Section~5]{jin}.
+Our companion note computes the losing set and its global
+translation periods \cite{outcomes}. We determine the values
+also at every winning position.
+
+\begin{theorem}\label{thm:grundy}
+For a positive integer $a$, use the moves $(a,2a),(3a,4a),(8a,12a)$.
+At a position $(x,y)$ set
+\[
+  X=\lfloor x/a\rfloor,\qquad
+  Y=\lfloor y/(2a)\rfloor,\qquad s=42X-55Y.
+\]
+Its Sprague--Grundy value is $g(s)$, where the two lists below are
+indexed from zero using nonnegative residues:
+\[
+\begin{array}{ll}
+s<0& (0,1,2,0,3,1,2,0,1,1,0)\ [s\bmod11],\\
+s\ge0&(0,1,2,0,1,2,3)\ [s\bmod7].
+\end{array}
+\]
+The exceptions, which override the lists, are
+$g(-20)=3$, $g(-7)=2$, $g(-2)=2$, and $g(9)=3$.
+\end{theorem}
+
+\begin{proof}
+The remainders of $x$ modulo $a$ and $y$ modulo $2a$ stay fixed
+under every move. Thus the game on $(X,Y)$ uses the three rules
+$(1,1)$, $(3,2)$ and $(8,6)$. We work on this quotient board.
+
+The three rule vectors change the phase by $13,-16,-6$,
+respectively. The proposed word satisfies the identity
+\begin{equation}\label{eq:mex}
+g(s)=\operatorname{mex}\{g(s+13),g(s-16),g(s-6)\}
+\qquad (s\in\mathbb{Z}).
+\end{equation}
+For $s\le-34$ every argument is at most $-21$. Verify identity
+\eqref{eq:mex} by testing the eleven residues modulo 11 in the first
+word. For $s\ge26$ every argument is at least $10$, so test the
+seven residues modulo 7 in the second word. For
+$-33\le s\le25$, directly substituting into the two words and
+their four exceptions verifies \eqref{eq:mex}. These finite
+checks are all implemented in Lean.
+
+For $X\ge8$ and $Y\ge6$, all moves are legal and
+\eqref{eq:mex} is the game recurrence. For $X\le7$ and $Y\ge6$,
+all phase arguments are at most
+$42\cdot7-55\cdot6+13=-23$. Their residues modulo 11, and the
+legality tests, are independent of $Y$ in this strip. Checking
+$Y=6$ at its eight allowed columns therefore suffices.
+For $X\ge8$ and $Y\le5$, all phase arguments are at least
+$42\cdot8-55\cdot5-16=45$. Their residues modulo 7, and the
+legality tests, are independent of $X$ in this strip. Checking
+$X=8$ at its six allowed rows suffices. This reduces the
+entire boundary to the table below. Each cell is both the
+value from Theorem~\ref{thm:grundy} and the mex using only
+legal options in the table. The last cell $(8,6)$ belongs
+to the interior.
+\[
+\begin{array}{c|rrrrrrrrr}
+Y\backslash X &0&1&2&3&4&5&6&7&8\\
+\hline
+0&0&0&0&0&0&0&0&0&0\\
+1&0&1&1&1&1&1&1&1&1\\
+2&0&1&0&2&2&2&2&2&2\\
+3&0&1&0&1&0&0&0&0&0\\
+4&0&1&0&1&0&1&1&1&1\\
+5&0&1&0&1&0&1&0&2&2\\
+6&0&1&0&1&0&1&0&1&3
+\end{array}
+\]
+As every legal move strictly decreases $X$, induction on $X$
+identifies the proposed function with the Sprague--Grundy value.
+\end{proof}
+
+\section{Periods and sums}
+Every nonnegative multiple of $(55a,84a)$ preserves $s$ and
+therefore preserves the complete Sprague--Grundy function. Conversely,
+the zero set of Theorem~\ref{thm:grundy} is the losing set from
+\cite{outcomes}. Any global translation period of the values
+must preserve this set, and \cite{outcomes} proves that its
+periods in the nonnegative quadrant are precisely the listed
+multiples. Hence the two period sets coincide.
+
+The normal-play Sprague--Grundy theorem states that a disjunctive
+sum is losing exactly when the bitwise exclusive-or of its
+component values is zero \cite{grundy}. In particular, the sum
+of two positions is losing exactly when their values, read from
+the two words with the four declared exceptions, agree. This applies
+even when the scales of the two components are different.
+
+\paragraph{Verification.}
+Lean 4 checks the specification of the minimum-excluded operation,
+the integer phase recurrence and the finite boundary reduction. The
+theorem \texttt{grundy\_eq\_scaled} proves the value formula for all
+positions and all positive scales from the well-founded recurrence
+with no admitted goals. The Lean source also verifies the zero set
+and the asserted translation invariance. An independent Python
+program checks over four million individual values, the translation
+invariance on finite boards, and directly computed outcomes of
+small disjunctive sums. This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{lsy}
+U. Larsson, I. Saha and M. Yokoo.
+\emph{Subtraction games in more than one dimension}.
+Theoretical Computer Science 1016 (2024), 114775.
+\href{https://doi.org/10.1016/j.tcs.2024.114775}{doi:10.1016/j.tcs.2024.114775}.
+\bibitem{jin}
+J. Jin.
+\emph{Presburger definability of losing positions in a family
+of two-dimensional subtraction games}.
+\href{https://arxiv.org/abs/2612.10523v1}{arXiv:2612.10523v1}, 2026.
+\bibitem{outcomes}
+\emph{Two outcome regions in a vector subtraction game}.
+Research note, 2026.
+\href{https://github.com/K1taikuY0/combinatorics-research/blob/95e3333ee9871bf8c0a743f0196c923029877aaa/combinatorial-games/nonadditive-subtraction-outcomes/PAPER.md}{GitHub}.
+\bibitem{grundy}
+P. M. Grundy.
+\emph{Mathematics and games}.
+Eureka 2 (1939), 6--8.
+\end{thebibliography}
+\end{document}
