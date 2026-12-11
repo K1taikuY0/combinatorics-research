@@ -1,0 +1,193 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Diameter-two graphs with equal chromatic and mutual-visibility chromatic numbers}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every integer $k\ge3$ we construct a finite graph $G$ of diameter two
+with $\chi(G)=\chi_{\mu}(G)=k$. This answers a question of Chaubal.
+The construction encodes a
+high-girth 3-uniform hypergraph as a collection of prescribed unique
+two-edge paths. It then completes the graph to diameter two while
+preserving those paths and the proper colouring. The graphs can be chosen
+of order $O(k^{12}(\log k)^6)$.
+\end{abstract}
+
+\section{Statement}
+A mutual-visibility set of a graph $G$ is a vertex subset whose members
+are pairwise joined by shortest paths with all internal vertices outside
+the subset. The least number of such sets in a partition of $V(G)$ is
+the mutual-visibility chromatic number $\chi_{\mu}(G)$. For a graph of
+diameter two, the only requirement on a colour class is that every
+nonadjacent pair in that class have a common neighbour of another
+colour. In particular, every proper colouring is a mutual-visibility
+colouring. Chaubal constructed a diameter-two example with
+$\chi_{\mu}=\chi=3$ and asked whether the equality can occur at every
+larger chromatic number \cite[Section~4]{chaubal}.
+Chaubal's subsequent complexity reduction encodes hyperedges as
+unique two-edge paths and makes its added vertices a clique
+\cite[Sections~4 and~6]{chaubalcomplexity}. We choose the path centres
+using a fixed weak colouring and use a completion that preserves
+that colouring as a proper graph colouring.
+
+\begin{theorem}
+For every integer $k\ge3$ there are arbitrarily large finite graphs of
+diameter two with $\chi_{\mu}=\chi=k$. For each $k$ there is such a graph
+of order $O(k^{12}(\log k)^6)$, with a constant independent of $k$.
+\end{theorem}
+
+\section{Completion with prescribed common neighbours}
+\begin{lemma}\label{lem:completion}
+Let $F$ be a finite graph with a proper colouring $c$ that uses all
+$k\ge3$ colours. There is a graph $G$ with a proper $k$-colouring
+extending $c$, containing $F$ as an induced subgraph, such that every
+pair of vertices of $G$ is at distance at most two. For two distinct
+vertices of $F$ that already have a common neighbour in $F$, their
+common neighbourhood is unchanged in $G$. The order of $G$ is at most
+$k|V(F)|+\binom{|V(F)|}{2}$.
+\end{lemma}
+\begin{proof}
+Keep the vertices and edges of $F$. For each vertex $u$ of $F$ and each
+colour $t\ne c(u)$ add a vertex of colour $t$ adjacent to $u$ alone
+among the original vertices. For each distinct nonadjacent pair $u,v$
+with no common neighbour in $F$, add a vertex adjacent to both and to
+no other original vertex. Give it a colour outside $\{c(u),c(v)\}$.
+Join any two added vertices exactly when their colours differ. All
+edges join different colours, and the number of vertices satisfies
+the stated bound.
+
+Pairs of original vertices now have distance at most two. For an
+original vertex $u$ and an added vertex of colour $s$, choose a colour
+$t\notin\{c(u),s\}$. The added vertex of colour $t$ attached to $u$
+alone provides a path of length two. Added vertices in distinct
+colours are adjacent; those in the same colour have an added
+neighbour in another colour. Every colour occurs among the added
+vertices, since $c$ uses all $k$ colours. Finally, the only added
+vertices with two original neighbours were assigned to pairs having
+no common neighbour in $F$. Thus a common neighbourhood already
+present is preserved.
+\end{proof}
+
+\section{A hypergraph with no short Berge cycles}
+A weak colouring of a hypergraph has no monochromatic edge. A Berge
+cycle of length $\ell$ consists of distinct hyperedges
+$e_1,\ldots,e_\ell$ and distinct vertices $v_1,\ldots,v_\ell$ such that
+$\{v_i,v_{i+1}\}\subseteq e_i$ with indices modulo $\ell$.
+In particular, the absence of Berge cycles of length two means
+distinct edges meet in at most one vertex.
+
+\begin{lemma}\label{lem:hypergraph}
+For every $k\ge3$ there is a 3-uniform hypergraph of weak chromatic
+number exactly $k$, with no Berge cycles of lengths two or three,
+and with $O(k^6(\log k)^3)$ vertices.
+\end{lemma}
+\begin{proof}
+On $N$ vertices include each triple independently with probability
+$p=N^{-5/3}/4$. Specify a possible Berge cycle of length $\ell\in\{2,3\}$
+by its $\ell$ ordered vertices and the third vertex of each of its
+edges. There are at most $N^{2\ell}$ such specifications with distinct
+edges. The expected total number of cycles of lengths two and three
+is therefore at most
+\[
+    N^4p^2+N^6p^3
+    =N^{2/3}/16+N/64\le 5N/64.
+\]
+By Markov's inequality the probability of at least $N/2$ such cycles
+is at most $5/32$.
+
+Let $t=\lceil N/(2(k-1))\rceil$. For $t\ge4$, the probability that
+some $t$ vertices contain no hyperedge is at most
+\[
+   \binom Nt (1-p)^{\binom t3}
+   \le \exp\left(t\log(eN/t)-pt^3/24\right),
+\]
+using $\binom t3\ge t^3/24$ and $\binom Nt\le (eN/t)^t$.
+Taking
+\[
+   N=\left\lceil
+   \bigl(384(k-1)^2[\log(2e(k-1))+1]\bigr)^3
+   \right\rceil
+\]
+gives $pt^2/24\ge \log(2e(k-1))+1\ge \log(eN/t)+1$.
+The probability of an edgeless $t$-set is thus at most $e^{-t}$.
+The sum of the two failure probabilities is less than one.
+
+Take a hypergraph meeting both conditions. Remove one vertex from
+each original short cycle and take the induced hypergraph on the
+remaining vertices. More than $N/2$ vertices survive, all short cycles
+are destroyed, and every surviving $t$-set still contains an edge.
+A weak colouring with $k-1$ colours would have a class of size at least
+$t$, which is impossible. If its weak chromatic number is larger
+than $k$, delete edges one at a time. One edge deletion decreases the
+weak chromatic number by at most one, since recolouring one vertex of
+that edge in a fresh colour repairs any newly monochromatic edge.
+The edgeless hypergraph has weak chromatic number one. Hence some
+intermediate hypergraph has weak chromatic number $k$, and it still
+contains no short Berge cycles.
+\end{proof}
+
+\section{Encoding the hyperedges}
+Use the oriented hyperedge construction from
+\cite[Section~4]{chaubalcomplexity}. Let $H$ be as in
+Lemma~\ref{lem:hypergraph}. Fix a weak $k$-colouring
+of $H$, using all $k$ colours. In each hyperedge choose a centre
+vertex whose colour differs from both other colours. Such a choice
+is possible for three distinct colours and for two colours, when
+the vertex of the singleton colour can be chosen. On $V(H)$ form a
+graph $F$ by joining each chosen centre to its two other vertices.
+The weak $k$-colouring is now a proper colouring of $F$.
+
+Consider a hyperedge $\{x,w,y\}$ with centre $w$. Its endpoints $x,y$
+are nonadjacent in $F$, since any other hyperedge contributing the
+edge $xy$ would share two vertices with this one. We claim that $w$
+is their unique common neighbour in $F$. If $z\ne w$ were another,
+the two edges $xz,yz$ would come from hyperedges distinct from
+$\{x,w,y\}$. If they came from the same hyperedge, it would share
+$x,y$ with $\{x,w,y\}$. If they came from different hyperedges, then
+these two and $\{x,w,y\}$ form a Berge cycle of length three on
+$x,z,y$. Both cases are excluded by Lemma~\ref{lem:hypergraph}.
+
+Apply Lemma~\ref{lem:completion} to $F$. It gives a properly
+$k$-colourable graph $G$ of diameter at most two, in which every
+encoded endpoint pair is still nonadjacent with a unique common
+neighbour. There is at least one encoded pair, so the diameter is
+exactly two. In any mutual-visibility colouring of $G$ each
+hyperedge must use at least two colours, since a monochromatic
+hyperedge would block the unique geodesic between its endpoints.
+The colouring restricted to $V(H)$ is thus a weak colouring of
+$H$, proving $\chi_{\mu}(G)\ge k$. The diameter-two criterion yields
+\[
+    k\le\chi_{\mu}(G)\le\chi(G)\le k.
+\]
+Combining the two lemmas gives the stated order bound. To obtain
+arbitrarily large examples for fixed $k$, add any number of
+isolated vertices of an existing colour to $F$ before applying
+the completion. The original unique geodesics survive, and the
+order of the resulting graph is unbounded.
+
+\section{Verification}
+The accompanying Lean development checks the completion's proper
+colouring, its distance bound, and the transfer of a prescribed unique
+common neighbour to a visibility colouring. The probabilistic
+existence and size bound are proved above. An independent Python script
+checks concrete completions using shortest-path searches. This work was
+developed with OpenAI Codex.
+
+\begin{thebibliography}{9}
+\bibitem{chaubal}
+S. Chaubal.
+\emph{Diameter-two graphs whose mutual-visibility chromatic number
+equals their chromatic number}.
+arXiv:2610.39430, 2026. \url{https://arxiv.org/abs/2610.39430}.
+\bibitem{chaubalcomplexity}
+S. Chaubal.
+\emph{Mutual-visibility $k$-colouring is NP-complete for every fixed diameter}.
+arXiv:2611.01012v2, 2026. \url{https://arxiv.org/abs/2611.01012v2}.
+\end{thebibliography}
+\end{document}

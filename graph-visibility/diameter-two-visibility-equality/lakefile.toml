@@ -1,0 +1,6 @@
+name = "diameter-two-visibility-equality"
+version = "1.0.0"
+defaultTargets = ["Completion"]
+
+[[lean_lib]]
+name = "Completion"
