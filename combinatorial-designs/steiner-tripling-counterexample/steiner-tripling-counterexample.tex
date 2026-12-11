@@ -1,0 +1,160 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\title{Non-affine Steiner systems gaining rank under coordinate tripling}
+\author{}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+For every $d\ge6$, we construct a nondegenerate non-affine Steiner triple
+system on $3^{d+1}$ points whose lazy burning number rises from $d+1$ to
+$d+2$ under coordinatewise tripling. The maximal proper subsystems are
+exactly the inverse images of the affine hyperplanes in a ternary quotient.
+The construction uses a central extension with an associator equal to a
+sum of two volume forms on disjoint three-dimensional subspaces.
+\end{abstract}
+
+\section{The extension}
+For a Steiner triple system, write $p*q$ for pair completion with $p*p=p$.
+Its lazy burning number is the least size of a generating set under $*$.
+The system is nondegenerate when every maximal proper subsystem has
+generating size one less than that of the whole system. Burgess, Danziger,
+Jones, Marbach and Pike conjecture that only affine systems among
+nondegenerate systems gain a seed on tripling \cite[Section~5]{b}.
+Here the tripling is the coordinate product with the three-point affine
+system, the operation that takes $\mathrm{AG}(d,3)$ to
+$\mathrm{AG}(d+1,3)$. The Bose construction uses a different rule.
+Ma and Zhang consider ordinary burning under doubling and tripling \cite{mz}.
+
+Work over $\mathbb F_3$. Write $V=\mathbb F_3^d$, with its first six
+coordinates split into blocks of three. In each block let $L(x)=x_1$ and
+$D(x,y)=x_2y_3-x_3y_2$. Define
+\[
+ F(x,y)=\sum_{\text{two blocks}} (L(x)-L(y))D(x,y),\qquad
+ \Omega(x,y,z)=\sum_{\text{two blocks}}\det(x,y,z).
+\]
+On $H=V\times\mathbb F_3$ use
+\[
+ (x,a)*(y,b)=(-x-y,-a-b-F(x,y)).
+\]
+Within each block the symmetry and alternation of the factors give
+$F(x,y)=F(y,x)$ and $F(x,x)=F(0,x)=0$. Also $F(x,-x-y)=F(x,y)$ because
+each factor is negated in characteristic three. Thus $*$ is idempotent,
+commutative and satisfies $p*(p*q)=q$. It defines a Steiner triple system.
+The projection $\pi(x,a)=x$ preserves pair completion.
+
+For a base translation by $h\in V$, put
+$Q_h(x)=\sum L(x)D(h,x)$ over the two blocks. Expanding the two bilinear
+terms gives
+\[
+ F(x+h,y+h)-F(x,y)=Q_h(x)+Q_h(y)+Q_h(-x-y).
+\]
+Hence $(x,a)\mapsto(x+h,a-Q_h(x))$ is an automorphism above that
+translation. For the origin $o=(0,0)$ the binary operation $p+_o q=o*(p*q)$
+has formula $(x+y,a+b+F(x,y))$. The difference between the last coordinates
+of $(p+_o q)+_o r$ and $p+_o(q+_o r)$ is
+\[
+ F(x,y)+F(x+y,z)-F(y,z)-F(x,y+z)=\Omega(x,y,z).
+\]
+Indeed, the coefficient of $D(x,y)$ is $L(z)$, that of $D(y,z)$ is $L(x)$,
+and that of $D(x,z)$ is $-L(y)$. The operation $+_o$ fails
+associativity on the lifts of the first three coordinate vectors. In an
+affine system this based operation is associative at every origin. Thus
+$H$ is non-affine. The central extension is related to class-two Hall
+triple systems and commutative Moufang loops \cite{rr}.
+
+\section{Sections and maximal subsystems}
+Every nonempty subset of $V$ closed under pair completion is an affine
+subspace. After translating a point to zero, closure under $-x-y$
+gives negation and addition, hence closure under all ternary scalars.
+In particular, an affine subspace of dimension $r$ needs exactly $r+1$
+generators, namely an affine basis.
+
+\begin{lemma}
+The restriction of $\Omega$ to the direction of every affine hyperplane of
+$V$ is nonzero. There is no closed section of $\pi$ over any affine
+hyperplane or over $V$ itself.
+\end{lemma}
+\begin{proof}
+Let $E_1,E_2$ be the two displayed blocks. Write the hyperplane direction
+as the kernel of a nonzero functional $\lambda$. If $\lambda$ vanishes
+on $E_2$, the full second block already gives a nonzero determinant.
+Otherwise choose independent $u,v$ in $E_1\cap\ker\lambda$ and
+$w\in E_1\setminus\operatorname{span}(u,v)$. Choose $z\in E_2$ with
+$\lambda(z)=-\lambda(w)$. Then $u,v,w+z$ lie in the kernel, and their
+volume sum is the nonzero first-block determinant. On $V$ itself the
+first block suffices.
+
+A closed section is the graph of a function from the affine subspace to
+$\mathbb F_3$ and is closed under $*$. Translate to a linear subspace using
+the automorphism above. A constant change in every last coordinate is
+also an automorphism, so the section can be assumed to contain $o$.
+Then it is closed under $+_o$, under which $\pi$ is a bijective
+homomorphism onto the ordinary additive subspace. This would make the
+operation associative in the section, contradicting the nonzero
+restriction of $\Omega$.
+\end{proof}
+
+\begin{lemma}
+If a closed subset $M$ of $H$ has projection $A$, then it is either a
+section over $A$ or the entire inverse image of $A$.
+\end{lemma}
+\begin{proof}
+When two points above one $x$ belong to $M$, their completion gives the
+third point of that fibre. For $z\in A$ take one point of $M$ over
+$y=-x-z\in A$. Completing with the three points over $x$ gives all three
+points over $z$, since the last coordinate runs bijectively through
+$\mathbb F_3$. If no fibre has two points, every fibre over $A$ meets $M$
+in exactly one point.
+\end{proof}
+
+\begin{theorem}
+$H$ has lazy burning number $d+1$ and is nondegenerate. Its coordinatewise
+tripling has lazy burning number $d+2$.
+\end{theorem}
+\begin{proof}
+Any generating set projects onto generators of $V$. Conversely the
+closure of arbitrary lifts of an affine basis projects onto $V$, so the
+lemmas force it to be $H$. The same reasoning for any hyperplane $A$ gives
+generating size $d$ for its full inverse image. If $M$ is a maximal proper
+subsystem, its projection is proper by the lemmas. Enlarge the projected
+subspace to an affine hyperplane $A$. Then maximality gives
+$M=\pi^{-1}(A)$. Conversely, any strict enlargement of $\pi^{-1}(A)$
+has full image and therefore generates $H$. This proves nondegeneracy.
+
+Consider any $d+1$ proposed seeds for the tripling. If their projected
+points fail to generate $H$, the seeds fail upstairs. Otherwise their
+further projections to $V$ form an affine basis. The assigned new
+coordinates interpolate to an affine map $\ell:V\to\mathbb F_3$.
+Since $\ell\circ\pi$ is a Steiner homomorphism, its graph in the tripling
+is a proper closed subset containing all the seeds. This excludes
+$d+1$. Lifting a generating set of $H$ and adding a second point of
+one new fibre gives $d+2$ seeds that generate, by the same fibre argument.
+\end{proof}
+
+\section{Verification}
+For $d=6$, Lean checks the Steiner laws, the translation automorphisms,
+the determinant associator identity, the hyperplane obstruction to
+closed sections, and the generation lift from any spanning projected
+seeds. Ordinary affine dimension and interpolation supply the rank
+calculations in the proof. An independent program checks the seven-seed
+closure of all $2187$ points and tests an associator witness for every
+one of the $728$ nonzero covectors. This work was developed with OpenAI
+Codex.
+
+\begin{thebibliography}{9}
+\bibitem{b} A. C. Burgess, P. Danziger, C. W. Jones, T. G. Marbach and D. A. Pike.
+Burning Steiner triple systems. arXiv:2608.25627 (2026).
+\url{https://arxiv.org/abs/2608.25627}.
+\bibitem{mz} H. Ma and W. Zhang. A negative answer to Burgess et al. on burning
+under doubling and tripling. Zenodo (2026). \url{https://doi.org/10.5281/zenodo.24660013}.
+\bibitem{rr} R. Roth and D. K. Ray-Chaudhuri. Hall triple systems and
+commutative Moufang exponent 3 loops: The case of nilpotence class 2.
+\emph{Journal of Combinatorial Theory, Series A} 36 (1984), 129--162.
+\url{https://doi.org/10.1016/0097-3165(84)90001-3}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,15 @@
+name = "SteinerTriplingCounterexample"
+version = "1.0.0"
+defaultTargets = ["Tripling"]
+
+[[lean_lib]]
+name = "SteinerFiber"
+
+[[lean_lib]]
+name = "Cubic"
+
+[[lean_lib]]
+name = "Hyperplanes"
+
+[[lean_lib]]
+name = "Tripling"

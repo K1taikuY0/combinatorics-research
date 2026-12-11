@@ -22,6 +22,7 @@
 | 课题 | 结论 | 文件 |
 | --- | --- | --- |
 | Steiner 三元系三倍化 | Bose 三倍化保持超过 3 点的系统的惰性燃烧数。坐标直积使该数量增加 1，当且仅当三元同态空间的维数等于原燃烧数。 | [论文](combinatorial-designs/steiner-lazy-tripling/steiner-lazy-tripling.pdf) · [项目源码](combinatorial-designs/steiner-lazy-tripling/) · [复现包](downloads/steiner-lazy-tripling-reproducibility.zip) |
+| 非退化 Steiner 三元系的坐标三倍化反例 | 对每个 `d ≥ 6` 构造非仿射、非退化的三元系。坐标三倍化将惰性燃烧数由 `d+1` 提高到 `d+2`。 | [论文](combinatorial-designs/steiner-tripling-counterexample/steiner-tripling-counterexample.pdf) · [项目源码](combinatorial-designs/steiner-tripling-counterexample/) · [复现包](downloads/steiner-tripling-counterexample-reproducibility.zip) |
 
 ## 图的着色与覆盖
 
@@ -49,6 +50,7 @@
 - 森林锥图的 Lean 项目检查锥图判据、七个障碍及其传递、允许结构的两色构造。任意森林如何归入这些结构，由论文给出证明。
 - Lengyel 多转移博弈的 Lean 项目检查移动递推、格兰迪值和最小最终水平周期。一般参数仍开放。
 - Steiner 三元系的 Lean 项目检查闭合截面判据、Bose 保持燃烧数、直积生成判据与上下界。直积的维数判据由论文证明。
+- 坐标三倍化反例的 Lean 项目验证 `d = 6` 的配对规则、仿射超平面上没有闭合截面以及生成提升。任意 `d ≥ 6` 的反例、非退化性与两个秩值见论文。
 - 完全二叉树的 Lean 项目检查 7 顶点反例和 512 个目标的正证书。另两个不可达深度由 Python 穷举检查。
 - 离心率至多 3 的 Lean 项目检查局部合并、带权覆盖与树枝计数判据。图论归约在论文中给出。
 - 路径叠杯的 Lean 项目检查精确递推、合法移动等价和离散的双边渐近界。最优首项常数由论文中的积分和取整估计给出。
