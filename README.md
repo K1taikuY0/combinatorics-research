@@ -1,6 +1,6 @@
 # 组合数学研究成果索引
 
-2026 年 12 月 11 日。每个复现包包含论文源文件、Lean 项目和独立 Python 核验程序。
+2026 年 12 月 12 日。每个复现包包含论文源文件、Lean 项目和独立 Python 核验程序。
 
 点「在线阅读」可在 GitHub 网页逐页阅读。需要检索、复制文字或打印时，使用「PDF 下载」。
 
@@ -48,6 +48,7 @@
 | 课题 | 结论 | 文件 |
 | --- | --- | --- |
 | 树上互可见集合的滑动重构 | 给出各固定大小层的分量计数公式。指定层可用 `O(nk²)` 次算术运算计算。 | [在线阅读](reconfiguration/tree-visibility-components/PAPER.md) · [PDF 下载](reconfiguration/tree-visibility-components/tree-visibility-components.pdf?raw=true) · [项目源码](reconfiguration/tree-visibility-components/) · [复现包](downloads/tree-visibility-components-reproducibility.zip) |
+| 树上互可见集合重构图的顶点连通度 | 对任意至少两个顶点的树，顶点连通度等于最小度。至少四阶的星形树取 `n−1`，其余树取相邻顶点度数和的最小值。 | [在线阅读](reconfiguration/tree-visibility-connectivity/PAPER.md) · [PDF 下载](reconfiguration/tree-visibility-connectivity/tree-visibility-connectivity.pdf?raw=true) · [项目源码](reconfiguration/tree-visibility-connectivity/) · [复现包](downloads/tree-visibility-connectivity-reproducibility.zip) |
 | 完全多部图的互可见重构 | 重构图的顶点连通度等于最小度，两者的值由宿主图各部大小给出。 | [在线阅读](reconfiguration/multipartite-visibility-connectivity/PAPER.md) · [PDF 下载](reconfiguration/multipartite-visibility-connectivity/multipartite-visibility-connectivity.pdf?raw=true) · [项目源码](reconfiguration/multipartite-visibility-connectivity/) · [复现包](downloads/multipartite-visibility-connectivity-reproducibility.zip) |
 | 完全多部图的固定大小互可见滑动层 | 给出每一层的连通分量数及同分量内的精确距离。仅在两个空位分别要在原来大小至少为 4 的两个部内换位时，连通层内的距离比一般公式多一步。 | [在线阅读](reconfiguration/multipartite-layer-components/PAPER.md) · [PDF 下载](reconfiguration/multipartite-layer-components/multipartite-layer-components.pdf?raw=true) · [项目源码](reconfiguration/multipartite-layer-components/) · [复现包](downloads/multipartite-layer-components-reproducibility.zip) |
 | 三角环面图的完全移动一般位置数 | 在 `C₃ □ C_n` 中，若 `n = 3, 4` 则为 3，若 `n = 5, 6` 则为 4，若 `n ≥ 7` 则为 5。每个机器人均须遍历整个图。 | [在线阅读](reconfiguration/complete-mobile-triangle-tori/PAPER.md) · [PDF 下载](reconfiguration/complete-mobile-triangle-tori/complete-mobile-triangle-tori.pdf?raw=true) · [项目源码](reconfiguration/complete-mobile-triangle-tori/) · [复现包](downloads/complete-mobile-triangle-tori-reproducibility.zip) |
@@ -56,6 +57,7 @@
 
 - Petersen 图与棋盘车反例族的主要结论已通过 Lean 检查。
 - 树的 Lean 项目检查计数规则和唯一代表，图论部分在论文中引用原预印本的分量结构定理。
+- 树上重构图连通度的 Lean 项目检查不相交路径给出的割集下界、单点配置的连接、循环区间及度数计算。树上的路径构造见论文。Python 核对了 2 至 10 阶的全部 200 棵无标号树。
 - 块图的 Lean 项目检查从显式分隔假设出发的色类与覆盖等价。论文给出块树解释、精确公式和算法证明。
 - 森林锥图的 Lean 项目检查锥图判据、七个障碍及其传递、允许结构的两色构造。任意森林如何归入这些结构，由论文给出证明。
 - Lengyel 多转移博弈的 Lean 项目检查移动递推、格兰迪值和最小最终水平周期。一般参数仍开放。

@@ -1,0 +1,180 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\R}{\mathcal{R}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\wt}{w}
+\title{Vertex connectivity of mutual-visibility\\reconfiguration on trees}
+\date{12 December 2026}
+\author{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a tree host we determine how many configurations must be removed
+to disconnect the graph of mutual-visibility sets under addition,
+removal and sliding. Except on stars of order at least four, the answer
+is the smallest sum of endpoint degrees of a tree edge. We also prove
+that connectivity equals minimum degree after any selection of slides
+is suppressed, even if the allowed configurations have been restricted
+to a hereditary subfamily containing all pairs.
+\end{abstract}
+
+\section{The formula}
+Let $T$ be a finite tree of order $n\ge2$ and degree function $d$.
+A set $S$ of vertices is a \emph{mutual-visibility set} if every pair
+in $S$ has a shortest path whose internal vertices avoid $S$. Since
+paths in a tree are unique, this says that no member of $S$ lies
+between two others. The family $\M(T)$ is closed under taking subsets.
+In the reconfiguration graph $\R=\R_{\M}(T)$ each vertex represents
+one such set. A move adds or removes one token, or slides one token
+along a tree edge to a vacant vertex. Both configurations must be
+feasible.
+
+Fres\'an-Figueroa, Goldfeder and Lozano-Pi\~na ask whether vertex
+connectivity always equals minimum degree for connected hosts
+\cite[Sections 3.3 and 7]{reconf}. They describe components of
+fixed-cardinality layers on trees. Here we settle their connectivity
+question for the full graph on every tree host.
+
+\begin{theorem}\label{main}
+Write $\wt(T)=\min_{uv\in E(T)}(d(u)+d(v))$. Then
+\[
+ \kappa(\R)=\delta(\R)=
+ \begin{cases}
+ n-1 &\text{if } T=K_{1,n-1}\text{ and }n\ge4,\\
+ \wt(T)&\text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+
+For example, the value on a path of order at least three is three.
+Joining the centres of two stars with $p,q\ge2$ leaves gives value
+$\min(p,q)+2$. Scanning the tree edges after computing the degrees
+takes linear time, even though the reconfiguration graph can have
+exponentially many vertices.
+
+\begin{theorem}\label{robust}
+Let $\mathcal A\subseteq\M(T)$ be closed under taking subsets and
+contain all pairs. On $\mathcal A$ keep every addition and removal
+edge and any subset of the undirected slide edges. The resulting graph
+$H$ satisfies $\kappa(H)=\delta(H)$.
+\end{theorem}
+
+\newpage
+\section{Disjoint paths to singletons}
+We prove Theorem~\ref{robust}. Let $F$ be a set of fewer than
+$\delta(H)$ deleted configurations. Since the empty set has degree $n$,
+some singleton survives. All surviving singletons belong to one
+component $D$ of $H-F$. Indeed, for two of them, $\{a\}$ and $\{b\}$,
+the following lists of internal vertices give $n$ internally disjoint
+paths:
+\[
+ (\varnothing),\qquad (\{a,b\}),\qquad
+ (\{a,z\},\{z\},\{z,b\})\quad(z\ne a,b).
+\]
+At least one path survives. The empty set, if present, also belongs to $D$.
+
+Suppose a different component $C$ exists. Choose $S\in C$ of maximum
+cardinality $t$, necessarily at least two. When $t=2$, break ties by
+minimizing the distance in $T$ between the two tokens. Every addition
+neighbour of $S$ belongs to $F$, by maximality and adjacency.
+
+\begin{lemma}
+For any $x\notin S$, at most one slide from $S$ into $x$ ends in $C$.
+\end{lemma}
+\begin{proof}
+Suppose slides from $u$ and $v$ both do. The two are distinct
+neighbours of $x$ in $T$. If $t=2$, the pair at distance two can thus
+reach a pair at distance one inside $C$, contrary to the tie rule.
+If $t\ge3$, consider a third token $w$. After moving $u$ to $x$, the
+path from $v$ to $w$ must avoid $x$, so $w$ lies in the component of
+$T-x$ containing $v$. Moving $v$ instead places $w$ in the component
+containing $u$. These components are disjoint.
+\end{proof}
+
+Assign one path starting at $S$ to each neighbour of $S$. A neighbour
+already in $F$ can end its path immediately. For clarity, the following
+rules extend all removal paths even if a deleted vertex is met.
+
+\begin{itemize}
+\item Order the $t$ tokens cyclically. For each possible first removal,
+continue deleting tokens in that cyclic order until one remains.
+At each fixed remaining size $1,\ldots,t-1$ the surviving tokens form a
+proper nonempty cyclic interval. Its first token is recognizable by its
+missing predecessor. Thus the $t$ paths are disjoint after $S$.
+\item For a slide into $x$ ending in $C$, delete all remaining old
+tokens in any order, ending at $\{x\}$. Each configuration after $S$
+has precisely one element outside $S$, namely $x$. By the lemma these
+paths are pairwise disjoint after $S$.
+\end{itemize}
+
+All deletions are allowed by heredity. The slide paths avoid the
+removal paths, which stay inside $S$. A one-step slide ending in $F$
+cannot coincide with the first step of a different slide and has
+larger size than all later vertices of the extended slide paths.
+Addition neighbours have size $t+1$. Thus the paths meet only at $S$.
+Each must hit $F$, since every surviving singleton lies in $D$.
+Consequently $|F|\ge d_H(S)\ge\delta(H)$, a contradiction.
+The usual upper bound $\kappa(H)\le\delta(H)$ finishes the proof.
+
+\newpage
+\section{Computing the minimum degree}
+Return to the unrestricted graph $\R$. The empty set and singletons
+have degree at least $n$, and $\wt(T)\le n$ by considering a leaf edge.
+An adjacent pair $u,v$ has no extension, since one of them lies on
+the path from the other to any third vertex. Its two removals and
+$d(u)+d(v)-2$ slides give degree $d(u)+d(v)$.
+
+For $S$ with $t\ge2$ other than an adjacent pair, let $U$ be the
+smallest subtree spanning $S$. Its leaves are precisely $S$. Any
+extra leaf could be pruned, and a token at an internal vertex would
+separate two other tokens. Write $I=V(U)\setminus S$, which is nonempty.
+Let $b$ be the number of edges from $I$ to the exterior of $U$.
+Their outside endpoints are distinct and can all be added, one at a time
+as alternatives. At each leaf $a$ of $U$, the $d(a)-1$ outward slides
+are feasible. Sliding inward is also feasible when the neighbour in
+$U$ has degree two in $U$, since the moved token is still an end
+of the new spanning subtree. Write $r$ for the number of these inward
+slides. The handshake identity in $U$ gives
+\[
+ t+b=2+\sum_{v\in I}(d(v)-2),\qquad
+ d_{\R}(S)\ \ge\
+ 2+\sum_{v\in I}(d(v)-2)+\sum_{a\in S}(d(a)-1)+r .
+\]
+
+Suppose $|I|\ge2$. The subtree induced by $I$ has at least two ends,
+each adjacent to a leaf of $U$. Choose one end $v$ and an adjacent
+leaf $a$. The initial two and their two summands give $d(v)+d(a)-1$.
+Another end either contributes a positive summand or has degree two
+in $T$, hence also in $U$, and supplies an inward slide. This yields
+$d_{\R}(S)\ge\wt(T)$.
+
+If $I=\{v\}$, the bound becomes $d(v)+\sum_{a\in S}(d(a)-1)+r$.
+Put $m=\min_{a\in S}d(a)$. For $m\ge2$ the sum is at least
+$2(m-1)\ge m$. For $m=1$ one extra move beyond $d(v)$ suffices.
+If all selected ends are leaves of $T$ and $T$ is not a star, a
+vertex at distance two from $v$ lies in an unselected branch. Adding
+it is legal and was not counted in $b$. Otherwise a nonleaf end
+supplies an outward slide or the host is a star. On a star with
+$n\ge4$, the lower bound $n-1$ is attained by the set of all leaves.
+For $n=3$ the two leaves allow inward slides, and $n=2$ has only the
+adjacent pair to consider. This proves Theorem~\ref{main}.
+
+\paragraph{Checks.}
+Lean proves the cut bound from disjoint labelled routes, the singleton
+connection lemma, cyclic interval facts and the branch and degree
+calculations. The construction of the routes and the hull argument are
+proved here. Python checks all 200 unlabelled trees of orders 2 through
+10, using vertex-capacity flows for 20,297 full and 13,908 restricted
+sources. This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{1}
+\bibitem{reconf}
+J. A. Fres\'an-Figueroa, I. A. Goldfeder and A. Lozano-Pi\~na.
+\emph{Reconfiguration graphs of mutual-visibility sets} (2026).
+\url{https://arxiv.org/abs/2610.24324}.
+\end{thebibliography}
+\end{document}

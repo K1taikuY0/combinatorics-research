@@ -1,0 +1,6 @@
+name = "TreeVisibilityConnectivity"
+version = "1.0.0"
+defaultTargets = ["TreeFans"]
+
+[[lean_lib]]
+name = "TreeFans"
