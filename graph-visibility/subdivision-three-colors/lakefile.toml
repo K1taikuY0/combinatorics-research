@@ -1,0 +1,9 @@
+name = "SubdivisionThreeColors"
+version = "1.0.0"
+defaultTargets = ["Profiles", "Blowup"]
+
+[[lean_lib]]
+name = "Profiles"
+
+[[lean_lib]]
+name = "Blowup"

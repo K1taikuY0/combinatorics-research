@@ -1,0 +1,240 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\K}{S(K_n)}
+\title{Three-colour mutual visibility on subdivided cliques}
+\author{}
+\date{12 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine exactly which distributions of colours on the original
+vertices extend to an ordinary mutual-visibility three-colouring of a
+once-subdivided clique. The maximum orders with one, two or three
+original colours are 17, 11 and 9. In particular the ordinary
+mutual-visibility chromatic number is four whenever the underlying
+Ramsey parameter is three. We also give a doubling bound for any
+number of colours.
+\end{abstract}
+
+\section{Which colour distributions extend?}
+In $\K$, each edge $uv$ of $K_n$ is replaced by a path $u,s_{uv},v$.
+Call $u,v$ original vertices and use the colour of $s_{uv}$ as the
+edge colour of $uv$. A mutual-visibility colouring requires each pair
+of same-coloured vertices to have a shortest path with no internal
+vertex of that colour. Adjacent vertices may share a colour.
+
+Let $\rho(n)$ be the least number of edge colours avoiding a
+monochromatic $K_4$ on $K_n$. Bre\v{s}ar et al.~\cite[Sections 2 and 6]{source}
+show that $\chi_\mu(\K)$ lies between $\rho(n)$ and $\rho(n)+1$,
+and suggest equality at the upper end. Their Conjecture 2 concerns
+the independent variant. The earlier note~\cite{prior} treats that
+variant for $\rho(n)\le3$ and the ordinary problem through $n=17$.
+Here we address the ordinary case, including the possibility that
+an original vertex shares its colour with an incident subdivision.
+
+\begin{theorem}\label{profiles}
+Use a palette of three colours. List the positive sizes of the colour
+groups on the original vertices in nonincreasing order. A list is
+extendible if and only if it is coordinatewise at most one of the
+following lists of the same length.
+\begin{center}
+\begin{tabular}{@{}cl@{}}
+\toprule
+Original colours & Maximal extendible lists\\
+\midrule
+1 & $(17)$\\
+2 & $(10,1),\ (9,2),\ (8,3),\ (5,4)$\\
+3 & $(7,1,1),\ (6,2,1),\ (4,3,1),\ (4,2,2),\ (3,3,2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+For example, $(7,1,1)$ works while $(5,3,1)$ fails at the same order.
+The largest possible order is 17. For $18\le n<R(4,4,4)$ this excludes
+three colours, and an edge colouring witnessing $\rho(n)=3$ plus one
+fresh colour on the originals gives four. Thus
+\[
+ \boxed{\ \chi_\mu(\K)=4\quad\text{whenever }\rho(n)=3.\ }
+\]
+No numerical value of the three-colour Ramsey number is required.
+
+\newpage
+\section{Local tests for one colour}
+Fix a colour $c$. Let $A$ be the original vertices of colour $c$,
+and $F$ the edges coloured $c$. Mark each vertex outside $A$ joined
+by an edge of $F$ to $A$. Call the set of marks $M$.
+
+\begin{lemma}\label{local}
+The colour class has mutual visibility exactly under these conditions.
+\begin{enumerate}
+\item No edge in $F$ lies inside $A$, and the edges of $F$ crossing
+from $A$ to its complement form a matching.
+\item No edge in $F$ joins two marks. No triangle of $F$ contains a mark.
+\item $F$ contains no $K_4$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Two originals have a unique shortest path through their subdivision
+vertex. Two subdivision vertices on incident edges have a unique
+shortest path through the shared endpoint. These force the first
+prohibition and the matching condition on the $A$ side.
+
+For $a\in A$ and $uv\in F$ with $a\notin\{u,v\}$, a shortest path
+from $a$ to $s_{uv}$ goes via $s_{au},u$ or $s_{av},v$.
+If exactly one of $u,v$ belongs to $A$, failure means that the
+outside endpoint has two incident $F$-edges to $A$. If both are
+outside, failure requires two incident $F$-edges at $a$. This proves
+the rest of the matching condition and suffices for such pairs.
+
+Finally take disjoint $ab,uv\in F$. A shortest path from $s_{ab}$
+to $s_{uv}$ uses $p,s_{pq},q$ internally, where $p\in\{a,b\}$ and
+$q\in\{u,v\}$. Both $p,q$ must be outside $A$, and $pq$ must be outside
+$F$. When both chosen edges cross from $A$, failure means an edge
+joining two marks. When just one crosses, failure means a triangle
+through its mark. When neither crosses, failure means a $K_4$.
+Conversely each of those forbidden patterns supplies the indicated
+pair, using the matching condition. A triangle or $K_4$ cannot meet
+$A$ under that condition.
+\end{proof}
+
+This criterion is inherited when originals and the subdivisions on
+their incident edges are deleted. For a single original colour the
+remaining two edge colours must avoid a monochromatic $K_4$, giving
+the threshold 17 by $R(4,4)=18$~\cite{ramsey}.
+
+\section{A bound beyond three colours}
+In an ordinary $k$-colouring, let $q$ originals have no incident edge
+of their own colour. Give these originals three copies each and all
+others two. Colour within a group of copies by the original colour,
+and between groups by the original edge colour. A monochromatic
+$K_4$ on four groups would project to one. A group contributing
+three copies cannot meet another group in its internal colour.
+Two doubled groups would violate the prohibition on edges inside
+$A$. One doubled group and two singletons would violate the matching
+condition at the doubled original. Consequently
+$\rho(2n+q)\le k$, and in particular $\rho(2n)\le\chi_\mu(\K)$.
+
+\newpage
+\section{Finite proof of Theorem~\ref{profiles}}
+Use the following order for each negative test. Assign the original
+colours in contiguous groups, smallest group first, then process all
+edges $(i,j)$ with $i<j$ in lexicographic order. At edge $(i,j)$
+try each of the three colours and stop a branch if Lemma~\ref{local}
+fails in that colour. Each violation persists under every extension.
+
+We also discard a choice smaller than the colour just used at
+$(i,j-1)$ if $j>i+1$, originals $j-1,j$ have the same colour,
+and their edge colours to every $h<i$ agree. To see completeness,
+at the start of row $i$ permute the later vertices within each
+contiguous block of identical original colours and identical earlier
+columns. Sort their colours to $i$ in nondecreasing order. This
+changes no earlier row. Applying the procedure to any solution
+row by row produces a solution surviving the test.
+
+The exhaustive computations below count recursive calls, including
+each root. No search reaches a complete assignment. The labels in
+the table are displayed in decreasing size order.
+\begin{center}
+\begin{tabular}{@{}lr@{\qquad\qquad}lr@{}}
+\toprule
+List & Calls & List & Calls\\
+\midrule
+$(11,1)$ & 2,816,050 & $(8,1,1)$ & 10,196\\
+$(10,2)$ & 620,990 & $(7,2,1)$ & 4,426\\
+$(9,3)$ & 317,350 & $(5,3,1)$ & 5,118\\
+$(6,4)$ & 71,697 & $(4,4,1)$ & 8,303\\
+$(5,5)$ & 155,808 & $(5,2,2)$ & 6,243\\
+         &         & $(4,3,2)$ & 7,419\\
+         &         & $(3,3,3)$ & 14,467\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the positive tests, use groups in \emph{decreasing} size order
+with original colours $0,1,2$ in turn. The following words give the
+edge colours in the same lexicographic edge order. Each passes
+Lemma~\ref{local} in all three colours.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+List & Edge colours\\
+\midrule
+$(10,1)$ & \texttt{1222211112121121122221221121222110222221112221212222122}\\
+$(9,2)$  & \texttt{2221111222222112210111221222211122112222221221222122220}\\
+$(8,3)$  & \texttt{1211112222212121222211112221221222211222122222222222000}\\
+$(5,4)$  & \texttt{211122222121222112222222220222220000}\\
+$(7,1,1)$ & \texttt{111211222121221122121222202211121210}\\
+$(6,2,1)$ & \texttt{221112211112221211221122211222221000}\\
+$(4,3,1)$ & \texttt{2211221220121122112220002200}\\
+$(4,2,2)$ & \texttt{2222111221211122112211200000}\\
+$(3,3,2)$ & \texttt{1122120220211220110010201020}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\section{Completeness and reproducibility}
+Here is the last step connecting the finite tests to arbitrary orders.
+For two positive sizes $a\ge b$, avoiding the five exclusions forces
+$b\le4$. In order of increasing $b$, the allowed maxima for $a$ are
+$10,9,8,5$. For three sizes $a\ge b\ge c>0$, avoiding the exclusions
+forces $c\le2$ and $b\le3$. When $c=1$, the maxima for $a$ at
+$b=1,2,3$ are $7,6,4$. When $c=2$, the maxima at $b=2,3$ are $4,3$.
+Every allowed list therefore lies below a displayed witness. Taking
+the appropriate subsets of original vertices gives the desired
+colouring. Conversely, a colouring above an exclusion would restrict
+to one of the failed tests. This proves the classification.
+
+\subsection*{How to check the searches}
+The two implementations use different tests for a new edge. Lean
+keeps the neighbourhoods and the marks of each colour. For a new
+crossing edge it tests the two matching constraints, adjacency of
+the new mark to earlier marks, and independence of the new mark's
+neighbourhood. For an edge internal to the outside of $A$ it checks
+the following three obstructions.
+\begin{itemize}
+\item Both endpoints are marked.
+\item They have a common neighbour and the resulting triangle
+contains a mark.
+\item Two common neighbours are adjacent in this colour.
+\end{itemize}
+The last test detects exactly a newly completed monochromatic $K_4$.
+The matching constraint ensures that a new crossing edge creates
+neither a triangle nor a $K_4$ through its endpoint in $A$.
+
+Python precomputes forbidden edge sets from the possible shortest
+paths in the proof of Lemma~\ref{local}. It checks each set when its
+last edge is processed. Across the twelve negative instances the
+search visits 4,038,067 nodes. For the positive instances the program
+constructs the actual subdivision graphs and compares distances with
+and without internal colour restrictions by breadth-first search.
+Including a one-group Paley example at order 17, this tests 8,832
+same-colour pairs.
+
+Lean~4 checks the twelve exclusions and nine words using
+\texttt{native\_decide}. It proves completeness relative to the
+ordered step predicate, the arithmetic covering of the lists,
+and the copy construction of Section~3 from the stated edge constraints.
+The metric reduction and the validity of the sorting step are
+proved in the text. This work was developed with OpenAI Codex.
+
+\begin{thebibliography}{3}
+\bibitem{source}
+B. Bre\v{s}ar, I. Peterin, B. Samadi and I. G. Yero.
+\emph{Independent mutual-visibility coloring and related concepts}.
+\url{https://arxiv.org/abs/2505.04144}.
+\bibitem{prior}
+\emph{Mutual-visibility colorings of subdivided cliques}.
+\href{https://github.com/K1taikuY0/combinatorics-research/blob/main/graph-visibility/subdivided-clique-visibility/PAPER.md}{Companion research note}, 11 December 2026.
+\bibitem{ramsey}
+S. P. Radziszowski. \emph{Small Ramsey numbers}.
+Electronic Journal of Combinatorics, Dynamic Survey DS1.
+\href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/DS1}{Online survey}.
+\end{thebibliography}
+\end{document}
